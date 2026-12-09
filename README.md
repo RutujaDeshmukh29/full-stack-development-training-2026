@@ -1,163 +1,324 @@
+<div align="center">
 
-# Full Stack Development Training 2026
+# 🚀 Full Stack Development Training 2026
 
 ### Learning • Building • Documenting • Growing
 
-A structured collection of technical notes, practical implementations, coding exercises, and mini-projects developed during my Full Stack Development Training program conducted from **9 December to 17 December 2026**.
+**Java Full Stack · MEAN Stack · MERN Stack**
 
-This repository documents my hands-on learning experience across Java Full Stack Development, MEAN Stack, and MERN Stack, covering frontend development, backend programming, database management, and modern web application development.
+![Training](https://img.shields.io/badge/Training-9%20Dec%20→%2017%20Dec%202026-blue?style=for-the-badge)
+![Institute](https://img.shields.io/badge/MET-Bhujbal%20Knowledge%20City-red?style=for-the-badge)
 
----
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
-## About the Training
+*A day-wise collection of notes, code, and exercises, from the first `<html>` tag to full stack applications.*
 
-The training program focuses on developing practical full-stack development skills by exploring different technologies, programming languages, frameworks, and development environments.
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RutujaDeshmukh29)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/rutuja-deshmukh29)
+[![Portfolio](https://img.shields.io/badge/Portfolio-FF5722?style=for-the-badge&logo=vercel&logoColor=white)](https://rutuja-portfolio-two.vercel.app)
 
-The program covers three major technology ecosystems:
+[📅 Schedule](#-training-schedule) •
+[🗺️ Roadmap](#️-learning-roadmap) •
+[📂 Structure](#-repository-structure) •
+[⚡ Quick Start](#-quick-start) •
+[🧰 Cheat Sheets](#-cheat-sheets) •
+[👩‍💻 Author](#-about-the-author)
 
-### 1. Java Full Stack Development
-
-Exploring web application development using Java technologies, including:
-
-- HTML5 – Webpage structure and content.
-- CSS3 – Styling and responsive layouts.
-- JavaScript – Client-side programming and interactivity.
-- Core Java – Programming fundamentals and object-oriented concepts.
-- Advanced Java – Server-side development and application connectivity.
-- JDBC – Java Database Connectivity.
-- SQL – Relational database management.
-- Spring / Spring Boot – Backend application development (if covered).
-
-### 2. MEAN Stack Development
-
-Understanding full-stack application development using JavaScript-based technologies.
-
-| Technology | Purpose |
-|---|---|
-| MongoDB | NoSQL Database |
-| Express.js | Backend Web Framework |
-| Angular | Frontend Framework |
-| Node.js | JavaScript Runtime Environment |
-
-### 3. MERN Stack Development
-
-Exploring modern full-stack development using React and JavaScript technologies.
-
-| Technology | Purpose |
-|---|---|
-| MongoDB | NoSQL Database |
-| Express.js | Backend Web Framework |
-| React.js | Frontend UI Library |
-| Node.js | JavaScript Runtime Environment |
+</div>
 
 ---
 
-## Technologies & Tools
+## 📖 Table of Contents
 
-The following technologies and development tools form the learning scope of this repository.
+- [About the Training](#-about-the-training)
+- [Training Details](#-training-details)
+- [Learning Roadmap](#️-learning-roadmap)
+- [Training Schedule](#-training-schedule)
+- [Technologies & Tools](#️-technologies--tools)
+- [Repository Structure](#-repository-structure)
+- [Quick Start](#-quick-start)
+- [Git Workflow](#-git-workflow)
+- [Commit Message Convention](#-commit-message-convention)
+- [Learning Objectives](#-learning-objectives)
+- [How a Full Stack App Works](#-how-a-full-stack-app-works)
+- [Cheat Sheets](#-cheat-sheets)
+- [Key Focus Areas](#-key-focus-areas)
+- [About the Author](#-about-the-author)
+- [Acknowledgement](#-acknowledgement)
 
-**Frontend Development**
+---
+
+## 🎓 About the Training
+
+This repository documents a hands-on **Full Stack Development Training (Java Full Stack, MEAN & MERN)** conducted by the **Department of Artificial Intelligence & Data Science** at **MET League of Colleges, Institute of Engineering, Bhujbal Knowledge City** (Mumbai Educational Trust).
+
+It is organized day by day and contains:
+
+- 💻 code written live during the sessions,
+- 📝 notes and key concepts,
+- 🧪 exercises assigned by the instructors,
+- 🚀 mini-projects built toward the end of the program.
+
+The goal is a clean, searchable record that can be used later for revision, interviews, and future projects.
+
+---
+
+## 📌 Training Details
+
+| | |
+|---|---|
+| **Program** | Full Stack Development Training (Java Full Stack, MEAN, MERN) |
+| **Duration** | 9 December 2026 – 17 December 2026 |
+| **Department** | Artificial Intelligence & Data Science |
+| **Institute** | MET League of Colleges, Institute of Engineering, Bhujbal Knowledge City |
+| **Trust** | Mumbai Educational Trust (MET) |
+| **Participant Year** | B.E. Second Year |
+| **Starting Point** | HTML Basics |
+| **Repository Style** | Day-wise folders with notes, examples, and exercises |
+
+---
+
+## 🗺️ Learning Roadmap
+
+```mermaid
+flowchart LR
+    A[🌐 HTML5<br/>Structure] --> B[🎨 CSS3<br/>Style & Layout]
+    B --> C[⚡ JavaScript<br/>Interactivity]
+    C --> D[☕ Core Java<br/>OOP Basics]
+    D --> E[🔌 Advanced Java<br/>JDBC + SQL]
+    E --> F[🍃 Spring Boot<br/>REST APIs]
+    F --> G[🅰️ MEAN Stack<br/>Angular]
+    G --> H[⚛️ MERN Stack<br/>React]
+    H --> I[🏁 Projects<br/>& Revision]
+
+    style A fill:#E34F26,color:#fff
+    style B fill:#1572B6,color:#fff
+    style C fill:#F7DF1E,color:#000
+    style D fill:#ED8B00,color:#fff
+    style E fill:#4479A1,color:#fff
+    style F fill:#6DB33F,color:#fff
+    style G fill:#DD0031,color:#fff
+    style H fill:#61DAFB,color:#000
+    style I fill:#8A2BE2,color:#fff
+```
+
+---
+
+## 📅 Training Schedule
+
+| Day | Date | Topic | What it covers | Folder |
+|:---:|:---:|---|---|---|
+| 01 | 9 Dec | HTML Basics | Page structure, text, lists, links, images, tables, forms, semantic tags | [Day-01-HTML-Basics](./Day-01-HTML-Basics) |
+| 02 | 10 Dec | CSS3 | Selectors, box model, Flexbox, Grid, responsive design | [Day-02-CSS3](./Day-02-CSS3) |
+| 03 | 11 Dec | JavaScript | Variables, functions, DOM, events, ES6+, fetch API | [Day-03-JavaScript](./Day-03-JavaScript) |
+| 04 | 12 Dec | Core Java | OOP concepts, collections, exception handling | [Day-04-Core-Java](./Day-04-Core-Java) |
+| 05 | 13 Dec | Advanced Java | JDBC, SQL, database connectivity, CRUD | [Day-05-Advanced-Java-JDBC](./Day-05-Advanced-Java-JDBC) |
+| 06 | 14 Dec | Spring Boot | Backend development, REST APIs, Java full stack flow | [Day-06-Spring-Boot-Full-Stack](./Day-06-Spring-Boot-Full-Stack) |
+| 07 | 15 Dec | MEAN Stack | MongoDB, Express.js, Angular, Node.js | [Day-07-MEAN-Stack](./Day-07-MEAN-Stack) |
+| 08 | 16 Dec | MERN Stack | MongoDB, Express.js, React.js, Node.js | [Day-08-MERN-Stack](./Day-08-MERN-Stack) |
+| 09 | 17 Dec | Projects & Revision | Mini-projects and consolidation of everything learned | [Day-09-Projects-and-Revision](./Day-09-Projects-and-Revision) |
+
+> The schedule above is the planned flow. Actual topics may vary slightly with the training program.
+
+---
+
+## 🛠️ Technologies & Tools
+
+<table>
+<tr>
+<td valign="top" width="25%">
+
+**🎨 Frontend**
 - HTML5
 - CSS3
 - JavaScript
 - React.js
 - Angular
 
-**Backend Development**
-- Java
+</td>
+<td valign="top" width="25%">
+
+**⚙️ Backend**
+- Core Java
+- Advanced Java
 - JDBC
-- Servlets and JSP (if covered)
+- Servlets & JSP *(if covered)*
+- Spring Boot *(if covered)*
 - Node.js
 - Express.js
-- Spring Boot (if covered)
 
-**Database Management**
+</td>
+<td valign="top" width="25%">
+
+**🗄️ Databases**
 - MySQL
-- MongoDB
 - SQL
+- MongoDB
 
-**Development Tools**
-- Visual Studio Code
+</td>
+<td valign="top" width="25%">
+
+**🧰 Dev Tools**
+- VS Code
 - IntelliJ IDEA / Eclipse
-- Git
-- GitHub
+- Git & GitHub
 - MongoDB Compass
 - Postman
 
+</td>
+</tr>
+</table>
+
+### Stack comparison at a glance
+
+| Layer | Java Full Stack | MEAN | MERN |
+|---|---|---|---|
+| **Frontend** | HTML + CSS + JS | Angular | React.js |
+| **Backend** | Java / Spring Boot | Node.js + Express.js | Node.js + Express.js |
+| **Database** | MySQL | MongoDB | MongoDB |
+| **Language** | Java + JavaScript | JavaScript / TypeScript | JavaScript |
+
 ---
 
-## Repository Structure
-
-The repository follows a day-wise organization to maintain a clean and systematic record of the training activities.
+## 📂 Repository Structure
 
 ```text
 full-stack-development-training-2026/
 │
-├── README.md
+├── README.md                          ← You are here
 ├── .gitignore
+├── setup-repo.sh                      ← Script to create all folders
 │
 ├── Day-01-HTML-Basics/
-│   ├── README.md
-│   ├── notes.md
-│   ├── examples/
-│   └── exercises/
+│   ├── README.md                      ← Day overview + exercise details
+│   ├── notes.md                       ← Notes & key concepts
+│   ├── examples/                      ← Code written during the session
+│   └── exercises/                     ← Instructor-assigned exercise
 │
-├── Day-02-CSS/
-│   ├── README.md
-│   ├── notes.md
-│   ├── examples/
-│   └── exercises/
-│
+├── Day-02-CSS3/
 ├── Day-03-JavaScript/
-│   ├── README.md
-│   ├── notes.md
-│   ├── examples/
-│   └── exercises/
-│
-├── Day-04-Java-Fundamentals/
-│   ├── README.md
-│   ├── notes.md
-│   ├── examples/
-│   └── exercises/
-│
-├── Day-05-Java-Advanced/
-│   ├── README.md
-│   ├── notes.md
-│   ├── examples/
-│   └── exercises/
-│
-├── Day-06-Java-Full-Stack/
-│   ├── README.md
-│   ├── notes.md
-│   ├── examples/
-│   └── exercises/
-│
+├── Day-04-Core-Java/
+├── Day-05-Advanced-Java-JDBC/
+├── Day-06-Spring-Boot-Full-Stack/
 ├── Day-07-MEAN-Stack/
-│   ├── README.md
-│   ├── notes.md
-│   ├── examples/
-│   └── exercises/
-│
 ├── Day-08-MERN-Stack/
-│   ├── README.md
-│   ├── notes.md
-│   ├── examples/
-│   └── exercises/
+│   └── (each has README.md, notes.md, examples/, exercises/)
 │
 └── Day-09-Projects-and-Revision/
     ├── README.md
     ├── notes.md
-    ├── projects/
+    ├── projects/                      ← Final mini-projects
     └── exercises/
 ```
 
-*Note: The directory structure represents a suggested organization. Actual topics and folders may vary according to the training schedule.*
+### What goes where
+
+| File / Folder | Purpose |
+|---|---|
+| `README.md` | Summary of the day: topics, learnings, exercise details |
+| `notes.md` | Detailed notes, definitions, syntax, diagrams |
+| `examples/` | Programs and snippets demonstrated by the instructor |
+| `exercises/` | Assigned exercises and solutions |
+| `projects/` | Larger mini-projects (Day 09) |
 
 ---
 
-## Learning Objectives
+## ⚡ Quick Start
 
-The primary objectives of this training are:
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/RutujaDeshmukh29/full-stack-development-training-2026.git
+cd full-stack-development-training-2026
+```
+
+**2. Open any day's folder**, for example:
+
+```bash
+cd Day-01-HTML-Basics/examples
+```
+
+**3. Run web examples:** double-click an `.html` file, or use the **Live Server** extension in VS Code.
+
+**4. Run Java examples:**
+
+```bash
+javac HelloWorld.java
+java HelloWorld
+```
+
+**5. Run Node.js examples:**
+
+```bash
+node app.js
+```
+
+---
+
+## 🔁 Git Workflow
+
+The routine used to push each day's work:
+
+```bash
+git status
+git add .
+git commit -m "feat(day-01): add HTML basics examples and exercise"
+git push origin main
+```
+
+<details>
+<summary><b>🆕 First-time setup (click to expand)</b></summary>
+
+```bash
+git init
+git branch -M main
+git remote add origin https://github.com/RutujaDeshmukh29/full-stack-development-training-2026.git
+git add .
+git commit -m "chore: initialize full stack training repository"
+git push -u origin main
+```
+
+</details>
+
+<details>
+<summary><b>🛟 Common Git problems (click to expand)</b></summary>
+
+| Problem | Fix |
+|---|---|
+| Forgot to add a file | `git add <file>` then `git commit --amend --no-edit` |
+| Wrong commit message (not pushed yet) | `git commit --amend -m "new message"` |
+| Push rejected | `git pull --rebase origin main` then `git push` |
+| Undo last commit but keep files | `git reset --soft HEAD~1` |
+| Check history | `git log --oneline --graph` |
+
+</details>
+
+---
+
+## 📝 Commit Message Convention
+
+| Prefix | Use for | Example |
+|---|---|---|
+| `feat` | New code, example, or exercise | `feat(day-01): add registration form exercise` |
+| `docs` | Notes or README changes | `docs(day-01): add notes on semantic tags` |
+| `fix` | Correcting an error | `fix(day-02): correct flexbox alignment` |
+| `refactor` | Cleaning up code without changing output | `refactor(day-04): rename variables` |
+| `chore` | Repo setup and housekeeping | `chore: update gitignore` |
+
+---
+
+## 🎯 Learning Objectives
 
 - Understand the fundamentals of frontend and backend web development.
 - Strengthen programming knowledge through Java and JavaScript.
@@ -166,67 +327,190 @@ The primary objectives of this training are:
 - Explore relational and NoSQL database management systems.
 - Implement database connectivity and CRUD operations.
 - Understand REST APIs and client-server communication.
-- Explore modern web development frameworks and technology stacks.
+- Explore modern web frameworks and technology stacks.
 - Develop practical applications through hands-on coding and exercises.
 - Improve debugging, problem-solving, and software development skills.
 
 ---
 
-## Documentation & Implementation
+## 🧩 How a Full Stack App Works
 
-This repository is organized to maintain both theoretical understanding and practical implementation.
+```mermaid
+sequenceDiagram
+    participant U as 👤 User (Browser)
+    participant F as 🎨 Frontend<br/>(HTML/CSS/JS, React, Angular)
+    participant B as ⚙️ Backend<br/>(Spring Boot / Express)
+    participant D as 🗄️ Database<br/>(MySQL / MongoDB)
 
-Each training day may include:
+    U->>F: Clicks a button / submits a form
+    F->>B: HTTP request (REST API, JSON)
+    B->>D: Query (SQL / MongoDB)
+    D-->>B: Data
+    B-->>F: JSON response
+    F-->>U: Updated UI
+```
 
-| File / Directory | Description |
+This is the picture the whole training builds toward. Each day adds one more piece.
+
+---
+
+## 🧰 Cheat Sheets
+
+<details>
+<summary><b>🌐 HTML5 Essentials</b></summary>
+
+**Basic page skeleton**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Page</title>
+</head>
+<body>
+  <h1>Hello, World!</h1>
+  <p>This is my first web page.</p>
+</body>
+</html>
+```
+
+| Category | Tags |
 |---|---|
-| `README.md` | Overview of the day's topics and activities. |
-| `notes.md` | Detailed technical notes and explanations. |
-| `examples/` | Individual code examples and implementations. |
-| `exercises/` | Coding exercises and practice problems. |
-| `projects/` | Mini-projects and practical applications. |
+| Headings & text | `<h1>`–`<h6>`, `<p>`, `<br>`, `<hr>`, `<strong>`, `<em>` |
+| Lists | `<ul>`, `<ol>`, `<li>` |
+| Links & media | `<a>`, `<img>`, `<audio>`, `<video>` |
+| Tables | `<table>`, `<tr>`, `<th>`, `<td>` |
+| Forms | `<form>`, `<input>`, `<label>`, `<select>`, `<textarea>`, `<button>` |
+| Semantic layout | `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>` |
 
-The repository will contain code implementations, learning resources, important concepts, and practical work completed throughout the training.
+</details>
+
+<details>
+<summary><b>🎨 CSS3 Essentials</b></summary>
+
+```css
+/* selector { property: value; } */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+}
+```
+
+Key topics: selectors, box model, Flexbox, Grid, media queries, colors, fonts.
+
+</details>
+
+<details>
+<summary><b>⚡ JavaScript Essentials</b></summary>
+
+```javascript
+const greet = (name) => `Hello, ${name}!`;
+document.querySelector("#btn").addEventListener("click", () => {
+  console.log(greet("Rutuja"));
+});
+```
+
+Key topics: variables, functions, arrays, objects, DOM, events, fetch API, ES6+.
+
+</details>
+
+<details>
+<summary><b>☕ Java Essentials</b></summary>
+
+```java
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, Full Stack!");
+    }
+}
+```
+
+Key topics: classes & objects, inheritance, polymorphism, abstraction, encapsulation, collections, exceptions.
+
+</details>
+
+<details>
+<summary><b>🗄️ SQL & MongoDB Quick Reference</b></summary>
+
+| Operation | SQL (MySQL) | MongoDB |
+|---|---|---|
+| Create | `INSERT INTO t VALUES (...)` | `db.c.insertOne({...})` |
+| Read | `SELECT * FROM t WHERE ...` | `db.c.find({...})` |
+| Update | `UPDATE t SET ... WHERE ...` | `db.c.updateOne({...}, {$set: {...}})` |
+| Delete | `DELETE FROM t WHERE ...` | `db.c.deleteOne({...})` |
+
+</details>
+
+<details>
+<summary><b>📖 Mini Glossary</b></summary>
+
+| Term | Meaning |
+|---|---|
+| **DOM** | Document Object Model, the browser's tree representation of a page |
+| **API** | A set of rules for software components to talk to each other |
+| **REST** | An architecture style using HTTP methods (GET, POST, PUT, DELETE) |
+| **JSON** | Lightweight data format used between frontend and backend |
+| **CRUD** | Create, Read, Update, Delete |
+| **JDBC** | Java Database Connectivity |
+| **ORM** | Object-Relational Mapping (e.g., Hibernate / JPA) |
+| **SPA** | Single Page Application (React, Angular) |
+
+</details>
 
 ---
 
-## Key Focus Areas
+## 🔍 Key Focus Areas
 
-**Frontend Development:** Building structured, interactive, and responsive user interfaces.
-
-**Backend Development:** Understanding server-side programming, application logic, and API development.
-
-**Database Integration:** Working with relational and document-oriented databases.
-
-**Full Stack Architecture:** Understanding how frontend, backend, and databases communicate to form complete web applications.
-
-**Practical Development:** Applying theoretical concepts through coding exercises and real-world implementations.
+| Area | Focus |
+|---|---|
+| 🎨 **Frontend Development** | Structured, interactive, and responsive user interfaces |
+| ⚙️ **Backend Development** | Server-side logic, application structure, and API development |
+| 🗄️ **Database Integration** | Working with relational and document-oriented databases |
+| 🏗️ **Full Stack Architecture** | How frontend, backend, and database communicate as one application |
+| 🧪 **Practical Development** | Applying theory through exercises and real implementations |
 
 ---
 
-## About the Author
+## 👩‍💻 About the Author
 
-**Rutuja Deshmukh**
+<div align="center">
 
-B.E. Artificial Intelligence & Data Science  
-Aspiring AI Engineer | Full Stack Development Enthusiast
+### **Rutuja Deshmukh**
+
+B.E. (Second Year) – Artificial Intelligence & Data Science
+MET Bhujbal Knowledge City, Institute of Engineering
+
+*Aspiring AI Engineer | Full Stack Development Enthusiast*
 
 Interested in Artificial Intelligence, Generative AI, Applied AI Systems, Software Development, and building technology-driven applications.
 
-**Connect with me:**
+[![GitHub](https://img.shields.io/badge/GitHub-RutujaDeshmukh29-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RutujaDeshmukh29)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-rutuja--deshmukh29-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/rutuja-deshmukh29)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit%20Site-FF5722?style=for-the-badge&logo=vercel&logoColor=white)](https://rutuja-portfolio-two.vercel.app)
 
-- GitHub: [GitHub Profile](https://github.com/RutujaDeshmukh29)
-- LinkedIn: [LinkedIn Profile](https://linkedin.com/in/rutuja-deshmukh29)
-- Portfolio: [Personal Portfolio](https://rutuja-deshmukh-portfolio.vercel.app/)
-
----
-
-## Acknowledgement
-
-This repository is maintained as part of my learning journey during the Full Stack Development Training program (December 2026).
-
-It reflects my efforts to strengthen technical fundamentals, explore different development ecosystems, and gain practical experience through consistent implementation and documentation.
+</div>
 
 ---
 
-**Learning by doing. Building with purpose. Growing with every commit.**
+## 🙏 Acknowledgement
+
+Thanks to the **Department of Artificial Intelligence & Data Science, MET Bhujbal Knowledge City**, and the instructors for conducting this training.
+
+This repository reflects an effort to strengthen technical fundamentals, explore different development ecosystems, and gain practical experience through consistent implementation and documentation.
+
+---
+
+<div align="center">
+
+**Learning by doing. Building with purpose. Growing with every commit.** 🌱
+
+</div>
