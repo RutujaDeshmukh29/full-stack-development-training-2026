@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission Control & Bio-Telemetry Hub</title>
+  <!-- Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk & JetBrains Mono for sci-fi telemetry aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & FUTURISTIC DARK THEME TOKENS
+       ========================================================================== */
+    :root {
+      --accent-color: #00f5d4;
+      --accent-glow: rgba(0, 245, 212, 0.28);
+      --accent-dim: rgba(0, 245, 212, 0.1);
+      --bg-void: #060911;
+      --bg-panel: rgba(13, 19, 33, 0.72);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --danger: #ff2a6d;
+      --warning: #ffb703;
+      --success: #00f5d4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-void);
+      color: #e2e8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* Subtle sci-fi coordinate grid background */
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--accent-dim), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.08), transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ==========================================================================
+       2. GLASSMORPHISM BENTO PANELS
+       ========================================================================== */
+    .bento-card {
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .bento-card:hover {
+      border-color: color-mix(in srgb, var(--accent-color) 45%, transparent);
+    }
+
+    .accent-text {
+      color: var(--accent-color);
+    }
+
+    .accent-border {
+      border-color: var(--accent-color);
+    }
+
+    .accent-bg {
+      background-color: var(--accent-color);
+      color: #04070d;
+    }
+
+    /* ==========================================================================
+       3. NATIVE HTML5 VALIDATION PSEUDO-CLASSES (:valid / :invalid)
+       ========================================================================== */
+    .telemetry-input {
+      width: 100%;
+      background: rgba(6, 10, 19, 0.85);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      border-radius: 0.6rem;
+      padding: 0.625rem 0.85rem;
+      color: #f8fafc;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .telemetry-input:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    /* Highlights valid inputs automatically using HTML5 constraint validation */
+    .telemetry-input:valid:not([readonly]):not(:placeholder-shown) {
+      border-color: var(--success);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2300f5d4' viewBox='0 0 16 16'%3E%3Cpath d='M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      padding-right: 2.25rem;
+    }
+
+    /* Highlights invalid inputs once user begins typing */
+    .telemetry-input:invalid:not(:placeholder-shown) {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 2px rgba(255, 42, 109, 0.2);
+    }
+
+    .telemetry-input[readonly] {
+      opacity: 0.75;
+      cursor: not-allowed;
+      border-style: dashed;
+      color: var(--accent-color);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--accent-color);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* Native <meter> and <progress> styling */
+    meter, progress {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    progress::-webkit-progress-bar {
+      background-color: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    progress::-webkit-progress-value {
+      background: linear-gradient(90deg, #38bdf8, var(--accent-color));
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    /* Native <details> & <summary> accordion animation */
+    details > summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    /* ==========================================================================
+       4. ATTRIBUTE INSPECTOR MODE (FOR LEARNING HTML ATTRIBUTES!)
+       ========================================================================== */
+    [data-attr-info] {
+      position: relative;
+    }
+
+    body.inspector-active [data-attr-info]::after {
+      content: attr(data-attr-info);
+      position: absolute;
+      top: -10px;
+      right: 8px;
+      background: #0f172a;
+      color: var(--accent-color);
+      border: 1px solid var(--accent-color);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      line-height: 1.2;
+      padding: 2px 7px;
+      border-radius: 999px;
+      z-index: 30;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.inspector-active [data-attr-info] {
+      outline: 1px dashed color-mix(in srgb, var(--accent-color) 60%, transparent);
+      outline-offset: 3px;
+      border-radius: 0.5rem;
+    }
+
+    /* Native <dialog> Backdrop Styling */
+    dialog::backdrop {
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(8px);
+    }
+
+    dialog[open] {
+      animation: dialogPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes dialogPop {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .pulse-indicator {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6 lg:p-8">
+
+  <!-- ========================================================================
+       SECTION 1: SEMANTIC <header> & LIVE TELEMETRY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="max-w-7xl mx-auto bento-card p-4 sm:p-5 mb-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center border border-slate-700 bg-slate-900/90 shadow-inner">
+        <svg class="w-6 h-6 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full pulse-indicator" style="background-color: var(--accent-color);"></span>
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-slate-400">Orbital Relay // v2.6</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+          Mission Control &amp; <span class="accent-text">Bio-Telemetry Hub</span>
+        </h1>
+      </div>
+    </div>
+
+    <!-- Header Controls: Live Clock, Attribute Inspector Toggle & Color Picker -->
+    <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
+      <!-- Live UTC Mission Clock (<time>) -->
+      <div class="px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center gap-2" data-attr-info="<time datetime='...'>">
+        <span class="text-xs text-slate-400 font-mono-tech">UTC:</span>
+        <time id="missionClock" class="text-xs sm:text-sm font-mono-tech font-semibold accent-text">00:00:00</time>
+      </div>
+
+      <!-- Educational HTML Attribute Inspector Toggle -->
+      <button
+        id="inspectorToggleBtn"
+        type="button"
+        aria-pressed="false"
+        class="px-3.5 py-2 rounded-lg text-xs font-mono-tech font-semibold border border-slate-700 bg-slate-900/90 hover:bg-slate-800 text-slate-200 transition flex items-center gap-2 cursor-pointer"
+        title="Toggle badges showing the native HTML5 attributes used on each element">
+        <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+        </svg>
+        <span>Inspect HTML Attributes</span>
+      </button>
+
+      <!-- Native <input type="color"> to dynamically customize CSS --accent-color -->
+      <label
+        for="accentColorPicker"
+        class="px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center gap-2 cursor-pointer hover:border-slate-600 transition"
+        data-attr-info="<input type='color' value='#00f5d4'>">
+        <span class="text-xs font-mono-tech text-slate-300">HUD Accent</span>
+        <input
+          id="accentColorPicker"
+          type="color"
+          value="#00f5d4"
+          aria-label="Choose HUD accent color"
+          class="w-6 h-6 rounded cursor-pointer bg-transparent border-0 p-0" />
+      </label>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN BENTO-BOX GRID LAYOUT
+       ======================================================================== -->
+  <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- ======================================================================
+         SECTION 2: PILOT / ENGINEER ONBOARDING FORM (LEFT 7 COLUMNS)
+         Showcases: required, pattern, minlength, maxlength, autocomplete,
+         list + datalist, range + output, number, file + accept, readonly, disabled
+         ====================================================================== -->
+    <section aria-labelledby="onboarding-heading" class="lg:col-span-7 bento-card p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800">
+        <div>
+          <span class="text-xs font-mono-tech uppercase tracking-wider accent-text">Module 01 // Constraint Validation</span>
+          <h2 id="onboarding-heading" class="text-lg font-bold text-white mt-0.5">Pilot &amp; Systems Engineer Onboarding</h2>
+        </div>
+        <span id="formValidityBadge" class="text-xs font-mono-tech px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">
+          STATUS: AWAITING VALID INPUTS
+        </span>
+      </div>
+
+      <form id="onboardingForm" novalidate class="space-y-4">
+        <!-- Row 1: Callsign (pattern, minlength, maxlength, required) & Readonly Mission ID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div data-attr-info="required minlength='3' maxlength='20' pattern='[A-Za-z0-9_]+' autocomplete='name'">
+            <label for="callsign" class="block text-xs font-mono-tech uppercase text-slate-300 mb-1.5">
+              Pilot Callsign <span class="text-rose-400">*</span>
+            </label>
+            <input
+              id="callsign"
+              name="callsign"
+              type="text"
+              required
+              minlength="3"
+              maxlength="20"
+              pattern="[A-Za-z0-9_]+"
+              autocomplete="name"
+              placeholder="e.g. NOVA_07"
+              title="3 to 20 characters: letters, numbers, or underscores only (no spaces)."
+              class="telemetry-input font-mono-tech" />
+            <p class="text-[11px] text-slate-400 mt-1">3–20 chars: letters, numbers &amp; underscores only.</p>
+          </div>
+
+          <div data-attr-info="readonly value='MC-2026-ALPHA'">
+            <label for="missionId" class="block text-xs font-mono-tech uppercase text-slate-300 mb-1.5">
+              Assigned Mission ID
+            </label>
+            <input
+              id="missionId"
+              name="missionId"
+              type="text"
+              readonly
+              value="MC-2026-ALPHA"
+              class="telemetry-input font-mono-tech font-semibold" />
+            <p class="text-[11px] text-slate-400 mt-1">Locked by orbital command (<code class="text-slate-300">readonly</code>).</p>
+          </div>
+        </div>
+
+        <!-- Row 2: Email & GitHub/Portfolio URL -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div data-attr-info="type='email' required autocomplete='email'">
+            <label for="pilotEmail" class="block text-xs font-mono-tech uppercase text-slate-300 mb-1.5">
+              Comms Email <span class="text-rose-400">*</span>
+            </label>
+            <input
+              id="pilotEmail"
+              name="pilotEmail"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="pilot@starfleet.dev"
+              class="telemetry-input" />
+          </div>
+
+          <div data-attr-info="type='url' placeholder='https://...'">
+            <label for="portfolioUrl" class="block text-xs font-mono-tech uppercase text-slate-300 mb-1.5">
+              GitHub / Telemetry URL
+            </label>
+            <input
+              id="portfolioUrl"
+              name="portfolioUrl"
+              type="url"
+              placeholder="https://github.com/username"
+              class="telemetry-input" />
+          </div>
+        </div>
+
+        <!-- Row 3: Telephone (pattern) & Launch Date (min/max bounds) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div data-attr-info="type='tel' pattern='[0-9+\-\s]{7,15}'">
+            <label for="emergencyTel" class="block text-xs font-mono-tech uppercase text-slate-300 mb-1.5">
+              Emergency Relay Phone
+            </label>
+            <input
+              id="emergencyTel"
+              name="emergencyTel"
+              type="tel"
+              pattern="[0-9+\-\s]{7,15}"
+              placeholder="+1 555-019-2834"
+              title="Enter 7 to 15 digits, spaces, + or - signs"
+              class="telemetry-input font-mono-tech" />
+          </div>
+
+          <div data-attr-info="type='date' min='2026-01-01' max='2030-12-31'">
+            <label for="launchDate" class="block text-xs font-mono-tech uppercase text-slate-300 mb-1.5">
+              Deployment Window <span class="text-rose-400">*</span>
+            </label>
+            <input
+              id="launchDate"
+              name="launchDate"
+              type="date"
+              required
+              min="2026-01-01"
+              max="2030-12-31"
+              value="2026-12-15"
+              class="telemetry-input font-mono-tech" />
+          </div>
+        </div>
+
+        <!-- Row 4: Datalist Autocomplete & Number Input -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2" data-attr-info="list='tech-stacks' + <datalist>">
+            <label for="specialization" class="block text-xs font-mono-tech uppercase text-slate-300 mb-1.5">
+              Primary Tech Stack (<code class="text-slate-400">&lt;datalist&gt;</code>) <span class="text-rose-400">*</span>
+            </label>
+            <input
+              id="specialization"
+              name="specialization"
+              list="tech-stacks"
+              required
+              placeholder="Type or select specialization..."
+              class="telemetry-input" />
+            <datalist id="tech-stacks">
+              <option value="AI/ML &amp; Robotics"></option>
+              <option value="Full-Stack Web"></option>
+              <option value="Embedded Systems"></option>
+              <option value="Cloud &amp; DevOps"></option>
+              <option value="Computer Vision"></option>
+            </datalist>
+          </div>
+
+          <div data-attr-info="type='number' min='1' max='10' step='1'">
+            <label for="activeNodes" class="block text-xs font-mono-tech uppercase text-slate-300 mb-1.5">
+              Active Nodes (1–10)
+            </label>
+            <input
+              id="activeNodes"
+              name="activeNodes"
+              type="number"
+              min="1"
+              max="10"
+              step="1"
+              value="4"
+              class="telemetry-input font-mono-tech" />
+          </div>
+        </div>
+
+        <!-- Row 5: Thruster Power Range Slider (<input type="range"> + <output>) & Avatar Upload (<input type="file" accept="...">) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/90" data-attr-info="type='range' min='0' max='100' step='5' + <output>">
+            <div class="flex items-center justify-between mb-2">
+              <label for="thrusterRange" class="text-xs font-mono-tech uppercase text-slate-300">
+                Reactor Output Gain
+              </label>
+              <output id="thrusterOutput" for="thrusterRange" class="text-sm font-mono-tech font-bold accent-text">75%</output>
+            </div>
+            <input
+              id="thrusterRange"
+              name="thrusterRange"
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              value="75" />
+            <p class="text-[11px] text-slate-400 mt-2">Linked to live <code class="text-slate-300">&lt;meter&gt;</code> gauge in Telemetry panel.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/90 flex items-center gap-3" data-attr-info="type='file' accept='image/png, image/jpeg'">
+            <img
+              id="avatarPreview"
+              src="https://placehold.co/80x80/0f172a/00f5d4?text=PILOT"
+              alt="Pilot avatar preview"
+              class="w-14 h-14 rounded-xl object-cover border border-slate-700 shrink-0" />
+            <div class="min-w-0 flex-1">
+              <label for="avatarUpload" class="block text-xs font-mono-tech uppercase text-slate-300 mb-1">
+                Biometric Avatar
+              </label>
+              <input
+                id="avatarUpload"
+                name="avatarUpload"
+                type="file"
+                accept="image/png, image/jpeg"
+                class="block w-full text-xs text-slate-400 file:mr-2.5 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-mono-tech file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700 cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit & Reset Actions -->
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80">
+          <button
+            type="reset"
+            id="resetFormBtn"
+            class="px-4 py-2.5 rounded-lg text-xs font-mono-tech uppercase tracking-wider border border-slate-700 text-slate-300 hover:bg-slate-800/80 transition cursor-pointer">
+            Reset Telemetry
+          </button>
+
+          <div data-attr-info="<button type='submit' disabled>">
+            <button
+              id="launchBtn"
+              type="submit"
+              disabled
+              class="px-6 py-2.5 rounded-lg text-xs sm:text-sm font-mono-tech font-bold uppercase tracking-wider transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed accent-bg shadow-lg cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>Launch Sequence</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Launch Confirmation Banner (Hidden until valid form submit) -->
+      <div id="launchConfirmation" role="status" aria-live="polite" class="hidden mt-4 p-4 rounded-xl border border-emerald-400/40 bg-emerald-950/30 text-sm text-emerald-200 flex items-start justify-between gap-3">
+        <div>
+          <p class="font-mono-tech font-bold text-xs uppercase tracking-wider accent-text">Sequence Initiated</p>
+          <p id="launchSummaryText" class="mt-1 text-xs sm:text-sm text-slate-200"></p>
+        </div>
+        <button type="button" id="dismissBannerBtn" class="text-xs font-mono-tech text-slate-400 hover:text-white">✕</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: LIVE TELEMETRY & DIAGNOSTICS (RIGHT 5 COLUMNS)
+         Showcases: <meter low high optimum>, <progress>, <details>/<summary>,
+         and Web Audio Synthesizer / <audio> controls
+         ====================================================================== -->
+    <aside class="lg:col-span-5 flex flex-col gap-6">
+
+      <!-- Card 3A: <meter> & <progress> Gauges -->
+      <section aria-labelledby="gauges-heading" class="bento-card p-5 sm:p-6">
+        <span class="text-xs font-mono-tech uppercase tracking-wider accent-text">Module 02 // Native Gauges</span>
+        <h2 id="gauges-heading" class="text-lg font-bold text-white mt-0.5 mb-4">Bio-Signal &amp; Core Calibration</h2>
+
+        <!-- Native <meter> with low, high, optimum thresholds -->
+        <div class="mb-5 p-3.5 rounded-xl bg-slate-950/60 border border-slate-800" data-attr-info="<meter min='0' max='100' low='30' high='80' optimum='90'>">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="signalMeter" class="text-xs font-mono-tech uppercase text-slate-300">Signal / Reactor Health</label>
+            <span id="meterStatusLabel" class="text-xs font-mono-tech font-bold accent-text">75% (OPTIMAL)</span>
+          </div>
+          <meter id="signalMeter" min="0" max="100" low="30" high="80" optimum="90" value="75">75 out of 100</meter>
+          <div class="flex justify-between text-[11px] font-mono-tech text-slate-400 mt-2">
+            <button type="button" data-meter-val="20" class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 cursor-pointer">Critical (20%)</button>
+            <button type="button" data-meter-val="55" class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 cursor-pointer">Sub-Opt (55%)</button>
+            <button type="button" data-meter-val="92" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 cursor-pointer">Optimal (92%)</button>
+          </div>
+        </div>
+
+        <!-- Native <progress> element -->
+        <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800" data-attr-info="<progress value='68' max='100'>">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="calibrationProgress" class="text-xs font-mono-tech uppercase text-slate-300">Telemetry Sync Progress</label>
+            <span id="progressPercent" class="text-xs font-mono-tech font-bold accent-text">68%</span>
+          </div>
+          <progress id="calibrationProgress" value="68" max="100">68%</progress>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">Runs automated sensor sweep</span>
+            <button
+              id="runCalibrationBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-mono-tech font-semibold border border-slate-700 bg-slate-900 hover:border-slate-500 text-white transition cursor-pointer">
+              Run Calibration
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3B: Zero-JS Native <details> & <summary> Diagnostic Logs -->
+      <section aria-labelledby="logs-heading" class="bento-card p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-xs font-mono-tech uppercase tracking-wider accent-text">Module 03 // Zero-JS Accordion</span>
+            <h2 id="logs-heading" class="text-lg font-bold text-white mt-0.5">System Diagnostic Logs</h2>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <details open class="rounded-xl bg-slate-950/60 border border-slate-800 p-3" data-attr-info="<details open> + <summary>">
+            <summary class="flex items-center justify-between text-xs font-mono-tech font-semibold text-slate-200">
+              <span>[01] ION THRUSTER ARRAY — NOMINAL</span>
+              <span class="chevron-icon transition-transform duration-200 accent-text">▼</span>
+            </summary>
+            <p class="mt-2 pt-2 border-t border-slate-800/80 text-xs text-slate-400 leading-relaxed">
+              Magnetic containment coils holding steady at 99.4% efficiency. Zero JS was used to expand or collapse this drawer!
+            </p>
+          </details>
+
+          <details class="rounded-xl bg-slate-950/60 border border-slate-800 p-3" data-attr-info="<details> + <summary>">
+            <summary class="flex items-center justify-between text-xs font-mono-tech font-semibold text-slate-200">
+              <span>[02] DEEP-SPACE RELAY UPLINK</span>
+              <span class="chevron-icon transition-transform duration-200 accent-text">▼</span>
+            </summary>
+            <p class="mt-2 pt-2 border-t border-slate-800/80 text-xs text-slate-400 leading-relaxed">
+              Ka-band transponder locked onto Orbital Buoy #4. Packet loss &lt; 0.02% across 14.2 AU.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Card 3C: Emergency Override (<dialog>) & Telemetry Audio Beacon -->
+      <section aria-labelledby="override-heading" class="bento-card p-5 sm:p-6">
+        <span class="text-xs font-mono-tech uppercase tracking-wider accent-text">Module 04 // Native Modal &amp; Media</span>
+        <h2 id="override-heading" class="text-lg font-bold text-white mt-0.5 mb-3">Comms Beacon &amp; Override</h2>
+
+        <!-- Native <audio> element with controls, loop, muted, preload="metadata" -->
+        <div class="mb-4 p-3 rounded-xl bg-slate-950/60 border border-slate-800" data-attr-info="<audio controls loop muted preload='metadata'>">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono-tech text-slate-300">Telemetry Acoustic Ping</span>
+            <button
+              id="synthPingBtn"
+              type="button"
+              class="px-2.5 py-1 rounded text-[11px] font-mono-tech font-semibold bg-slate-800 hover:bg-slate-700 accent-text transition cursor-pointer">
+              ▶ Emit Sonar Pulse
+            </button>
+          </div>
+          <audio id="telemetryAudio" controls loop muted preload="metadata" class="w-full h-8">
+            Your browser does not support the HTML5 audio element.
+          </audio>
+        </div>
+
+        <!-- Trigger for Native HTML5 <dialog> Modal -->
+        <div data-attr-info="dialog.showModal()">
+          <button
+            id="openOverrideBtn"
+            type="button"
+            class="w-full py-2.5 px-4 rounded-xl font-mono-tech text-xs font-bold uppercase tracking-wider bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <span>Trigger Emergency Override (&lt;dialog&gt;)</span>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ======================================================================
+         SECTION 4: STRUCTURED DATA TABLE WITH CUSTOM data-* ATTRIBUTES (8 COLS)
+         Showcases: <caption>, <th scope="col">, colspan, rowspan, data-status, data-latency
+         ====================================================================== -->
+    <section aria-labelledby="matrix-heading" class="lg:col-span-8 bento-card p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="text-xs font-mono-tech uppercase tracking-wider accent-text">Module 05 // Semantic Table &amp; data-* Attributes</span>
+          <h2 id="matrix-heading" class="text-lg font-bold text-white mt-0.5">Subsystem Node Matrix</h2>
+        </div>
+
+        <!-- JS Filter Buttons reading element.dataset.status -->
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter telemetry nodes by status">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1 rounded-lg text-xs font-mono-tech font-semibold accent-bg cursor-pointer">All Nodes</button>
+          <button type="button" data-filter="online" class="filter-btn px-3 py-1 rounded-lg text-xs font-mono-tech bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 cursor-pointer">Online</button>
+          <button type="button" data-filter="standby" class="filter-btn px-3 py-1 rounded-lg text-xs font-mono-tech bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 cursor-pointer">Standby</button>
+          <button type="button" data-filter="warning" class="filter-btn px-3 py-1 rounded-lg text-xs font-mono-tech bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 cursor-pointer">Warning</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-800" data-attr-info="<caption> <th scope='col'> rowspan colspan data-status">
+        <table id="telemetryTable" class="w-full text-left border-collapse text-xs sm:text-sm">
+          <caption class="sr-only">Real-time orbital subsystem telemetry status and latency metrics</caption>
+          <thead class="bg-slate-950/90 text-slate-300 font-mono-tech text-xs uppercase">
+            <tr>
+              <th scope="col" class="py-3 px-3.5 border-b border-slate-800">Sector</th>
+              <th scope="col" class="py-3 px-3.5 border-b border-slate-800">Node Identifier</th>
+              <th scope="col" class="py-3 px-3.5 border-b border-slate-800">Status</th>
+              <th scope="col" class="py-3 px-3.5 border-b border-slate-800 text-right">Latency</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80 bg-slate-950/40">
+            <tr data-status="online" data-latency="11ms" class="telemetry-row hover:bg-slate-800/40 transition">
+              <td rowspan="2" class="py-3 px-3.5 font-mono-tech font-semibold text-slate-300 bg-slate-900/50 border-r border-slate-800 align-middle">
+                CORE-A<br><span class="text-[10px] text-slate-500 font-normal">rowspan="2"</span>
+              </td>
+              <td class="py-3 px-3.5 font-mono-tech text-white">NAV-GYRO-01</td>
+              <td class="py-3 px-3.5">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-mono-tech bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ONLINE</span>
+              </td>
+              <td class="py-3 px-3.5 font-mono-tech text-right accent-text">11 ms</td>
+            </tr>
+            <tr data-status="online" data-latency="14ms" class="telemetry-row hover:bg-slate-800/40 transition">
+              <td class="py-3 px-3.5 font-mono-tech text-white">LIFE-O2-SCRUBBER</td>
+              <td class="py-3 px-3.5">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-mono-tech bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ONLINE</span>
+              </td>
+              <td class="py-3 px-3.5 font-mono-tech text-right accent-text">14 ms</td>
+            </tr>
+            <tr data-status="standby" data-latency="42ms" class="telemetry-row hover:bg-slate-800/40 transition">
+              <td class="py-3 px-3.5 font-mono-tech font-semibold text-slate-300 bg-slate-900/50 border-r border-slate-800">AUX-B</td>
+              <td class="py-3 px-3.5 font-mono-tech text-white">SOLAR-SAIL-ARRAY</td>
+              <td class="py-3 px-3.5">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-mono-tech bg-sky-500/15 text-sky-300 border border-sky-500/30">STANDBY</span>
+              </td>
+              <td class="py-3 px-3.5 font-mono-tech text-right text-slate-300">42 ms</td>
+            </tr>
+            <tr data-status="warning" data-latency="189ms" class="telemetry-row hover:bg-slate-800/40 transition">
+              <td class="py-3 px-3.5 font-mono-tech font-semibold text-slate-300 bg-slate-900/50 border-r border-slate-800">EXT-C</td>
+              <td class="py-3 px-3.5 font-mono-tech text-white">THERMAL-RADIATOR-04</td>
+              <td class="py-3 px-3.5">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-mono-tech bg-amber-500/15 text-amber-300 border border-amber-500/30">WARNING</span>
+              </td>
+              <td class="py-3 px-3.5 font-mono-tech text-right text-amber-300">189 ms</td>
+            </tr>
+          </tbody>
+          <tfoot class="bg-slate-950/90 text-xs font-mono-tech text-slate-400">
+            <tr>
+              <td colspan="3" class="py-2.5 px-3.5 border-t border-slate-800">AGGREGATE CLUSTER LATENCY (<code class="text-slate-300">colspan="3"</code>)</td>
+              <td id="avgLatencyCell" class="py-2.5 px-3.5 border-t border-slate-800 text-right font-bold accent-text">64 ms AVG</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: CONTENTEDITABLE FIELD SCRATCHPAD (RIGHT 4 COLUMNS)
+         Showcases: contenteditable="true", spellcheck="true", dir="auto", localStorage
+         ====================================================================== -->
+    <section aria-labelledby="scratchpad-heading" class="lg:col-span-4 bento-card p-5 sm:p-6 flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <span class="text-xs font-mono-tech uppercase tracking-wider accent-text">Module 06 // Rich Editable DOM</span>
+          <h2 id="scratchpad-heading" class="text-lg font-bold text-white mt-0.5">Field Notes Scratchpad</h2>
+        </div>
+        <span id="saveNoteStatus" class="text-[11px] font-mono-tech text-slate-400">Saved</span>
+      </div>
+
+      <!-- Editable div using contenteditable, spellcheck, and dir="auto" -->
+      <div
+        id="fieldScratchpad"
+        contenteditable="true"
+        spellcheck="true"
+        dir="auto"
+        aria-label="Editable mission field notes"
+        data-attr-info="contenteditable='true' spellcheck='true' dir='auto'"
+        class="flex-1 min-h-[165px] p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 focus:border-slate-500 focus:outline-none text-xs sm:text-sm text-slate-200 leading-relaxed overflow-y-auto">
+        • Check orbital inclination before T-minus 10m.<br>
+        • Calibrate lidar sensors on Node #4.<br>
+        • Click here to edit notes directly — auto-persists to localStorage!
+      </div>
+
+      <div class="mt-3 flex items-center justify-between gap-2">
+        <button
+          id="clearNotesBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-mono-tech border border-slate-700 text-slate-300 hover:bg-slate-800 transition cursor-pointer">
+          Clear Pad
+        </button>
+        <button
+          id="saveNotesBtn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-mono-tech font-semibold accent-bg transition cursor-pointer">
+          Save to Storage
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       SEMANTIC <footer>
+       ======================================================================== -->
+  <footer class="max-w-7xl mx-auto mt-6 pb-4 text-center sm:flex items-center justify-between text-xs font-mono-tech text-slate-500">
+    <p>HTML5 ATTRIBUTE SHOWCASE // SEMANTIC GRID ARCHITECTURE</p>
+    <p class="mt-1 sm:mt-0">Tip: Click <span class="text-slate-300">"Inspect HTML Attributes"</span> in the top bar to reveal native attributes.</p>
+  </footer>
+
+  <!-- ========================================================================
+       NATIVE HTML5 <dialog> MODAL FOR EMERGENCY OVERRIDE
+       ======================================================================== -->
+  <dialog id="overrideDialog" class="rounded-2xl bg-slate-900 text-slate-100 border border-rose-500/50 p-0 max-w-md w-[92%] shadow-2xl">
+    <form method="dialog" class="p-6">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 font-bold">
+          !
+        </div>
+        <div>
+          <span class="text-[11px] font-mono-tech uppercase tracking-wider text-rose-400">Native &lt;dialog&gt; Element</span>
+          <h3 class="text-lg font-bold text-white">Emergency Thruster Override</h3>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+        This modal is powered purely by the native HTML5 <code class="text-rose-300">&lt;dialog&gt;</code> element, <code class="text-rose-300">dialog.showModal()</code>, and <code class="text-rose-300">&lt;form method="dialog"&gt;</code>—providing built-in focus trapping and <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-xs">ESC</kbd> key closing!
+      </p>
+
+      <div class="flex items-center justify-end gap-2.5">
+        <button value="cancel" class="px-4 py-2 rounded-lg text-xs font-mono-tech border border-slate-700 text-slate-300 hover:bg-slate-800 cursor-pointer">
+          Abort
+        </button>
+        <button id="confirmOverrideBtn" value="confirmed" class="px-4 py-2 rounded-lg text-xs font-mono-tech font-bold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">
+          Authorize Override
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ========================================================================
+       JAVASCRIPT: INTERACTIVITY, VALIDATION, WEB AUDIO & ATTRIBUTE INSPECTOR
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         1. LIVE UTC MISSION CLOCK (<time datetime="...">)
+         ---------------------------------------------------------------------- */
+      const missionClock = document.getElementById('missionClock');
+      function updateClock() {
+        const now = new Date();
+        const iso = now.toISOString();
+        missionClock.setAttribute('datetime', iso);
+        missionClock.textContent = iso.slice(11, 19) + ' UTC';
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* ----------------------------------------------------------------------
+         2. DYNAMIC THEME ACCENT (<input type="color"> -> CSS --accent-color)
+         ---------------------------------------------------------------------- */
+      const colorPicker = document.getElementById('accentColorPicker');
+      colorPicker.addEventListener('input', (e) => {
+        const hex = e.target.value;
+        document.documentElement.style.setProperty('--accent-color', hex);
+        // Convert hex to rgba for soft glow effects
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        document.documentElement.style.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.28)`);
+        document.documentElement.style.setProperty('--accent-dim', `rgba(${r}, ${g}, ${b}, 0.1)`);
+      });
+
+      /* ----------------------------------------------------------------------
+         3. EDUCATIONAL HTML ATTRIBUTE INSPECTOR TOGGLE
+         ---------------------------------------------------------------------- */
+      const inspectorBtn = document.getElementById('inspectorToggleBtn');
+      inspectorBtn.addEventListener('click', () => {
+        const isActive = document.body.classList.toggle('inspector-active');
+        inspectorBtn.setAttribute('aria-pressed', String(isActive));
+        inspectorBtn.classList.toggle('accent-border', isActive);
+      });
+
+      /* ----------------------------------------------------------------------
+         4. ONBOARDING FORM VALIDATION & LIVE OUTPUT/METER SYNC
+         ---------------------------------------------------------------------- */
+      const onboardingForm = document.getElementById('onboardingForm');
+      const launchBtn = document.getElementById('launchBtn');
+      const validityBadge = document.getElementById('formValidityBadge');
+      const thrusterRange = document.getElementById('thrusterRange');
+      const thrusterOutput = document.getElementById('thrusterOutput');
+      const signalMeter = document.getElementById('signalMeter');
+      const meterStatusLabel = document.getElementById('meterStatusLabel');
+
+      function updateMeterUI(val) {
+        const num = Number(val);
+        signalMeter.value = num;
+        thrusterRange.value = num;
+        thrusterOutput.textContent = `${num}%`;
+
+        if (num < 30) {
+          meterStatusLabel.textContent = `${num}% (CRITICAL)`;
+          meterStatusLabel.className = 'text-xs font-mono-tech font-bold text-rose-400';
+        } else if (num < 80) {
+          meterStatusLabel.textContent = `${num}% (SUB-OPTIMAL)`;
+          meterStatusLabel.className = 'text-xs font-mono-tech font-bold text-amber-300';
+        } else {
+          meterStatusLabel.textContent = `${num}% (OPTIMAL)`;
+          meterStatusLabel.className = 'text-xs font-mono-tech font-bold accent-text';
+        }
+      }
+
+      thrusterRange.addEventListener('input', (e) => {
+        updateMeterUI(e.target.value);
+      });
+
+      // Quick preset buttons for the <meter> element
+      document.querySelectorAll('[data-meter-val]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          updateMeterUI(btn.dataset.meterVal);
+        });
+      });
+
+      // Check native HTML5 form validity on every input change
+      function evaluateFormValidity() {
+        const isValid = onboardingForm.checkValidity();
+        launchBtn.disabled = !isValid;
+
+        if (isValid) {
+          validityBadge.textContent = 'STATUS: READY FOR LAUNCH';
+          validityBadge.className = 'text-xs font-mono-tech px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        } else {
+          validityBadge.textContent = 'STATUS: AWAITING VALID INPUTS';
+          validityBadge.className = 'text-xs font-mono-tech px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30';
+        }
+      }
+
+      onboardingForm.addEventListener('input', evaluateFormValidity);
+      onboardingForm.addEventListener('change', evaluateFormValidity);
+
+      // FileReader preview for <input type="file" accept="image/png, image/jpeg">
+      const avatarUpload = document.getElementById('avatarUpload');
+      const avatarPreview = document.getElementById('avatarPreview');
+      avatarUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          avatarPreview.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Handle Form Submission
+      const launchConfirmation = document.getElementById('launchConfirmation');
+      const launchSummaryText = document.getElementById('launchSummaryText');
+      onboardingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!onboardingForm.checkValidity()) return;
+
+        const callsign = document.getElementById('callsign').value;
+        const stack = document.getElementById('specialization').value;
+        const nodes = document.getElementById('activeNodes').value;
+        const date = document.getElementById('launchDate').value;
+
+        launchSummaryText.textContent = `Pilot ${callsign} cleared for deployment on ${date} with ${nodes} active nodes [${stack}].`;
+        launchConfirmation.classList.remove('hidden');
+        playTelemetryBeep(660, 0.18);
+      });
+
+      document.getElementById('dismissBannerBtn').addEventListener('click', () => {
+        launchConfirmation.classList.add('hidden');
+      });
+
+      document.getElementById('resetFormBtn').addEventListener('click', () => {
+        setTimeout(() => {
+          evaluateFormValidity();
+          updateMeterUI(75);
+          avatarPreview.src = 'https://placehold.co/80x80/0f172a/00f5d4?text=PILOT';
+          launchConfirmation.classList.add('hidden');
+        }, 10);
+      });
+
+      /* ----------------------------------------------------------------------
+         5. NATIVE <progress> CALIBRATION ANIMATION
+         ---------------------------------------------------------------------- */
+      const calibrationProgress = document.getElementById('calibrationProgress');
+      const progressPercent = document.getElementById('progressPercent');
+      const runCalibrationBtn = document.getElementById('runCalibrationBtn');
+      let calibrationInterval = null;
+
+      runCalibrationBtn.addEventListener('click', () => {
+        if (calibrationInterval) clearInterval(calibrationInterval);
+        let current = 0;
+        calibrationProgress.value = 0;
+        progressPercent.textContent = '0%';
+        runCalibrationBtn.disabled = true;
+        runCalibrationBtn.textContent = 'Calibrating...';
+
+        calibrationInterval = setInterval(() => {
+          current += 4;
+          if (current >= 100) {
+            current = 100;
+            clearInterval(calibrationInterval);
+            runCalibrationBtn.disabled = false;
+            runCalibrationBtn.textContent = 'Run Calibration';
+            playTelemetryBeep(880, 0.15);
+          }
+          calibrationProgress.value = current;
+          progressPercent.textContent = `${current}%`;
+        }, 55);
+      });
+
+      /* ----------------------------------------------------------------------
+         6. TABLE FILTERING VIA CUSTOM data-* ATTRIBUTES (dataset.status)
+         ---------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const telemetryRows = document.querySelectorAll('.telemetry-row');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+
+          // Update active button styling
+          filterBtns.forEach((b) => {
+            b.className = 'filter-btn px-3 py-1 rounded-lg text-xs font-mono-tech bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 cursor-pointer';
+          });
+          btn.className = 'filter-btn px-3 py-1 rounded-lg text-xs font-mono-tech font-semibold accent-bg cursor-pointer';
+
+          // Read element.dataset.status on each table row
+          telemetryRows.forEach((row) => {
+            if (filter === 'all' || row.dataset.status === filter) {
+              row.style.display = '';
+            } else {
+              row.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. CONTENTEDITABLE SCRATCHPAD + LOCALSTORAGE PERSISTENCE
+         ---------------------------------------------------------------------- */
+      const scratchpad = document.getElementById('fieldScratchpad');
+      const saveNoteStatus = document.getElementById('saveNoteStatus');
+      const STORAGE_KEY = 'mc_hub_field_notes_v1';
+
+      const savedNotes = localStorage.getItem(STORAGE_KEY);
+      if (savedNotes) {
+        scratchpad.innerHTML = savedNotes;
+      }
+
+      function saveScratchpad() {
+        localStorage.setItem(STORAGE_KEY, scratchpad.innerHTML);
+        saveNoteStatus.textContent = 'Saved ✓';
+        saveNoteStatus.className = 'text-[11px] font-mono-tech accent-text';
+      }
+
+      scratchpad.addEventListener('input', () => {
+        saveNoteStatus.textContent = 'Unsaved...';
+        saveNoteStatus.className = 'text-[11px] font-mono-tech text-amber-300';
+      });
+
+      document.getElementById('saveNotesBtn').addEventListener('click', saveScratchpad);
+      document.getElementById('clearNotesBtn').addEventListener('click', () => {
+        scratchpad.innerHTML = '';
+        saveScratchpad();
+      });
+
+      /* ----------------------------------------------------------------------
+         8. NATIVE HTML5 <dialog> MODAL CONTROLS
+         ---------------------------------------------------------------------- */
+      const overrideDialog = document.getElementById('overrideDialog');
+      document.getElementById('openOverrideBtn').addEventListener('click', () => {
+        overrideDialog.showModal();
+        playTelemetryBeep(320, 0.2);
+      });
+
+      overrideDialog.addEventListener('close', () => {
+        if (overrideDialog.returnValue === 'confirmed') {
+          updateMeterUI(100);
+          playTelemetryBeep(740, 0.25);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         9. WEB AUDIO API TELEMETRY PULSE + <audio> WAV DATA URI GENERATOR
+         ---------------------------------------------------------------------- */
+      function playTelemetryBeep(freq = 520, duration = 0.14) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch (err) {
+          // Ignore audio context block if user hasn't interacted yet
+        }
+      }
+
+      document.getElementById('synthPingBtn').addEventListener('click', () => {
+        playTelemetryBeep(587.33, 0.22);
+      });
+
+      // Generate a lightweight valid WAV blob for the native <audio> element so controls work offline
+      (function attachProceduralWavToAudio() {
+        const sampleRate = 8000;
+        const durationSec = 2;
+        const numSamples = sampleRate * durationSec;
+        const buffer = new ArrayBuffer(44 + numSamples);
+        const view = new DataView(buffer);
+
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + numSamples, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate, true);
+        view.setUint16(32, 1, true);
+        view.setUint16(34, 8, true);
+        writeStr(36, 'data');
+        view.setUint32(40, numSamples, true);
+
+        for (let i = 0; i < numSamples; i++) {
+          const t = i / sampleRate;
+          // Subtle radar ping every 1 second
+          const env = Math.exp(-6 * (t % 1));
+          const sample = 128 + Math.round(45 * env * Math.sin(2 * Math.PI * 520 * t));
+          view.setUint8(44 + i, sample);
+        }
+
+        const blob = new Blob([buffer], { type: 'audio/wav' });
+        const audioEl = document.getElementById('telemetryAudio');
+        audioEl.src = URL.createObjectURL(blob);
+      })();
+    });
+  </script>
+</body>
+</html>

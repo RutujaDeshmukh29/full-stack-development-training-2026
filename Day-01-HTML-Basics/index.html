@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My HTML Tags Practice Page</title>
+</head>
+
+<body>
+    <header>
+        <h1>Welcome to My Website</h1>
+        <nav>
+            <a href="#about">About</a> |
+            <a href="#interests">Interests</a> |
+            <a href="#table">Details</a> |
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                My name is <strong>Rutuja Deshmukh</strong>. I am a second-year engineering
+                student who is learning <em>HTML and web development</em>. This page is
+                my <mark>HTML tags practice</mark>.
+            </p>
+
+            <h3>My Profile</h3>
+            <img src="profile.png"
+                 alt="Placeholder image for Rutuja's profile"
+                 width="400"
+                 height="400">
+
+            <h4>Text Formatting</h4>
+            <p>
+                This is <b>bold text</b>, <i>italic text</i>, <u>underlined text</u>,
+                and <small>small text</small>. Water is written as H<sub>2</sub>O,
+                and 10<sup>2</sup> is equal to 100.
+            </p>
+
+            <h5>Visit My Resources</h5>
+            <p>
+                Visit <a href="https://www.w3schools.com/html/" target="_blank">
+                the W3Schools HTML tutorial</a> to learn more.
+            </p>
+
+            <h6>Page Note</h6>
+            <p>HTML is used to create the structure of a web page.</p>
+        </section>
+        <hr>
+
+        <section id="interests">
+            <h2>My Interests</h2>
+
+            <h3>Unordered List</h3>
+            <ul>
+                <li>Web development</li>
+                <li>Programming</li>
+                <li>Reading</li>
+                <li>Designing websites</li>
+            </ul>
+
+            <h3>Ordered List</h3>
+            <ol>
+                <li>Learn HTML</li>
+                <li>Learn CSS</li>
+                <li>Learn JavaScript</li>
+                <li>Build a website</li>
+            </ol>
+
+            <h3>Description List</h3>
+            <dl>
+                <dt>HTML</dt>
+                <dd>Creates the structure of a web page.</dd>
+
+                <dt>CSS</dt>
+                <dd>Styles and formats a web page.</dd>
+
+                <dt>JavaScript</dt>
+                <dd>Adds interactivity to a web page.</dd>
+            </dl>
+        </section>
+        <hr>
+
+        <section id="table">
+            <h2>Student Details</h2>
+
+            <table border="1">
+                <caption>My Course Details</caption>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Level</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>HTML</td>
+                        <td>Beginner</td>
+                        <td>Learning</td>
+                    </tr>
+                    <tr>
+                        <td>CSS</td>
+                        <td>Beginner</td>
+                        <td>Next</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript</td>
+                        <td>Beginner</td>
+                        <td>Upcoming</td>
+                    </tr>
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="3">End of course details</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+        <hr>
+
+        <section id="registration">
+            <h2>Advanced Student Registration Form</h2>
+
+            <form action="#" method="post" autocomplete="on">
+
+                <fieldset>
+                    <legend>Personal Details</legend>
+
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your name" minlength="3" maxlength="30" required>
+                    <br><br>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="example@gmail.com" required>
+                    <br><br>
+
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password"
+                           minlength="6" maxlength="12" required>
+                    <br><br>
+
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone"
+                           pattern="[0-9]{10}" placeholder="10-digit number" required>
+                    <br><br>
+
+                    <label for="dob">Date of Birth:</label>
+                    <input type="date" id="dob" name="dob" required>
+                    <br><br>
+
+                    <label for="roll">Roll Number:</label>
+                    <input type="number" id="roll" name="roll"
+                           min="1" max="100" step="1" required>
+                    <br><br>
+
+                    Gender:
+                    <input type="radio" id="male" name="gender" value="Male" checked>
+                    <label for="male">Male</label>
+
+                    <input type="radio" id="female" name="gender" value="Female">
+                    <label for="female">Female</label>
+
+                    <input type="radio" id="other" name="gender" value="Other">
+                    <label for="other">Other</label>
+                </fieldset>
+
+                <br>
+
+                <fieldset>
+                    <legend>Education Details</legend>
+
+                    <label for="class">Select Class:</label>
+                    <select id="class" name="class" required>
+                        <option value="">--Select--</option>
+                        <optgroup label="Middle School">
+                            <option value="6">Class 6</option>
+                            <option value="7">Class 7</option>
+                            <option value="8">Class 8</option>
+                        </optgroup>
+                        <optgroup label="Secondary School">
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                        </optgroup>
+                    </select>
+                    <br><br>
+
+                    <label for="division">Division:</label>
+                    <input type="text" id="division" name="division"
+                           list="division-list" placeholder="Select or type">
+                    <datalist id="division-list">
+                        <option value="A">
+                        <option value="B">
+                        <option value="C">
+                    </datalist>
+                    <br><br>
+
+                    <label for="subjects">Favorite Subject:</label>
+                    <select id="subjects" name="subjects">
+                        <option value="html">HTML</option>
+                        <option value="maths">Mathematics</option>
+                        <option value="science">Science</option>
+                        <option value="english">English</option>
+                    </select>
+                    <br><br>
+
+                    Hobbies:<br>
+                    <input type="checkbox" id="reading" name="hobbies" value="Reading">
+                    <label for="reading">Reading</label>
+
+                    <input type="checkbox" id="sports" name="hobbies" value="Sports">
+                    <label for="sports">Sports</label>
+
+                    <input type="checkbox" id="drawing" name="hobbies" value="Drawing">
+                    <label for="drawing">Drawing</label>
+                    <br><br>
+
+                    <label for="progress">Interest Level:</label>
+                    <input type="range" id="progress" name="progress"
+                           min="0" max="100" value="50">
+                </fieldset>
+
+                <br>
+
+                <fieldset>
+                    <legend>Additional Information</legend>
+
+                    <label for="address">Address:</label><br>
+                    <textarea id="address" name="address" rows="4" cols="40"
+                              placeholder="Enter your address" maxlength="200"></textarea>
+                    <br><br>
+
+                    <label for="photo">Upload Student Photo:</label>
+                    <input type="file" id="photo" name="photo"
+                           accept="image/png, image/jpeg">
+                    <br><br>
+
+                    <label for="admission">Admission Time:</label>
+                    <input type="time" id="admission" name="admission">
+                    <br><br>
+
+                    <label for="website">Personal Website:</label>
+                    <input type="url" id="website" name="website"
+                           placeholder="https://example.com">
+                    <br><br>
+
+                    <label for="favorite-color">Favorite Color:</label>
+                    <input type="color" id="favorite-color" name="favorite-color"
+                           value="#0000ff">
+                </fieldset>
+
+                <br>
+
+                <input type="hidden" name="form-type" value="student-registration">
+
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I confirm that my details are correct.</label>
+                <br><br>
+
+                <button type="submit">Submit Form</button>
+                <button type="reset">Reset Form</button>
+
+            </form>
+        </section>
+        <hr>
+    </main>
+
+    <footer id="contact">
+        <hr>
+        <p>
+            Email: <a href="mailto:rutujadeshmukh@gmail.com">rutujadeshmukh@gmail.com</a><br>
+            Phone: 9960310522<br>
+            Address: Nashik, Maharashtra
+        </p>
+        <p>&copy; 2026 Rutuja Deshmukh</p>
+    </footer>
+</body>
+</html>
