@@ -207,7 +207,7 @@ full-stack-development-training-2026/
 │   └── exercises/                     ← Instructor-assigned exercise
 │
 ├── Day-02-CSS3/
-├── Day-03-JavaScript/
+├── Day-03-Bootstrap/
 ├── Day-04-Core-Java/
 ├── Day-05-Advanced-Java-JDBC/
 ├── Day-06-Spring-Boot-Full-Stack/
