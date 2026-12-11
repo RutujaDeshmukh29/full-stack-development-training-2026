@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberAware — Think Before You Click. An immersive, cursor-reactive cybersecurity awareness platform with attack anatomy, interactive labs, phishing forensics, and knowledge testing.">
+  <meta name="author" content="Rutuja Deshmukh">
+  <title>CyberAware | Think Before You Click</title>
+
+  <!-- Typography: Space Grotesk (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+
+<body>
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Scroll Progress Laser -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Global Reactive Neural Constellation Background -->
+  <canvas id="globalMeshCanvas" class="global-mesh-canvas" aria-hidden="true"></canvas>
+
+  <!-- Desktop Ambient Cursor Spotlight Aura -->
+  <div id="cursorAura" class="cursor-aura" aria-hidden="true"></div>
+
+  <!-- Cinematic Boot Curtain -->
+  <div id="bootCurtain" class="boot-curtain" aria-hidden="true">
+    <div class="boot-curtain-inner">
+      <svg class="boot-shield" viewBox="0 0 64 64" fill="none">
+        <path d="M32 6L10 15.5V30.5C10 44.5 19.6 57.1 32 60.5C44.4 57.1 54 44.5 54 30.5V15.5L32 6Z"
+              stroke="#36B8FF" stroke-width="2.2" fill="rgba(23, 107, 206, 0.2)"/>
+        <path d="M23 32.5L29 38.5L42 25.5" stroke="#E8F1FF" stroke-width="3"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p class="boot-title">CYBER<span>AWARE</span></p>
+      <div class="boot-bar"><span></span></div>
+      <p class="boot-status">CALIBRATING THREAT INTELLIGENCE HUD...</p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 1: STICKY GLASS HUD NAVIGATION BAR
+       ======================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="CyberAware Home">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18 3L5 8.5V17.2C5 25.1 10.55 32.15 18 34C25.45 32.15 31 25.1 31 17.2V8.5L18 3Z"
+                fill="url(#navShieldGrad)" stroke="#36B8FF" stroke-width="1.6"/>
+          <path d="M13 18.2L16.3 21.5L23.5 14.3" stroke="#E8F1FF" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="navShieldGrad" x1="5" y1="3" x2="31" y2="34" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#176BCE" stop-opacity="0.8"/>
+              <stop offset="1" stop-color="#080D18" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Cyber<span>Aware</span></span>
+          <span class="brand-sub">Digital Safety Grid</span>
+        </div>
+      </a>
+
+      <button type="button"
+              id="navToggleBtn"
+              class="nav-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="primaryNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primaryNav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#threats" class="nav-link">Threats</a></li>
+          <li><a href="#anatomy" class="nav-link">Attack Flow</a></li>
+          <li><a href="#protection" class="nav-link">Protection</a></li>
+          <li><a href="#simulation" class="nav-link">Simulation</a></li>
+          <li><a href="#quiz" class="nav-link">Quiz</a></li>
+          <li><a href="#threats" class="btn btn-primary btn-nav magnetic">Get Started</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         SECTION 2: CINEMATIC 3D HERO WITH CURSOR PARALLAX
+         ====================================================================== -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-gradient-orb orb-1" data-parallax="0.03"></div>
+        <div class="hero-gradient-orb orb-2" data-parallax="-0.025"></div>
+        <div class="hero-grid-overlay"></div>
+        <div class="scanline-overlay"></div>
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hud-pill hero-animate" style="--delay: 0.1s;">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="scramble-text" data-scramble="THINK BEFORE YOU CLICK // DEFENSE MATRIX">THINK BEFORE YOU CLICK // DEFENSE MATRIX</span>
+          </div>
+
+          <h1 class="hero-title hero-animate" style="--delay: 0.22s;">
+            Your Digital World.<br>
+            <span class="accent-gradient">Your Responsibility.</span>
+          </h1>
+
+          <p class="hero-subtitle hero-animate" style="--delay: 0.34s;">
+            The internet connects us to everything. Learn how cyberattacks unfold behind everyday
+            emails, links, and downloads—and build sharp defensive instincts through interactive labs.
+          </p>
+
+          <div class="hero-actions hero-animate" style="--delay: 0.46s;">
+            <a href="#threats" class="btn btn-primary btn-glow magnetic">
+              <span>Explore Cyber Threats</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#quiz" class="btn btn-secondary magnetic">
+              <span>Test Your Knowledge</span>
+            </a>
+          </div>
+
+          <!-- Informative Telemetry Stats -->
+          <div class="hero-telemetry hero-animate" style="--delay: 0.58s;">
+            <div class="telemetry-cell spotlight-card">
+              <span class="telemetry-value"><span class="count-up" data-target="91">0</span>%</span>
+              <span class="telemetry-label">Cyberattacks begin with a phishing lure</span>
+            </div>
+            <div class="telemetry-cell spotlight-card">
+              <span class="telemetry-value"><span class="count-up" data-target="99">0</span>.9%</span>
+              <span class="telemetry-label">Automated account takeovers stopped by 2FA</span>
+            </div>
+            <div class="telemetry-cell spotlight-card">
+              <span class="telemetry-value"><span class="count-up" data-target="12">0</span>+</span>
+              <span class="telemetry-label">Minimum characters for resilient passphrases</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Mouse-Reactive Holographic Shield Stage -->
+        <div class="hero-visual hero-animate" style="--delay: 0.28s;" aria-hidden="true">
+          <div id="heroShieldCard" class="shield-stage">
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+
+            <div class="shield-halo"></div>
+            <div class="orbit-ring orbit-outer"></div>
+            <div class="orbit-ring orbit-mid"></div>
+            <div class="orbit-ring orbit-inner"></div>
+            <div class="radar-sweep"></div>
+
+            <svg class="hero-shield-svg" viewBox="0 0 320 340" fill="none">
+              <g class="network-lines" stroke="#36B8FF" stroke-opacity="0.42" stroke-width="1.3" stroke-dasharray="5 5">
+                <line x1="160" y1="168" x2="36" y2="86"/>
+                <line x1="160" y1="168" x2="284" y2="86"/>
+                <line x1="160" y1="168" x2="34" y2="246"/>
+                <line x1="160" y1="168" x2="286" y2="246"/>
+              </g>
+
+              <g class="network-nodes">
+                <circle cx="36" cy="86" r="5.5" fill="#36B8FF"/>
+                <circle cx="284" cy="86" r="5.5" fill="#176BCE"/>
+                <circle cx="34" cy="246" r="4.5" fill="#176BCE"/>
+                <circle cx="286" cy="246" r="5.5" fill="#36B8FF"/>
+              </g>
+
+              <path d="M160 28L62 68V154C62 224 103.5 285.5 160 308C216.5 285.5 258 224 258 154V68L160 28Z"
+                    fill="url(#heroShieldBody)" stroke="url(#heroShieldStroke)" stroke-width="2.5"/>
+
+              <path d="M160 50L82 82.5V152.5C82 210 116 262 160 282C204 262 238 210 238 152.5V82.5L160 50Z"
+                    fill="rgba(8, 13, 24, 0.62)" stroke="#36B8FF" stroke-opacity="0.5" stroke-width="1.25"/>
+
+              <circle cx="160" cy="164" r="48" fill="rgba(23, 107, 206, 0.18)" stroke="#36B8FF" stroke-opacity="0.7" stroke-width="1.5"/>
+              <circle cx="160" cy="164" r="34" fill="rgba(54, 184, 255, 0.08)" stroke="#36B8FF" stroke-opacity="0.35" stroke-dasharray="3 4"/>
+              <path d="M140 165.5L153.5 179L182 150" stroke="#E8F1FF" stroke-width="4.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+
+              <defs>
+                <linearGradient id="heroShieldBody" x1="62" y1="28" x2="258" y2="308" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#176BCE" stop-opacity="0.45"/>
+                  <stop offset="0.55" stop-color="#111D30" stop-opacity="0.9"/>
+                  <stop offset="1" stop-color="#080D18" stop-opacity="0.98"/>
+                </linearGradient>
+                <linearGradient id="heroShieldStroke" x1="62" y1="28" x2="258" y2="308" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#36B8FF"/>
+                  <stop offset="1" stop-color="#176BCE"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <div class="hud-readout hud-readout-top">
+              <span>SHIELD // ONLINE</span>
+            </div>
+            <div class="hud-readout hud-readout-bottom" id="cursorCoordsReadout">
+              <span>TRACKING // READY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#threats" class="scroll-cue" aria-label="Scroll to threats section">
+        <span class="scroll-mouse"></span>
+        <span>SCROLL TO EXPLORE</span>
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         KINETIC TELEMETRY MARQUEE RIBBON
+         ====================================================================== -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>THINK BEFORE YOU CLICK</span><span class="dot">&bull;</span>
+        <span>VERIFY EVERY SENDER</span><span class="dot">&bull;</span>
+        <span>TWO-FACTOR AUTHENTICATION</span><span class="dot">&bull;</span>
+        <span>PATCH KNOWN VULNERABILITIES</span><span class="dot">&bull;</span>
+        <span>INSPECT URL DOMAINS</span><span class="dot">&bull;</span>
+        <span>ZERO TRUST MINDSET</span><span class="dot">&bull;</span>
+        <span>THINK BEFORE YOU CLICK</span><span class="dot">&bull;</span>
+        <span>VERIFY EVERY SENDER</span><span class="dot">&bull;</span>
+        <span>TWO-FACTOR AUTHENTICATION</span><span class="dot">&bull;</span>
+        <span>PATCH KNOWN VULNERABILITIES</span><span class="dot">&bull;</span>
+        <span>INSPECT URL DOMAINS</span><span class="dot">&bull;</span>
+        <span>ZERO TRUST MINDSET</span><span class="dot">&bull;</span>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         SECTION 3: UNDERSTANDING CYBER THREATS
+         ====================================================================== -->
+    <section id="threats" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag scramble-text reveal-seq" data-scramble="01 // THREAT INTELLIGENCE">01 // THREAT INTELLIGENCE</span>
+          <h2 class="reveal-seq">Know Your Enemy.</h2>
+          <p class="section-desc reveal-seq">
+            Cybercriminals exploit urgency, curiosity, and routine habits. Click any card to open a full
+            threat briefing covering attack mechanisms, warning signs, and recovery steps.
+          </p>
+        </div>
+
+        <div class="threats-grid">
+          <article class="glass-card spotlight-card tilt-card threat-card reveal-seq" data-threat="phishing">
+            <div class="threat-card-head">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <span class="severity-badge severity-critical">CRITICAL VECTOR</span>
+            </div>
+            <h3>Phishing Attacks</h3>
+            <p>Deceptive emails, SMS (smishing), and cloned login portals crafted to steal passwords, OTPs, and session cookies.</p>
+            <div class="threat-stat-mini">
+              <span>Common Lure:</span> Fake security or delivery alerts
+            </div>
+            <button type="button" class="card-action-btn" data-threat-trigger="phishing">
+              Inspect Threat Brief <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card threat-card reveal-seq" data-threat="malware">
+            <div class="threat-card-head">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                </svg>
+              </div>
+              <span class="severity-badge severity-high">HIGH IMPACT</span>
+            </div>
+            <h3>Malware &amp; Ransomware</h3>
+            <p>Trojans, info-stealers, and ransomware hidden inside pirated installers or email attachments that lock your personal files.</p>
+            <div class="threat-stat-mini">
+              <span>Common Lure:</span> Cracked apps &amp; `.exe` / `.zip` files
+            </div>
+            <button type="button" class="card-action-btn" data-threat-trigger="malware">
+              Inspect Threat Brief <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card threat-card reveal-seq" data-threat="identity">
+            <div class="threat-card-head">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+              </div>
+              <span class="severity-badge severity-high">SEVERE RISK</span>
+            </div>
+            <h3>Identity Theft</h3>
+            <p>Credential stuffing and social engineering used to impersonate victims, hijack primary email accounts, and open fraudulent credit.</p>
+            <div class="threat-stat-mini">
+              <span>Root Cause:</span> Reused passwords &amp; leaked data
+            </div>
+            <button type="button" class="card-action-btn" data-threat-trigger="identity">
+              Inspect Threat Brief <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card threat-card reveal-seq" data-threat="scams">
+            <div class="threat-card-head">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </div>
+              <span class="severity-badge severity-medium">WIDESPREAD</span>
+            </div>
+            <h3>Online Scams</h3>
+            <p>Fake remote jobs, crypto doubling schemes, and bogus tech-support popups pressuring victims into instant payments.</p>
+            <div class="threat-stat-mini">
+              <span>Core Tactic:</span> Manufactured fear &amp; greed
+            </div>
+            <button type="button" class="card-action-btn" data-threat-trigger="scams">
+              Inspect Threat Brief <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3B (NEW INFORMATIVE MODULE): ANATOMY OF AN ATTACK & URL DECODER
+         ====================================================================== -->
+    <section id="anatomy" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag scramble-text reveal-seq" data-scramble="02 // HOW ATTACKS WORK">02 // HOW ATTACKS WORK</span>
+          <h2 class="reveal-seq">Anatomy of a Cyber Attack.</h2>
+          <p class="section-desc reveal-seq">
+            Understanding the attacker's sequence makes it dramatically easier to stop them early.
+            Select any stage in the chain below to see how an attack progresses and where you break it.
+          </p>
+        </div>
+
+        <!-- Interactive 5-Stage Kill Chain -->
+        <div class="killchain-wrapper">
+          <div class="killchain-steps" role="tablist" aria-label="Cyber attack stages">
+            <button type="button" class="killchain-tab spotlight-card reveal-seq is-active" data-stage="recon" role="tab" aria-selected="true">
+              <span class="stage-num">01</span>
+              <span class="stage-name">Reconnaissance</span>
+            </button>
+            <button type="button" class="killchain-tab spotlight-card reveal-seq" data-stage="lure" role="tab" aria-selected="false">
+              <span class="stage-num">02</span>
+              <span class="stage-name">Lure &amp; Delivery</span>
+            </button>
+            <button type="button" class="killchain-tab spotlight-card reveal-seq" data-stage="trap" role="tab" aria-selected="false">
+              <span class="stage-num">03</span>
+              <span class="stage-name">Credential Trap</span>
+            </button>
+            <button type="button" class="killchain-tab spotlight-card reveal-seq" data-stage="escalation" role="tab" aria-selected="false">
+              <span class="stage-num">04</span>
+              <span class="stage-name">Account Takeover</span>
+            </button>
+            <button type="button" class="killchain-tab spotlight-card reveal-seq" data-stage="impact" role="tab" aria-selected="false">
+              <span class="stage-num">05</span>
+              <span class="stage-name">Exfiltration</span>
+            </button>
+          </div>
+
+          <div class="glass-card spotlight-card killchain-detail reveal-seq" id="killchainDetail" aria-live="polite">
+            <div class="killchain-col">
+              <span class="section-tag" id="kcStageLabel">Stage 01 // Reconnaissance</span>
+              <h3 id="kcTitle">Gathering Public Clues</h3>
+              <p id="kcAttackerDesc">
+                Attackers scan leaked breach databases and public social media profiles for your email,
+                phone number, job title, and trusted services so their upcoming message feels personalized.
+              </p>
+            </div>
+            <div class="killchain-col killchain-defense">
+              <h4>How You Break This Stage</h4>
+              <p id="kcDefenseDesc">
+                Keep personal profiles private, avoid sharing phone numbers or birthdates publicly, and
+                check email breach exposure on Have I Been Pwned.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual URL Dissection Guide -->
+        <div class="glass-card spotlight-card url-decoder reveal-seq">
+          <div class="url-decoder-head">
+            <span class="section-tag">Visual Field Guide</span>
+            <h3>How to Read a Suspicious URL Before Clicking</h3>
+            <p>
+              Attackers often hide fake domains inside long URLs by placing a trusted brand name in the
+              <strong>subdomain</strong>. Always read the domain right before the first single slash (<code>/</code>).
+            </p>
+          </div>
+
+          <div class="url-anatomy-visual">
+            <div class="url-part part-protocol">
+              <span class="url-chip">https://</span>
+              <span class="url-caption">Protocol (Encrypted, NOT proof of safety)</span>
+            </div>
+            <div class="url-part part-subdomain">
+              <span class="url-chip">secure-login.paypal.</span>
+              <span class="url-caption">Subdomain (Decoy controlled by owner)</span>
+            </div>
+            <div class="url-part part-domain">
+              <span class="url-chip">verify-account-check.com</span>
+              <span class="url-caption">TRUE DOMAIN (Who actually owns the site!)</span>
+            </div>
+            <div class="url-part part-path">
+              <span class="url-chip">/signin?id=482</span>
+              <span class="url-caption">Page Path</span>
+            </div>
+          </div>
+
+          <div class="url-compare-grid">
+            <div class="url-example safe">
+              <span class="badge-mini">SAFE</span>
+              <code>https://accounts.google.com/signin</code>
+              <p>True domain before <code>/</code> is <strong>google.com</strong>.</p>
+            </div>
+            <div class="url-example danger">
+              <span class="badge-mini">TRAP</span>
+              <code>https://accounts.google.com.login-check.ru/signin</code>
+              <p>True domain before <code>/</code> is <strong>login-check.ru</strong>, NOT Google!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: STAY PROTECTED + PASSWORD LAB + EMERGENCY PLAYBOOK
+         ====================================================================== -->
+    <section id="protection" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag scramble-text reveal-seq" data-scramble="03 // DIGITAL DEFENSE SYSTEM">03 // DIGITAL DEFENSE SYSTEM</span>
+          <h2 class="reveal-seq">Build Your Digital Defence.</h2>
+          <p class="section-desc reveal-seq">
+            Strong security comes from repeatable daily habits. Practice these six core defences,
+            test passphrase entropy locally, and memorize the 4-step emergency response playbook.
+          </p>
+        </div>
+
+        <div class="habits-grid">
+          <article class="glass-card spotlight-card tilt-card habit-card reveal-seq">
+            <div class="habit-top">
+              <span class="habit-number">01</span>
+              <svg class="habit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+              </svg>
+            </div>
+            <h3>Use Strong, Unique Passwords</h3>
+            <p>Create 12+ character passphrases with a password manager so a data leak on one platform never unlocks another.</p>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card habit-card reveal-seq">
+            <div class="habit-top">
+              <span class="habit-number">02</span>
+              <svg class="habit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <h3>Enable Two-Factor Authentication</h3>
+            <p>Prefer authenticator apps or hardware passkeys over SMS codes so stolen passwords alone cannot bypass your login.</p>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card habit-card reveal-seq">
+            <div class="habit-top">
+              <span class="habit-number">03</span>
+              <svg class="habit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+              </svg>
+            </div>
+            <h3>Avoid Suspicious Links</h3>
+            <p>Never sign in through urgent message links. Open a clean browser tab and navigate to the verified bookmark yourself.</p>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card habit-card reveal-seq">
+            <div class="habit-top">
+              <span class="habit-number">04</span>
+              <svg class="habit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </div>
+            <h3>Keep Software Updated</h3>
+            <p>Install operating system, browser, and router security patches quickly to close flaws exploited by automated malware.</p>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card habit-card reveal-seq">
+            <div class="habit-top">
+              <span class="habit-number">05</span>
+              <svg class="habit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M3 3l18 18"/>
+              </svg>
+            </div>
+            <h3>Protect Personal Information</h3>
+            <p>Audit social media privacy and avoid posting ID cards, boarding passes, or private contact data publicly.</p>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card habit-card reveal-seq">
+            <div class="habit-top">
+              <span class="habit-number">06</span>
+              <svg class="habit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+              </svg>
+            </div>
+            <h3>Use Secure Networks</h3>
+            <p>Do not log into banking or sensitive dashboards over open café/airport Wi-Fi; switch to cellular data or a trusted VPN.</p>
+          </article>
+        </div>
+
+        <!-- Interactive Educational Password Strength Lab -->
+        <div class="glass-card spotlight-card password-lab reveal-seq" aria-labelledby="pwLabHeading">
+          <div class="pw-lab-info">
+            <span class="section-tag">Interactive Security Lab</span>
+            <h3 id="pwLabHeading">Test Passphrase Strength Locally</h3>
+            <p>
+              Experiment with a <strong>fictional sample password</strong> (never type your real password)
+              to see how length and character variety exponentially increase resistance against brute-force attacks.
+            </p>
+            <div class="pw-presets">
+              <button type="button" class="preset-chip" data-sample="password123">Try: password123</button>
+              <button type="button" class="preset-chip" data-sample="Rutuja@2026">Try: Rutuja@2026</button>
+              <button type="button" class="preset-chip" data-sample="Orbit!Shield#94_Vertex">Try: Orbit!Shield#94_Vertex</button>
+            </div>
+          </div>
+
+          <div class="pw-lab-console">
+            <div class="pw-input-wrap">
+              <label for="pwLabInput" class="sr-only">Enter a fictional sample password</label>
+              <input type="text"
+                     id="pwLabInput"
+                     class="pw-input"
+                     placeholder="Type a fictional passphrase to analyze..."
+                     autocomplete="off"
+                     spellcheck="false">
+              <span id="pwStrengthBadge" class="pw-badge">AWAITING INPUT</span>
+            </div>
+
+            <div class="pw-meter-track" aria-hidden="true">
+              <div id="pwMeterFill" class="pw-meter-fill"></div>
+            </div>
+
+            <div class="pw-stats-row">
+              <span>Entropy: <strong id="pwEntropyText">0 bits</strong></span>
+              <span>Brute-Force Resistance: <strong id="pwCrackText">—</strong></span>
+            </div>
+
+            <ul class="pw-checks" id="pwChecksList">
+              <li data-check="length">12+ characters</li>
+              <li data-check="upper">Uppercase letter</li>
+              <li data-check="lower">Lowercase letter</li>
+              <li data-check="number">Number (0–9)</li>
+              <li data-check="symbol">Special symbol</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Emergency Response Playbook -->
+        <div class="playbook-block">
+          <div class="playbook-header reveal-seq">
+            <span class="section-tag">Incident Response</span>
+            <h3>Already Clicked a Suspicious Link? Take These 4 Steps Immediately</h3>
+          </div>
+          <div class="playbook-grid">
+            <article class="glass-card spotlight-card playbook-step reveal-seq">
+              <span class="step-tag">STEP 01</span>
+              <h4>Disconnect &amp; Stop</h4>
+              <p>If you downloaded a suspicious file, disconnect Wi-Fi immediately so malware cannot spread or phone home.</p>
+            </article>
+            <article class="glass-card spotlight-card playbook-step reveal-seq">
+              <span class="step-tag">STEP 02</span>
+              <h4>Change Passwords</h4>
+              <p>From a separate clean device, change the compromised password—plus any account where you reused it.</p>
+            </article>
+            <article class="glass-card spotlight-card playbook-step reveal-seq">
+              <span class="step-tag">STEP 03</span>
+              <h4>Revoke Sessions &amp; Enable 2FA</h4>
+              <p>Use "Sign out of all devices" in security settings, turn on 2FA, and check for unauthorized forwarding rules.</p>
+            </article>
+            <article class="glass-card spotlight-card playbook-step reveal-seq">
+              <span class="step-tag">STEP 04</span>
+              <h4>Scan &amp; Alert Bank</h4>
+              <p>Run a full antivirus scan and alert your bank or IT team immediately if payment or OTP details were exposed.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: INTERACTIVE PHISHING AWARENESS SIMULATION
+         ====================================================================== -->
+    <section id="simulation" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag scramble-text reveal-seq" data-scramble="04 // PHISHING FORENSICS LAB">04 // PHISHING FORENSICS LAB</span>
+          <h2 class="reveal-seq">Can You Spot the Trap?</h2>
+          <p class="section-desc reveal-seq">
+            Inspect the fictional security alert below. Click directly on every suspicious indicator
+            (there are <strong>5 hidden red flags</strong>), then submit your forensic report.
+          </p>
+        </div>
+
+        <div class="sim-layout">
+          <div class="glass-card spotlight-card email-simulator reveal-seq" aria-label="Fictional phishing email sample">
+            <div class="email-toolbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="sim-badge">FICTIONAL TRAINING SANDBOX &bull; SAFE TO INSPECT</span>
+              <span id="selectedCounter" class="selected-counter">0 / 5 Flagged</span>
+            </div>
+
+            <div class="email-header">
+              <div class="email-meta-row">
+                <span class="meta-label">From:</span>
+                <button type="button" class="hotspot" data-flag="sender">
+                  PayPal Security Team &lt;security-alert@paypa1-support-verify.com&gt;
+                </button>
+              </div>
+              <div class="email-meta-row">
+                <span class="meta-label">To:</span>
+                <span class="meta-static">user@example.com</span>
+              </div>
+              <div class="email-meta-row">
+                <span class="meta-label">Subject:</span>
+                <button type="button" class="hotspot" data-flag="urgency">
+                  URGENT: Account Suspended in 2 Hours — Immediate Action Required!
+                </button>
+              </div>
+            </div>
+
+            <div class="email-body">
+              <p>
+                <button type="button" class="hotspot" data-flag="greeting">
+                  Dear Valued Customer,
+                </button>
+              </p>
+              <p>
+                Our automated monitoring system detected unauthorized login attempts on your account.
+                To prevent permanent closure and frozen funds, you must verify your credentials within
+                the next <strong>2 hours</strong>.
+              </p>
+              <p>
+                Click the verification portal below to confirm your identity immediately:
+              </p>
+              <p class="email-link-wrap">
+                <button type="button" class="hotspot hotspot-link" data-flag="link">
+                  http://paypa1-login-check.ru/verify-account-now
+                </button>
+              </p>
+              <p>
+                You can also download and run the attached verification tool if the portal fails to load.
+              </p>
+
+              <div class="attachment-box">
+                <button type="button" class="hotspot hotspot-attachment" data-flag="attachment">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+                  </svg>
+                  <span>Account_Verification_Form.exe (1.4 MB)</span>
+                </button>
+              </div>
+
+              <p class="email-signoff">
+                Regards,<br>
+                Automated Security Compliance Desk
+              </p>
+            </div>
+
+            <div class="sim-controls">
+              <button type="button" id="checkSimBtn" class="btn btn-primary magnetic">Check My Analysis</button>
+              <button type="button" id="resetSimBtn" class="btn btn-secondary magnetic">Reset Simulation</button>
+            </div>
+          </div>
+
+          <aside class="glass-card spotlight-card sim-feedback-panel reveal-seq" id="simFeedbackPanel" aria-live="polite">
+            <div id="simDefaultState" class="sim-placeholder">
+              <span class="section-tag">Forensic Checklist</span>
+              <h3>Inspector Guide</h3>
+              <p>
+                Click directly on suspicious parts of the email—sender address, subject line, greeting,
+                URL, or attachment—to mark them before running your analysis.
+              </p>
+              <ul class="guide-checklist">
+                <li>Examine the exact spelling after the <code>@</code> symbol.</li>
+                <li>Spot manufactured deadlines designed to trigger panic.</li>
+                <li>Check protocol (<code>http</code> vs <code>https</code>), domain TLD, and file extensions.</li>
+              </ul>
+            </div>
+
+            <div id="simResultState" class="sim-results hidden">
+              <div class="sim-score-header">
+                <span class="section-tag">Forensic Report</span>
+                <h3 id="simScoreTitle">You spotted 0 of 5 red flags</h3>
+                <p id="simScoreSubtitle"></p>
+              </div>
+
+              <div id="simBreakdownList" class="sim-breakdown"></div>
+
+              <div class="sim-safety-note">
+                <strong>Golden Rule:</strong> Never log in through email links or launch executable attachments
+                from unexpected alerts. Open a fresh tab and visit the official website directly.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: CYBERSECURITY KNOWLEDGE QUIZ
+         ====================================================================== -->
+    <section id="quiz" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag scramble-text reveal-seq" data-scramble="05 // CYBER READINESS ASSESSMENT">05 // CYBER READINESS ASSESSMENT</span>
+          <h2 class="reveal-seq">How Cyber Aware Are You?</h2>
+          <p class="section-desc reveal-seq">
+            Test your real-world security judgment across five scenario challenges. Immediate feedback
+            and full explanations run directly in your browser.
+          </p>
+        </div>
+
+        <div class="glass-card spotlight-card quiz-card reveal-seq" id="quizContainer">
+          <div class="quiz-header">
+            <span id="quizProgressLabel" class="quiz-step">Question 1 of 5</span>
+            <span id="quizScoreLive" class="quiz-score-pill">Score: 0</span>
+          </div>
+
+          <div class="quiz-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="quizProgressBarTrack">
+            <div class="quiz-progress-fill" id="quizProgressFill" style="width: 20%;"></div>
+          </div>
+
+          <div id="quizQuestionView">
+            <h3 id="quizQuestionText" class="quiz-question">Loading question...</h3>
+            <div id="quizOptionsList" class="quiz-options" role="radiogroup" aria-labelledby="quizQuestionText"></div>
+
+            <div id="quizFeedbackBox" class="quiz-feedback hidden" aria-live="polite">
+              <p id="quizFeedbackStatus" class="feedback-status"></p>
+              <p id="quizFeedbackText" class="feedback-text"></p>
+            </div>
+
+            <div class="quiz-actions">
+              <button type="button" id="quizNextBtn" class="btn btn-primary hidden">Next Question &rarr;</button>
+            </div>
+          </div>
+
+          <div id="quizSummaryView" class="quiz-summary hidden" aria-live="polite">
+            <div class="summary-badge" id="quizFinalBadge">0 / 5</div>
+            <h3 id="quizFinalTitle">Assessment Complete</h3>
+            <p id="quizFinalMessage" class="summary-message"></p>
+
+            <div id="quizReviewList" class="quiz-review-list"></div>
+
+            <button type="button" id="quizRestartBtn" class="btn btn-primary magnetic">Restart Quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7: FINAL CALL TO ACTION
+         ====================================================================== -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="glass-card spotlight-card cta-box reveal-seq">
+          <span class="section-tag">Stay Alert &bull; Stay Protected</span>
+          <h2>Security Starts With You.</h2>
+          <p>Stay informed. Stay alert. Stay CyberAware.</p>
+          <a href="#protection" class="btn btn-primary btn-glow magnetic">Explore Digital Safety &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SECTION 8: FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col reveal-seq">
+          <a href="#home" class="brand footer-brand">
+            <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 3L5 8.5V17.2C5 25.1 10.55 32.15 18 34C25.45 32.15 31 25.1 31 17.2V8.5L18 3Z"
+                    fill="#111D30" stroke="#36B8FF" stroke-width="1.6"/>
+              <path d="M13 18.2L16.3 21.5L23.5 14.3" stroke="#E8F1FF" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="brand-name">Cyber<span>Aware</span></span>
+          </a>
+          <p class="footer-tagline">Think Before You Click. Stay Ahead of Threats.</p>
+          <p class="footer-desc">
+            An interactive cybersecurity awareness initiative helping everyday internet users
+            recognize online scams and adopt safer digital habits.
+          </p>
+        </div>
+
+        <div class="footer-col reveal-seq">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#threats">Understand Threats</a></li>
+            <li><a href="#anatomy">Attack Lifecycle</a></li>
+            <li><a href="#protection">Stay Protected</a></li>
+            <li><a href="#simulation">Phishing Simulation</a></li>
+            <li><a href="#quiz">Knowledge Quiz</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col reveal-seq">
+          <h4>Security Resources</h4>
+          <ul>
+            <li><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">CISA: Secure Our World</a></li>
+            <li><a href="https://staysafeonline.org/" target="_blank" rel="noopener noreferrer">National Cybersecurity Alliance</a></li>
+            <li><a href="https://owasp.org/" target="_blank" rel="noopener noreferrer">OWASP Security Foundation</a></li>
+            <li><a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col reveal-seq">
+          <h4>About &amp; Contact</h4>
+          <p class="footer-contact-item">Created by <strong>Rutuja Deshmukh</strong></p>
+          <p class="footer-contact-item">Full Stack Development Training 2026</p>
+          <p class="footer-contact-item">
+            <a href="mailto:rutuja.deshmukh29@gmail.com">rutuja.deshmukh29@gmail.com</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom reveal-seq">
+        <p>&copy; 2026 CyberAware. Built for educational purposes.</p>
+        <p class="disclaimer">
+          Disclaimer: CyberAware is an independent educational project and is not an official cybersecurity authority.
+          All simulation samples are fictional and no personal data is collected.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       THREAT DETAIL MODAL
+       ======================================================================== -->
+  <div id="threatModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="glass-card modal-dialog">
+      <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close threat details">&times;</button>
+      <span id="modalTag" class="section-tag">Threat Deep Dive</span>
+      <h3 id="modalTitle">Threat Title</h3>
+      <p id="modalSummary" class="modal-summary"></p>
+
+      <div class="modal-section">
+        <h4>Common Warning Signs</h4>
+        <ul id="modalSigns"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>How to Stay Protected</h4>
+        <ul id="modalPrevention"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Vanilla JavaScript -->
+  <script src="./js/main.js"></script>
+  <script src="./js/simulation.js"></script>
+  <script src="./js/quiz.js"></script>
+</body>
+
+</html>
