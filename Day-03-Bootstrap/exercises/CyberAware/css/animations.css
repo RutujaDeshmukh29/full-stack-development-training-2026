@@ -1,0 +1,173 @@
+/* ==========================================================================
+   CYBERAWARE CINEMATIC ANIMATIONS & SEQUENTIAL SCROLL CHOREOGRAPHY
+   ========================================================================== */
+
+@keyframes bootSweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.boot-bar span {
+  animation: bootSweep 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hero Staggered Entrance */
+@keyframes fadeUpReveal {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-animate {
+  opacity: 0;
+  animation: fadeUpReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Atmospheric Background Orbs */
+@keyframes driftOrbOne {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(55px, 40px) scale(1.1); }
+}
+
+@keyframes driftOrbTwo {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-45px, -35px) scale(1.08); }
+}
+
+.orb-1 { animation: driftOrbOne 18s ease-in-out infinite; }
+.orb-2 { animation: driftOrbTwo 22s ease-in-out infinite; }
+
+/* Floating Holographic Shield & Orbit Loops */
+@keyframes floatShield {
+  0%, 100% { transform: translateZ(48px) translateY(0); }
+  50% { transform: translateZ(48px) translateY(-10px); }
+}
+
+@keyframes pulseHalo {
+  0%, 100% { opacity: 0.65; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes scrollWheel {
+  0%, 100% { transform: translate(-50%, 0); opacity: 1; }
+  75% { transform: translate(-50%, 8px); opacity: 0.25; }
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.hero-shield-svg { animation: floatShield 5.5s ease-in-out infinite; }
+.shield-halo { animation: pulseHalo 4.5s ease-in-out infinite; }
+.orbit-outer { animation: spinSlow 36s linear infinite; }
+.orbit-mid { animation: spinReverse 28s linear infinite; }
+.orbit-inner { animation: spinSlow 20s linear infinite; }
+.radar-sweep { animation: spinSlow 7s linear infinite; }
+.scroll-mouse::after { animation: scrollWheel 1.8s ease-in-out infinite; }
+.marquee-track { animation: marqueeScroll 28s linear infinite; }
+.marquee-strip:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.pulse-dot {
+  animation: pulseBeacon 2.2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   ONE-BY-ONE CHOREOGRAPHED SCROLL REVEAL (.reveal-seq)
+   GPU-composited transform + opacity only for silky-smooth 60fps scrolling
+   ========================================================================== */
+.reveal-seq {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--seq-delay, 0ms);
+}
+
+.reveal-seq.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-backdrop:not(.hidden) .modal-dialog {
+  animation: modalReveal 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .boot-curtain,
+  .cursor-aura {
+    display: none !important;
+  }
+
+  .hero-animate,
+  .orb-1,
+  .orb-2,
+  .hero-shield-svg,
+  .shield-halo,
+  .orbit-outer,
+  .orbit-mid,
+  .orbit-inner,
+  .radar-sweep,
+  .scroll-mouse::after,
+  .marquee-track,
+  .pulse-dot {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .reveal-seq {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .btn,
+  .threat-card,
+  .habit-card,
+  .quiz-option-btn,
+  .quiz-progress-fill,
+  .pw-meter-fill {
+    transition: none !important;
+  }
+}
