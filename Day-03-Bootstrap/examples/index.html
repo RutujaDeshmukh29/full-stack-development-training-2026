@@ -4,17 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bootstrap Example</title>
+    <title>Rutuja Deshmukh</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
 
 </head>
 
 <body>
 
     <nav class="navbar md:navbar-expand bg-1">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Navbar</a>
+        <div class="container-fluid d-flex justify-content-between">
+            <a class="navbar-brand" href="#">Rutuja Deshmukh</a>
             <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
                 aria-controls="navbarDrawer" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon" aria-hidden="true"></span>
@@ -27,7 +28,10 @@
                 <div class="drawer-body mb-2 md:mb-0">
                     <ul class="nav navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#">Home</a>
+                            <a class="nav-link active" aria-current="page" href="#about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#skills">Skills</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#">Link</a>
@@ -59,6 +63,52 @@
             </dialog>
         </div>
     </nav>
+    <main class="banner-section">
+        <img class="banner-image" src="../images/home_banner.png"
+            alt="Rutuja Deshmukh - AI Engineer, Builder and Problem Solver">
+    </main>
+
+    <section class="about-section" id="about">
+        <h2>About Me</h2>
+
+        <div class="about-grid">
+            <div class="about-left">
+                <img class="profile-image" src="../../assets/profile.png" alt="Rutuja Deshmukh">
+                <h3>Hello, I am Rutuja Deshmukh</h3>
+                <p>
+                    I am learning full stack development and enjoy creating simple,
+                    useful websites. I like learning new things and improving my skills every day.
+                </p>
+            </div>
+
+            <div class="about-right">
+                <h3>My Information</h3>
+
+                <p><strong>Name:</strong> Rutuja Deshmukh</p>
+                <p><strong>Role:</strong> Full Stack Development Learner</p>
+                <p><strong>Education:</strong> Full Stack Development Training</p>
+                <p><strong>Learning:</strong> Java, HTML, CSS and Bootstrap</p>
+
+                <h3>My Goal</h3>
+                <p>
+                    My goal is to become a good web developer and build websites
+                    that are easy to use and helpful for people.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="skills">
+        <h2>My Skills</h2>
+
+        <ul class="skills-list">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Bootstrap</li>
+            <li>Java</li>
+        </ul>
+    </section>
+
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
         crossorigin="anonymous"></script>
