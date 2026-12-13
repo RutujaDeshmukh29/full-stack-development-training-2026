@@ -14,7 +14,9 @@
 [⬅️ Back to Training Home](../README.md) •
 [📝 Study Notes](./notes.md) •
 [💻 Session Examples](./examples) •
-[🧪 Exercise — Student Dashboard](./exercises)
+[🧪 Exercise — Student Dashboard](./exercises) •
+[💧 Mini-Project — PrepTrack Pro](./mini-project) •
+[🌐 Live Demo](https://preptrack-developerstudy-and-goal-t.vercel.app/)
 
 </div>
 
@@ -38,8 +40,13 @@ Day-04-Core-Java/
 │   ├── index.html                   ← Operators (arithmetic, assignment, comparison, logical) & if/else/switch
 │   ├── demo_function.html           ← Normal functions, parameterized functions, return values & innerHTML
 │   └── inputform.html               ← Form input reading (.value), onclick event & table cell update
-└── exercises/                       ← Instructor-assigned Day 04 exercise
-    └── index.html                   ← EduManage Student Dashboard (add, validate, search, delete & localStorage)
+├── exercises/                       ← Instructor-assigned Day 04 exercise
+│   └── index.html                   ← EduManage Student Dashboard (add, validate, search, delete & localStorage)
+└── mini-project/                    ← Day 04 Portfolio Mini-Project (PrepTrack Pro)
+    ├── README.md                    ← Standalone project README + live Vercel link
+    ├── index.html                   ← Crystal Flow Liquid-Glass study tracker UI
+    ├── styles.css                   ← Aqua Lagoon & Deep Ocean responsive glassmorphism
+    └── app.js                       ← Full CRUD, modal edit, chart, timer & JSON export/import
 ```
 
 ---
@@ -87,6 +94,19 @@ Day-04-Core-Java/
 
 ---
 
+## 💧 Mini-Project (`mini-project/`)
+
+### PrepTrack Pro — Developer Study & Goal Tracker — [mini-project/README.md](./mini-project/README.md)
+
+- **🌐 Live Demo (Vercel):** [https://preptrack-developerstudy-and-goal-t.vercel.app/](https://preptrack-developerstudy-and-goal-t.vercel.app/)
+- **Overview:** An upgraded **Crystal Flow Liquid-Glass** study & DSA goal tracking dashboard built with pure HTML5, CSS3, and Vanilla JavaScript.
+- **Core Capabilities:**
+  - Full CRUD + inline Edit Modal (`openEditModal`, `saveEditedRecord`), duplicate-safe topic validation, and confirmation delete.
+  - Real-time KPI metrics, editable Weekly Hours Goal, and a dynamic **Hours by Category** bar chart.
+  - Built-in **Focus Stopwatch** (`Start / Pause / Reset / Apply to Hours`), Table/Card dual view switcher, multi-filter + sort, JSON backup export/import, clipboard progress summary, and Dark/Light theme toggle persisted in `localStorage`.
+
+---
+
 ## 🔗 Useful Links & References
 
 | Resource | Link |
@@ -115,12 +135,13 @@ Day-04-Core-Java/
 - [x] Practiced normal, parameterized, and returning functions (`examples/demo_function.html`)
 - [x] Practiced form input capture and DOM updates (`examples/inputform.html`)
 - [x] Built the EduManage Student Dashboard CRUD app with search, delete & `localStorage` (`exercises/index.html`)
+- [x] Built & deployed **PrepTrack Pro** mini-project ([Live on Vercel](https://preptrack-developerstudy-and-goal-t.vercel.app/))
 - [x] Documented Day 04 overview (`README.md`) and study notes (`notes.md`)
 
 ---
 
 <div align="center">
 
-⬅️ [Day 03 — Bootstrap](../Day-03-Bootstrap/README.md) • [Repository Home](../README.md) • 📝 [Day 04 Notes](./notes.md) • ➡️ Next: Day 05 — Core / Advanced Java
+⬅️ [Day 03 — Bootstrap](../Day-03-Bootstrap/README.md) • [Repository Home](../README.md) • 📝 [Day 04 Notes](./notes.md) • ➡️ [Day 05 — SQL](../Day-05-SQL/README.md)
 
 </div>
