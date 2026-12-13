@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PrepTrack Pro — Developer Study, DSA & Full-Stack Goal Tracker with live analytics, focus timer, dual views, and JSON backup.">
+  <meta name="author" content="Rutuja Deshmukh">
+  <title>PrepTrack Pro | Developer Study &amp; Goal Tracker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <!-- Animated Watery Atmosphere: Caustics, Floating Bubbles & Flowing Waves -->
+  <div class="water-backdrop" aria-hidden="true">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="bubble-field">
+      <span class="bubble b1"></span>
+      <span class="bubble b2"></span>
+      <span class="bubble b3"></span>
+      <span class="bubble b4"></span>
+      <span class="bubble b5"></span>
+      <span class="bubble b6"></span>
+      <span class="bubble b7"></span>
+    </div>
+
+    <svg class="water-waves" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path class="wave wave-back" d="M0,192 C240,256 480,128 720,176 C960,224 1200,112 1440,176 L1440,320 L0,320 Z"></path>
+      <path class="wave wave-mid" d="M0,224 C300,160 600,272 900,208 C1150,155 1300,240 1440,208 L1440,320 L0,320 Z"></path>
+      <path class="wave wave-front" d="M0,256 C220,288 460,208 720,245 C980,282 1220,210 1440,248 L1440,320 L0,320 Z"></path>
+    </svg>
+  </div>
+
+  <!-- ================= TOPBAR ================= -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.5C12 2.5 5.5 9.8 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 9.8 12 2.5 12 2.5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 15.2a2.8 2.8 0 0 0 2.6 2.3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>PrepTrack <span class="pro-chip">PRO</span></h1>
+          </div>
+          <p class="brand-sub">Crystal Flow &bull; Study, DSA &amp; Full-Stack Analytics</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="themeToggleBtn" class="btn btn-ghost" aria-label="Toggle dark or light theme">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
+        </button>
+        <button type="button" id="loadSamplesBtn" class="btn btn-ghost">Load Samples</button>
+        <button type="button" id="exportJsonBtn" class="btn btn-ghost">Export JSON</button>
+        <label for="importJsonInput" class="btn btn-ghost import-label">
+          Import JSON
+          <input type="file" id="importJsonInput" accept="application/json,.json" class="sr-only">
+        </label>
+        <button type="button" id="copySummaryBtn" class="btn btn-primary">Copy Summary</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- Toast Notification -->
+    <div id="statusToast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- ================= KPI STATS ROW ================= -->
+    <section class="stats-grid" aria-label="Study metrics">
+      <article class="glass-card stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Total Topics</span>
+          <span class="stat-icon icon-sage" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+            </svg>
+          </span>
+        </div>
+        <strong id="statTotalTopics" class="stat-value">0</strong>
+        <span class="stat-foot" id="statActiveCount">0 active in queue</span>
+      </article>
+
+      <article class="glass-card stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Completed</span>
+          <span class="stat-icon icon-emerald" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </span>
+        </div>
+        <strong id="statCompleted" class="stat-value text-green">0</strong>
+        <span class="stat-foot" id="statHardCount">0 hard topics mastered</span>
+      </article>
+
+      <article class="glass-card stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Hours vs Weekly Goal</span>
+          <span class="stat-icon icon-teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
+            </svg>
+          </span>
+        </div>
+        <div class="goal-value-row">
+          <strong id="statTotalHours" class="stat-value text-cyan">0 hrs</strong>
+          <label class="goal-edit" title="Set weekly hour goal">
+            / <input type="number" id="weeklyGoalInput" min="1" max="100" value="15" aria-label="Weekly goal hours"> hrs
+          </label>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="goalBarFill" class="progress-fill fill-cyan"></div>
+        </div>
+      </article>
+
+      <article class="glass-card stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Completion Rate</span>
+          <span class="stat-icon icon-slate" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 7h4v4"/>
+            </svg>
+          </span>
+        </div>
+        <strong id="statRate" class="stat-value text-purple">0%</strong>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressBarFill" class="progress-fill"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= WORKSPACE SPLIT: ANALYTICS + TIMER + FORM ================= -->
+    <section class="workspace-grid">
+      <!-- Left Column: Category Hours Analytics + Focus Stopwatch -->
+      <div class="side-stack">
+        <!-- Live Category Breakdown Chart -->
+        <article class="glass-card panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Hours by Category</h2>
+              <p class="panel-sub">Live distribution across your tech stack</p>
+            </div>
+            <span class="mini-pill">Live Chart</span>
+          </div>
+          <div id="categoryChart" class="category-chart" aria-live="polite"></div>
+        </article>
+
+        <!-- Built-in Study Focus Timer -->
+        <article class="glass-card panel-card timer-card">
+          <div class="panel-head">
+            <div>
+              <h2>Live Focus Timer</h2>
+              <p class="panel-sub">Track a session and apply it directly to Hours</p>
+            </div>
+            <span id="timerStateBadge" class="mini-pill">IDLE</span>
+          </div>
+
+          <div class="timer-display" id="timerDisplay">00:00:00</div>
+
+          <div class="timer-actions">
+            <button type="button" id="timerStartPauseBtn" class="btn btn-primary btn-sm">Start</button>
+            <button type="button" id="timerResetBtn" class="btn btn-ghost btn-sm">Reset</button>
+            <button type="button" id="timerApplyBtn" class="btn btn-secondary btn-sm">Apply to Hours</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Right Column: Add New Study Record Form -->
+      <section class="glass-card panel-card form-section" aria-labelledby="formHeading">
+        <div class="panel-head">
+          <div>
+            <h2 id="formHeading">Log New Study Record</h2>
+            <p class="panel-sub">Capture topics, hours, difficulty, status, and resource takeaways.</p>
+          </div>
+          <span class="mini-pill pill-cyan">Auto-Saved</span>
+        </div>
+
+        <form id="prepForm" novalidate>
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="topicInput">Topic / Problem Title <span class="req">*</span></label>
+              <input type="text" id="topicInput" placeholder="e.g., Binary Search &amp; Lower Bound" maxlength="80" required>
+            </div>
+
+            <div class="field">
+              <label for="categoryInput">Category <span class="req">*</span></label>
+              <select id="categoryInput" required>
+                <option value="DSA">DSA</option>
+                <option value="Java &amp; Backend">Java &amp; Backend</option>
+                <option value="Frontend">Frontend</option>
+                <option value="SQL &amp; DB">SQL &amp; DB</option>
+                <option value="AI &amp; ML">AI &amp; ML</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="hoursInput">Hours Studied <span class="req">*</span></label>
+              <input type="number" id="hoursInput" min="0.5" max="24" step="0.5" placeholder="e.g., 2.5" required>
+            </div>
+
+            <div class="field">
+              <label for="difficultyInput">Difficulty</label>
+              <select id="difficultyInput">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="statusInput">Status</label>
+              <select id="statusInput">
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Planned">Planned</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="notesInput">Key Takeaway / Resource Link Note (optional)</label>
+              <input type="text" id="notesInput" placeholder="e.g., Practiced O(log n) search + 5 LeetCode problems" maxlength="160">
+            </div>
+          </div>
+
+          <p id="formError" class="form-error hidden" role="alert"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">+ Add Record</button>
+            <button type="reset" class="btn btn-ghost">Reset Form</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <!-- ================= RECORDS EXPLORER (TABLE + CARD GRID VIEWS) ================= -->
+    <section class="glass-card panel-card records-section" aria-labelledby="recordsHeading">
+      <div class="records-toolbar">
+        <div>
+          <h2 id="recordsHeading">Study Records Explorer</h2>
+          <p class="panel-sub">
+            Showing <strong id="visibleCount">0</strong> of <strong id="totalCount">0</strong> records
+          </p>
+        </div>
+
+        <div class="filter-controls">
+          <input type="search" id="searchInput" class="control-input" placeholder="Search topic or note..." aria-label="Search study records">
+
+          <select id="filterCategory" class="control-select" aria-label="Filter by category">
+            <option value="ALL">All Categories</option>
+            <option value="DSA">DSA</option>
+            <option value="Java &amp; Backend">Java &amp; Backend</option>
+            <option value="Frontend">Frontend</option>
+            <option value="SQL &amp; DB">SQL &amp; DB</option>
+            <option value="AI &amp; ML">AI &amp; ML</option>
+          </select>
+
+          <select id="filterStatus" class="control-select" aria-label="Filter by status">
+            <option value="ALL">All Statuses</option>
+            <option value="Completed">Completed</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Planned">Planned</option>
+          </select>
+
+          <select id="sortSelect" class="control-select" aria-label="Sort records">
+            <option value="newest">Sort: Newest</option>
+            <option value="hours-desc">Hours: High → Low</option>
+            <option value="hours-asc">Hours: Low → High</option>
+            <option value="difficulty">Difficulty: Hard → Easy</option>
+          </select>
+
+          <div class="view-toggle" role="group" aria-label="Switch layout view">
+            <button type="button" id="viewTableBtn" class="view-btn is-active" aria-pressed="true">Table</button>
+            <button type="button" id="viewCardsBtn" class="view-btn" aria-pressed="false">Cards</button>
+          </div>
+
+          <button type="button" id="clearAllBtn" class="btn btn-danger-outline btn-sm">Clear All</button>
+        </div>
+      </div>
+
+      <!-- Table View -->
+      <div id="tableViewWrap" class="table-wrap">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>Topic &amp; Notes</th>
+              <th>Category</th>
+              <th>Difficulty</th>
+              <th>Hours</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Card Grid View -->
+      <div id="cardsViewWrap" class="records-cards-grid hidden"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Built by <strong>Rutuja Deshmukh</strong> &bull; PrepTrack Pro (HTML5 + CSS3 + Vanilla JS)</span>
+      <span>100% Client-Side &bull; Data persisted privately in <code>localStorage</code></span>
+    </div>
+  </footer>
+
+  <!-- ================= EDIT RECORD MODAL ================= -->
+  <div id="editModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="glass-card modal-dialog">
+      <div class="modal-head">
+        <h3 id="editModalTitle">Edit Study Record</h3>
+        <button type="button" id="editModalCloseBtn" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="editForm" novalidate>
+        <input type="hidden" id="editRecordId">
+
+        <div class="form-grid modal-form-grid">
+          <div class="field field-full">
+            <label for="editTopicInput">Topic / Problem Title</label>
+            <input type="text" id="editTopicInput" maxlength="80" required>
+          </div>
+
+          <div class="field">
+            <label for="editCategoryInput">Category</label>
+            <select id="editCategoryInput">
+              <option value="DSA">DSA</option>
+              <option value="Java &amp; Backend">Java &amp; Backend</option>
+              <option value="Frontend">Frontend</option>
+              <option value="SQL &amp; DB">SQL &amp; DB</option>
+              <option value="AI &amp; ML">AI &amp; ML</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="editHoursInput">Hours Studied</label>
+            <input type="number" id="editHoursInput" min="0.5" max="24" step="0.5" required>
+          </div>
+
+          <div class="field">
+            <label for="editDifficultyInput">Difficulty</label>
+            <select id="editDifficultyInput">
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="editStatusInput">Status</label>
+            <select id="editStatusInput">
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Planned">Planned</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <label for="editNotesInput">Key Takeaway / Note</label>
+            <input type="text" id="editNotesInput" maxlength="160">
+          </div>
+        </div>
+
+        <p id="editFormError" class="form-error hidden" role="alert"></p>
+
+        <div class="form-actions modal-actions">
+          <button type="button" id="editCancelBtn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+
+</html>
