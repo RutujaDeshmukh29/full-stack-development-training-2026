@@ -52,10 +52,9 @@ Instead of static cards, every tile in this Bento Grid serves as an interactive 
 mini-project/
 ├── index.html        # Semantic HTML5 knowledge modules, table, accordions & radio states
 ├── styles.css        # Complete CSS3 themes, Bento Grid, Box Model visual & breakpoints
+├── logo.png          # Profile logo (self-contained for standalone deployment)
 └── README.md         # Standalone documentation for this mini-project
 ```
-
-*(Uses your profile logo from [`../images/logo.png`](../images/logo.png).)*
 
 ---
 
