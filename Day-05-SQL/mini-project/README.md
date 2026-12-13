@@ -4,20 +4,28 @@
 
 **Day 05 Mini-Project • SQLite 3 (WebAssembly) + HTML5 + CSS3 + Vanilla JS**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-PlacePulse%20SQL-22C55E?style=for-the-badge&logo=vercel&logoColor=white)](https://placepulse-eight.vercel.app/)
 ![SQLite](https://img.shields.io/badge/SQLite%203-WASM%20Live-0284C7?style=for-the-badge&logo=sqlite&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla%20ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-*A relational Campus Placement & Course Analytics database featuring a normalized **3-table SQLite schema** (`Departments`, `Students`, `Applications`), **10 practical analytical & constraint-testing SQL queries**, a Mermaid ER diagram, and an interactive browser-based **SQLite 3 WASM Console** deployable directly on Vercel.*
+*A relational Campus Placement & Course Analytics database featuring a normalized **3-table SQLite schema** (`Departments`, `Students`, `Applications`), **10 practical analytical & constraint-testing SQL queries**, a Mermaid ER diagram, and an interactive browser-based **SQLite 3 WASM Console** deployed live on Vercel.*
 
-[🚀 Open Workbench](./index.html) •
+[🌐 Live Website](https://placepulse-eight.vercel.app/) •
+[🚀 Open Local](./index.html) •
 [📜 Schema SQL](./schema.sql) •
 [🔍 10 Analytical Queries](./queries.sql) •
 [💾 SQLite DB](./database/placement.db) •
 [⬅️ Back to Day 05](../README.md)
 
 </div>
+
+---
+
+## 🌐 Live Deployment
+
+- **Live Workbench (Vercel):** [https://placepulse-eight.vercel.app/](https://placepulse-eight.vercel.app/)
 
 ---
 

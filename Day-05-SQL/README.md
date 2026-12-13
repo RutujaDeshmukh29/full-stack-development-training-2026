@@ -14,7 +14,8 @@
 [📝 Study Notes](./notes.md) •
 [💾 Database](./database/practice.db) •
 [📜 SQL Queries](./queries) •
-[🗄️ Mini-Project — PlacePulse SQL](./mini-project)
+[🗄️ Mini-Project — PlacePulse SQL](./mini-project) •
+[🌐 Live Demo](https://placepulse-eight.vercel.app/)
 
 </div>
 
@@ -176,9 +177,10 @@ flowchart TD
 
 ### PlacePulse SQL — Campus Placement & Course Analytics Workbench — [mini-project/README.md](./mini-project/README.md)
 
+- **🌐 Live Demo (Vercel):** [https://placepulse-eight.vercel.app/](https://placepulse-eight.vercel.app/)
 - **3-Table Relational Schema:** `Departments` (`PK`, `UNIQUE`) → `Students` (`FK`, `CHECK cgpa 0–10`) → `Applications` (`FK`, `CHECK`, composite `UNIQUE(student_id, company_name, role)`).
 - **10 Practical SQL Queries:** Dept-wise averages, placement rates, 3-table recruiter `INNER JOIN` report, unapplied gap detection (`LEFT JOIN ... IS NULL`), high-CGPA unselected pool (`HAVING`), funnel share, and live constraint-protection tests.
-- **Browser SQLite 3 WASM Workbench:** Interactive web UI ([index.html](./mini-project/index.html)) that runs real SQLite queries in the browser and is ready for standalone deployment on Vercel (`Root Directory: Day-05-SQL/mini-project`).
+- **Browser SQLite 3 WASM Workbench:** Interactive web UI ([index.html](./mini-project/index.html)) running real SQLite queries client-side in WebAssembly.
 
 ---
 
