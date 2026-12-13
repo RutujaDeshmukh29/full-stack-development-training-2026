@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PlacePulse SQL — Interactive Campus Placement & Course Analytics SQLite 3 Workbench with ER Diagram, 10 Analytical JOIN Queries, Live SQL Console & CSV Export.">
+  <meta name="author" content="Rutuja Deshmukh">
+  <title>PlacePulse SQL | Campus Placement &amp; Analytics Workbench</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <!-- Obsidian-Emerald Rim-Lit Database Platters & Precision Grid Backdrop -->
+  <div class="db-backdrop" aria-hidden="true">
+    <div class="db-grid-overlay"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="emerald-rings">
+      <span class="emerald-ring r1"></span>
+      <span class="emerald-ring r2"></span>
+      <span class="emerald-ring r3"></span>
+      <span class="emerald-ring r4"></span>
+    </div>
+  </div>
+
+  <!-- ================= TOPBAR ================= -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5.5" rx="7.5" ry="3"/>
+            <path d="M4.5 5.5v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5"/>
+            <path d="M4.5 12v6.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>PlacePulse <span class="pro-chip">SQLITE 3</span></h1>
+            <span id="engineStatusPill" class="engine-pill">Initializing SQLite...</span>
+          </div>
+          <p class="brand-sub">College Placement Guide &amp; Relational SQLite Analytics Studio</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="themeToggleBtn" class="btn btn-ghost" aria-label="Toggle dark or light theme">
+          <span id="themeIcon">☀️</span> <span id="themeLabel">Light</span>
+        </button>
+        <button type="button" id="downloadSchemaBtn" class="btn btn-ghost">Download schema.sql</button>
+        <button type="button" id="exportCsvBtn" class="btn btn-ghost">Export CSV</button>
+        <button type="button" id="resetDbBtn" class="btn btn-primary">Reset DB</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <div id="statusToast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- ================= COMPACT HERO BANNER ================= -->
+    <section class="hero-strip" aria-label="Placement guide overview">
+      <div class="hero-pill">
+        <span class="pill-dot-icon" aria-hidden="true">↗</span>
+        <span>College Placement Guide &bull; Real SQLite 3 Analytics</span>
+      </div>
+      <h2 class="hero-headline">
+        Driven by Relational Data.<br>
+        <span class="hero-headline-outline">Built for Placement Impact.</span>
+      </h2>
+      <p class="hero-desc">
+        Explore normalized campus placement records across <strong>Departments</strong>, <strong>Students</strong>, and <strong>Applications</strong>—run live <code>JOIN</code> &amp; aggregate queries or test real database constraints right in your browser.
+      </p>
+    </section>
+
+    <!-- ================= LIVE SQL KPI ROW ================= -->
+    <section class="stats-grid" aria-label="Live database placement metrics">
+      <article class="glass-card stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Enrolled Students</span>
+          <span class="stat-icon icon-sky" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+        </div>
+        <strong id="kpiStudents" class="stat-value">0</strong>
+        <span class="stat-foot" id="kpiDeptsSub">Across 0 departments</span>
+      </article>
+
+      <article class="glass-card stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Placement Rate</span>
+          <span class="stat-icon icon-teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </span>
+        </div>
+        <strong id="kpiPlacementRate" class="stat-value text-teal">0%</strong>
+        <span class="stat-foot" id="kpiPlacedSub">0 students selected</span>
+      </article>
+
+      <article class="glass-card stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Highest Package</span>
+          <span class="stat-icon icon-cyan" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 7h4v4"/>
+            </svg>
+          </span>
+        </div>
+        <strong id="kpiMaxPkg" class="stat-value text-primary">0 LPA</strong>
+        <span class="stat-foot" id="kpiAvgPkgSub">Avg Selected: 0 LPA</span>
+      </article>
+
+      <article class="glass-card stat-card">
+        <div class="stat-head">
+          <span class="stat-label">Unapplied (LEFT JOIN)</span>
+          <span class="stat-icon icon-amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01"/>
+            </svg>
+          </span>
+        </div>
+        <strong id="kpiUnapplied" class="stat-value text-amber">0</strong>
+        <span class="stat-foot" id="kpiUnappliedSub">Students with 0 applications</span>
+      </article>
+    </section>
+
+    <!-- ================= INTERACTIVE 3-TABLE ER SCHEMA ================= -->
+    <section class="glass-card panel-card" aria-labelledby="schemaHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="schemaHeading">Relational Schema &amp; Foreign Key Map</h2>
+          <p class="panel-sub">Click any table card to query <code>SELECT * FROM &lt;table&gt;</code> in real SQLite</p>
+        </div>
+        <span class="mini-pill">PRAGMA foreign_keys = ON</span>
+      </div>
+
+      <div class="er-grid">
+        <button type="button" class="er-table-card" data-table="Departments">
+          <div class="er-table-head">
+            <strong>Departments</strong>
+            <span class="er-rel-badge">Parent (1)</span>
+          </div>
+          <ul class="er-cols">
+            <li><span class="key-tag tag-pk">PK</span> <code>dept_id</code> <small>INTEGER</small></li>
+            <li><span class="key-tag tag-uq">UQ</span> <code>dept_name</code> <small>TEXT</small></li>
+            <li><span class="key-tag tag-uq">UQ</span> <code>dept_code</code> <small>TEXT</small></li>
+            <li><span class="key-tag tag-col">•</span> <code>hod_name, building</code> <small>TEXT</small></li>
+          </ul>
+        </button>
+
+        <div class="er-connector" aria-hidden="true">
+          <span>1 ───&lt; N</span>
+          <small>dept_id FK</small>
+        </div>
+
+        <button type="button" class="er-table-card" data-table="Students">
+          <div class="er-table-head">
+            <strong>Students</strong>
+            <span class="er-rel-badge">Child / Parent</span>
+          </div>
+          <ul class="er-cols">
+            <li><span class="key-tag tag-pk">PK</span> <code>student_id</code> <small>INTEGER</small></li>
+            <li><span class="key-tag tag-uq">UQ</span> <code>email</code> <small>TEXT</small></li>
+            <li><span class="key-tag tag-chk">CHK</span> <code>cgpa</code> <small>0.0 – 10.0</small></li>
+            <li><span class="key-tag tag-fk">FK</span> <code>dept_id → Departments</code></li>
+          </ul>
+        </button>
+
+        <div class="er-connector" aria-hidden="true">
+          <span>1 ───&lt; N</span>
+          <small>student_id FK</small>
+        </div>
+
+        <button type="button" class="er-table-card" data-table="Applications">
+          <div class="er-table-head">
+            <strong>Applications</strong>
+            <span class="er-rel-badge">Child (N)</span>
+          </div>
+          <ul class="er-cols">
+            <li><span class="key-tag tag-pk">PK</span> <code>app_id</code> <small>INTEGER</small></li>
+            <li><span class="key-tag tag-fk">FK</span> <code>student_id → Students</code></li>
+            <li><span class="key-tag tag-uq">UQ</span> <code>(student, company, role)</code></li>
+            <li><span class="key-tag tag-chk">CHK</span> <code>status, package_lpa ≥ 0</code></li>
+          </ul>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= WORKBENCH: 10 PRESETS + CHART | SQL CONSOLE + RESULTS ================= -->
+    <section class="workbench-grid">
+      <!-- Left Rail: 10 Preset Queries + Dept Chart -->
+      <div class="side-stack">
+        <article class="glass-card panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>10 Analytical SQL Presets</h2>
+              <p class="panel-sub">Click any query to load and execute live</p>
+            </div>
+            <span class="mini-pill">SQLite 3</span>
+          </div>
+          <div id="presetList" class="preset-list"></div>
+        </article>
+
+        <article class="glass-card panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Placed vs Students by Dept</h2>
+              <p class="panel-sub">Computed live via <code>LEFT JOIN + GROUP BY</code></p>
+            </div>
+            <span class="mini-pill pill-teal">Live SQL Chart</span>
+          </div>
+          <div id="deptChart" class="dept-chart" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <!-- Right Main: SQL Console + Output Table + Quick Insert -->
+      <div class="main-stack">
+        <section class="glass-card panel-card" aria-labelledby="consoleHeading">
+          <div class="panel-head">
+            <div>
+              <h2 id="consoleHeading">Interactive SQL Console</h2>
+              <p id="queryInsight" class="panel-sub">Run any SELECT, JOIN, GROUP BY, INSERT, UPDATE or constraint test (Ctrl + Enter)</p>
+            </div>
+            <span id="queryMeta" class="mini-pill">Ready</span>
+          </div>
+
+          <label for="sqlEditor" class="sr-only">SQLite Query Editor</label>
+          <textarea id="sqlEditor" class="sql-editor" rows="8" spellcheck="false"></textarea>
+
+          <div class="console-actions">
+            <button type="button" id="runQueryBtn" class="btn btn-primary btn-pill-icon">
+              <span>Run SQL Query</span>
+              <span class="btn-circle-icon" aria-hidden="true">▶</span>
+            </button>
+            <button type="button" id="clearEditorBtn" class="btn btn-ghost">Clear</button>
+            <span class="shortcut-hint">Shortcut: <code>Ctrl + Enter</code></span>
+          </div>
+
+          <div id="resultError" class="sql-error hidden" role="alert"></div>
+
+          <div id="resultTableWrap" class="table-wrap">
+            <table class="results-table">
+              <thead id="resultHead"></thead>
+              <tbody id="resultBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Quick Interactive INSERT (Tests FK & UNIQUE Live!) -->
+        <section class="glass-card panel-card" aria-labelledby="insertHeading">
+          <div class="panel-head">
+            <div>
+              <h2 id="insertHeading">Quick Record Insert (Test Constraints Live)</h2>
+              <p class="panel-sub">Submits a real <code>INSERT INTO Applications</code> — duplicate <code>(student, company, role)</code> triggers SQLite's <code>UNIQUE</code> guard.</p>
+            </div>
+            <span class="mini-pill">DML + FK</span>
+          </div>
+
+          <form id="quickAppForm" class="quick-form">
+            <div class="field">
+              <label for="quickStudentSelect">Student</label>
+              <select id="quickStudentSelect" required></select>
+            </div>
+            <div class="field">
+              <label for="quickCompanyInput">Company</label>
+              <input type="text" id="quickCompanyInput" placeholder="e.g., Google" maxlength="50" required>
+            </div>
+            <div class="field">
+              <label for="quickRoleInput">Role</label>
+              <input type="text" id="quickRoleInput" placeholder="e.g., SWE Intern" maxlength="60" required>
+            </div>
+            <div class="field">
+              <label for="quickPackageInput">Package (LPA)</label>
+              <input type="number" id="quickPackageInput" min="0" max="100" step="0.5" value="12.0" required>
+            </div>
+            <div class="field">
+              <label for="quickStatusSelect">Status</label>
+              <select id="quickStatusSelect">
+                <option value="Applied">Applied</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="field field-submit">
+              <button type="submit" class="btn btn-primary">+ Insert via SQL</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Built by <strong>Rutuja Deshmukh</strong> &bull; PlacePulse SQL (Day 05 Mini-Project)</span>
+      <span>Real <strong>SQLite 3</strong> running 100% client-side in WebAssembly &bull; <a href="./schema.sql" download>schema.sql</a> &bull; <a href="./queries.sql" download>queries.sql</a></span>
+    </div>
+  </footer>
+
+  <!-- Official sql.js WebAssembly SQLite 3 Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+  <script src="./app.js"></script>
+</body>
+
+</html>
