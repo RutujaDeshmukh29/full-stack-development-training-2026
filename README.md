@@ -120,10 +120,10 @@ flowchart LR
 | Day | Date | Topic | What it covers | Folder |
 |:---:|:---:|---|---|---|
 | 01 | 9 Dec | HTML Basics | Page structure, text, lists, links, images, tables, forms, semantic tags | [Day-01-HTML-Basics](./Day-01-HTML-Basics) |
-| 02 | 10 Dec | CSS3 | Selectors, box model, Flexbox, Grid, responsive design | [Day-02-CSS3](./Day-02-CSS3) |
-| 03 | 11 Dec | JavaScript | Variables, functions, DOM, events, ES6+, fetch API | [Day-03-JavaScript](./Day-03-JavaScript) |
-| 04 | 12 Dec | Core Java | OOP concepts, collections, exception handling | [Day-04-Core-Java](./Day-04-Core-Java) |
-| 05 | 13 Dec | Advanced Java | JDBC, SQL, database connectivity, CRUD | [Day-05-Advanced-Java-JDBC](./Day-05-Advanced-Java-JDBC) |
+| 02 | 10 Dec | CSS3 & Responsive Design | Selectors, specificity, box model, Flexbox, Grid, responsive design | [Day-02-CSS3](./Day-02-CSS3) |
+| 03 | 11 Dec | Bootstrap & Portfolio | Bootstrap CDN setup, grid system, containers, breakpoints, responsive portfolio | [Day-03-Bootstrap](./Day-03-Bootstrap) |
+| 04 | 12 Dec | JavaScript & DOM | Variables, operators, conditionals, loops, functions, arrays, objects, DOM, Student Dashboard | [Day-04-Core-Java](./Day-04-Core-Java) |
+| 05 | 13 Dec | SQL & Databases | SQLite, `CREATE TABLE`, constraints, primary/foreign keys, CRUD queries, `INNER JOIN` | [Day-05-SQL](./Day-05-SQL) |
 | 06 | 14 Dec | Spring Boot | Backend development, REST APIs, Java full stack flow | [Day-06-Spring-Boot-Full-Stack](./Day-06-Spring-Boot-Full-Stack) |
 | 07 | 15 Dec | MEAN Stack | MongoDB, Express.js, Angular, Node.js | [Day-07-MEAN-Stack](./Day-07-MEAN-Stack) |
 | 08 | 16 Dec | MERN Stack | MongoDB, Express.js, React.js, Node.js | [Day-08-MERN-Stack](./Day-08-MERN-Stack) |
@@ -209,7 +209,9 @@ full-stack-development-training-2026/
 ├── Day-02-CSS3/
 ├── Day-03-Bootstrap/
 ├── Day-04-Core-Java/
-├── Day-05-Advanced-Java-JDBC/
+├── Day-05-SQL/
+│   ├── database/                      ← SQLite practice database
+│   └── queries/                       ← SQL scripts (tables, CRUD, joins)
 ├── Day-06-Spring-Boot-Full-Stack/
 ├── Day-07-MEAN-Stack/
 ├── Day-08-MERN-Stack/
