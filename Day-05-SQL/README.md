@@ -13,7 +13,8 @@
 [⬅️ Back to Training Home](../README.md) •
 [📝 Study Notes](./notes.md) •
 [💾 Database](./database/practice.db) •
-[📜 SQL Queries](./queries)
+[📜 SQL Queries](./queries) •
+[🗄️ Mini-Project — PlacePulse SQL](./mini-project)
 
 </div>
 
@@ -33,10 +34,18 @@ Day-05-SQL/
 ├── notes.md                                   ← Detailed SQL & SQLite study notes
 ├── database/
 │   └── practice.db                            ← SQLite database storing all Day 05 tables
-└── queries/
-    ├── 01_create_tables.sql                   ← Session practice (Student1, Student_Marks, DEPARTMENT, EMPLOYEE)
-    ├── 02_learners_schema_and_data.sql        ← Task Part 1 (DDL + DML): 3 linked tables, ALTER & INSERT
-    └── 03_learners_queries_and_joins.sql      ← Task Part 2 (DQL): WHERE, ORDER BY, Aggregates & JOINs
+├── queries/
+│   ├── 01_create_tables.sql                   ← Session practice (Student1, Student_Marks, DEPARTMENT, EMPLOYEE)
+│   ├── 02_learners_schema_and_data.sql        ← Task Part 1 (DDL + DML): 3 linked tables, ALTER & INSERT
+│   └── 03_learners_queries_and_joins.sql      ← Task Part 2 (DQL): WHERE, ORDER BY, Aggregates & JOINs
+└── mini-project/                              ← Day 05 Mini-Project (PlacePulse SQL)
+    ├── README.md                              ← Standalone ER diagram, schema & Vercel deployment guide
+    ├── index.html                             ← Browser SQLite 3 WASM Workbench UI
+    ├── styles.css                             ← Obsidian Black & Luminous Emerald rim-lit glass styling
+    ├── app.js                                 ← sql.js live query runner, KPIs, chart & CSV export
+    ├── schema.sql                             ← 3-table Placement schema (Departments, Students, Applications)
+    ├── queries.sql                            ← 10 analytical & constraint-testing queries
+    └── database/placement.db                  ← Pre-built SQLite 3 binary database
 ```
 
 ---
@@ -163,6 +172,16 @@ flowchart TD
 
 ---
 
+## 🗄️ Mini-Project (`mini-project/`)
+
+### PlacePulse SQL — Campus Placement & Course Analytics Workbench — [mini-project/README.md](./mini-project/README.md)
+
+- **3-Table Relational Schema:** `Departments` (`PK`, `UNIQUE`) → `Students` (`FK`, `CHECK cgpa 0–10`) → `Applications` (`FK`, `CHECK`, composite `UNIQUE(student_id, company_name, role)`).
+- **10 Practical SQL Queries:** Dept-wise averages, placement rates, 3-table recruiter `INNER JOIN` report, unapplied gap detection (`LEFT JOIN ... IS NULL`), high-CGPA unselected pool (`HAVING`), funnel share, and live constraint-protection tests.
+- **Browser SQLite 3 WASM Workbench:** Interactive web UI ([index.html](./mini-project/index.html)) that runs real SQLite queries in the browser and is ready for standalone deployment on Vercel (`Root Directory: Day-05-SQL/mini-project`).
+
+---
+
 ## ⚡ How to Run
 
 ### Option 1: VS Code SQLite Extension
@@ -195,6 +214,7 @@ python -c "import sqlite3; c=sqlite3.connect('Day-05-SQL/database/practice.db');
 - [x] Designed 3 connected tables (`Learners`, `Courses`, `Enrollments`) with Primary & Foreign Keys (`02_learners_schema_and_data.sql`)
 - [x] Applied `ALTER TABLE` (`ADD COLUMN` and `RENAME COLUMN`)
 - [x] Implemented `WHERE` (`=`, `>`, `<`), `ORDER BY ASC/DESC`, Aggregates (`COUNT`, `SUM`, `AVG`, `MAX`, `MIN`), and `INNER / LEFT / RIGHT JOIN` (`03_learners_queries_and_joins.sql`)
+- [x] Built **PlacePulse SQL** mini-project with 3-table placement schema, 10 analytical queries & Browser SQLite WASM Workbench (`mini-project/`)
 - [x] Documented Day 05 ER diagrams, workflow (`README.md`) and study notes (`notes.md`)
 
 ---
