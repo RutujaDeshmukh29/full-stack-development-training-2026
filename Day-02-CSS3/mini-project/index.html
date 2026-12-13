@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Engineer & Full-Stack Reference Bento Hub — Pure HTML5 & CSS3 interactive knowledge base with theme switching, prompt tabs, architecture diagrams, and cheat sheets.">
+  <meta name="author" content="Rutuja Deshmukh">
+  <title>AI Engineer &amp; Full-Stack Bento Hub | Rutuja Deshmukh</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <!-- Pure-CSS Global Theme Switcher Inputs (Zero JavaScript) -->
+  <input type="radio" name="hub-theme" id="theme-violet" class="sr-radio" checked>
+  <input type="radio" name="hub-theme" id="theme-cyan" class="sr-radio">
+  <input type="radio" name="hub-theme" id="theme-emerald" class="sr-radio">
+
+  <div class="app-shell">
+    <a href="#hub" class="skip-link">Skip to Bento Hub</a>
+
+    <!-- ================= HEADER WITH PURE-CSS THEME SWITCHER ================= -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <img src="../images/logo.png" alt="Rutuja Deshmukh profile photo" class="brand-avatar">
+          <div class="brand-meta">
+            <span class="brand-title">AI &amp; Full-Stack Bento Hub</span>
+            <span class="brand-sub">Pure HTML5 &amp; CSS3 &bull; Zero JavaScript</span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="theme-switcher" role="group" aria-label="Switch color theme">
+            <span class="theme-label">Theme:</span>
+            <label for="theme-violet" class="theme-dot dot-violet" title="Midnight Violet theme">Violet</label>
+            <label for="theme-cyan" class="theme-dot dot-cyan" title="Ocean Cyan theme">Cyan</label>
+            <label for="theme-emerald" class="theme-dot dot-emerald" title="Emerald Matrix theme">Emerald</label>
+          </div>
+
+          <nav class="header-nav" aria-label="Profile links">
+            <a href="https://github.com/RutujaDeshmukh29" target="_blank" rel="noopener noreferrer" class="nav-pill">GitHub</a>
+            <a href="https://linkedin.com/in/rutuja-deshmukh29" target="_blank" rel="noopener noreferrer" class="nav-pill">LinkedIn</a>
+            <a href="https://rutuja-portfolio-two.vercel.app" target="_blank" rel="noopener noreferrer" class="nav-pill nav-pill-primary">Portfolio &rarr;</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= MAIN BENTO KNOWLEDGE HUB ================= -->
+    <main id="hub" class="container hub-main">
+      <section class="hero-intro">
+        <span class="eyebrow">Day 02 Mini-Project &bull; CSS3 Grid, Variables &amp; Pure-CSS State</span>
+        <h1>AI Engineer &amp; Full-Stack Reference Bento Hub</h1>
+        <p>
+          A high-signal developer knowledge base built with <strong>100% HTML5 &amp; CSS3 (zero JavaScript)</strong>—combining
+          an Agentic RAG architecture blueprint, tabbed prompt engineering lab, CSS3 Box Model &amp; Grid cheat sheets,
+          REST/HTTP status reference, and live pure-CSS theme &amp; category switching.
+        </p>
+      </section>
+
+      <!-- Pure-CSS Category Filter Workspace -->
+      <section class="bento-workspace" aria-label="Interactive Bento Grid">
+        <input type="radio" name="bento-filter" id="filter-all" class="sr-radio" checked>
+        <input type="radio" name="bento-filter" id="filter-ai" class="sr-radio">
+        <input type="radio" name="bento-filter" id="filter-prompts" class="sr-radio">
+        <input type="radio" name="bento-filter" id="filter-css" class="sr-radio">
+        <input type="radio" name="bento-filter" id="filter-backend" class="sr-radio">
+
+        <div class="filter-bar" role="group" aria-label="Filter bento modules by topic">
+          <span class="filter-caption">Filter View:</span>
+          <div class="filter-pills">
+            <label for="filter-all" class="filter-pill">All Modules (9)</label>
+            <label for="filter-ai" class="filter-pill">AI &amp; RAG</label>
+            <label for="filter-prompts" class="filter-pill">Prompt Playbook</label>
+            <label for="filter-css" class="filter-pill">CSS3 &amp; Grid</label>
+            <label for="filter-backend" class="filter-pill">APIs &amp; Security</label>
+          </div>
+        </div>
+
+        <!-- 3-Col Desktop -> 2-Col Tablet -> 1-Col Mobile Bento Grid -->
+        <div class="bento-grid">
+
+          <!-- MODULE 1 (Span 2): Profile + End-to-End Agentic RAG Pipeline -->
+          <article class="bento-card span-2 card-featured cat-ai cat-backend">
+            <div class="card-top">
+              <span class="tag tag-accent">Blueprint 01 &bull; System Architecture</span>
+              <span class="badge-live">Rutuja Deshmukh &bull; B.E. AI &amp; DS</span>
+            </div>
+            <h2>Production Agentic RAG &amp; Full-Stack Request Flow</h2>
+            <p class="card-copy">
+              Modern AI applications separate UI rendering, API orchestration, state memory, and retrieval grounding
+              into clear stages so responses remain fast, verifiable, and safe:
+            </p>
+
+            <div class="pipeline-flow" aria-label="AI pipeline stages">
+              <div class="pipe-node">
+                <span class="pipe-step">01</span>
+                <strong>Client UI</strong>
+                <small>HTML5 / React / Next.js</small>
+              </div>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <div class="pipe-node">
+                <span class="pipe-step">02</span>
+                <strong>API Gateway</strong>
+                <small>FastAPI / Spring Boot</small>
+              </div>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <div class="pipe-node">
+                <span class="pipe-step">03</span>
+                <strong>Agent Graph</strong>
+                <small>LangGraph State</small>
+              </div>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <div class="pipe-node">
+                <span class="pipe-step">04</span>
+                <strong>Hybrid Search</strong>
+                <small>Vector + PostgreSQL</small>
+              </div>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <div class="pipe-node">
+                <span class="pipe-step">05</span>
+                <strong>Cited Output</strong>
+                <small>Grounded + Validated</small>
+              </div>
+            </div>
+
+            <div class="chip-row">
+              <span class="chip">Python</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">LangGraph</span>
+              <span class="chip">RAG</span>
+              <span class="chip">Java Full Stack</span>
+              <span class="chip">PostgreSQL</span>
+            </div>
+          </article>
+
+          <!-- MODULE 2: CSS Box Model & Specificity Visual Reference -->
+          <article class="bento-card cat-css">
+            <div class="card-top">
+              <span class="tag">CSS3 Core</span>
+              <span class="tile-index">02</span>
+            </div>
+            <h3>Box Model &amp; Specificity</h3>
+            <p class="card-copy">Use <code>box-sizing: border-box</code> so padding and borders stay inside declared widths.</p>
+
+            <div class="box-model-diagram" aria-label="CSS Box Model layers">
+              <div class="bm-layer bm-margin">
+                <span>Margin (Outer Space)</span>
+                <div class="bm-layer bm-border">
+                  <span>Border</span>
+                  <div class="bm-layer bm-padding">
+                    <span>Padding</span>
+                    <div class="bm-content">Content (Width &times; Height)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <ul class="specificity-list">
+              <li><span>Inline <code>style="..."</code></span><strong>1000</strong></li>
+              <li><span>ID <code>#id</code></span><strong>100</strong></li>
+              <li><span>Class / <code>:hover</code> / <code>[attr]</code></span><strong>10</strong></li>
+              <li><span>Element <code>div</code>, <code>p</code></span><strong>1</strong></li>
+            </ul>
+          </article>
+
+          <!-- MODULE 3 (Span 2): Pure-CSS Tabbed Prompt Engineering Playbook -->
+          <article class="bento-card span-2 prompt-lab-card cat-prompts cat-ai">
+            <div class="card-top">
+              <span class="tag tag-cyan">Prompt Playbook &bull; Pure-CSS Tabs</span>
+              <span class="tile-index">03</span>
+            </div>
+            <h3>4 Reusable Engineering Prompts (Switch Tabs Without JS)</h3>
+
+            <input type="radio" name="prompt-tab" id="ptab-1" class="sr-radio" checked>
+            <input type="radio" name="prompt-tab" id="ptab-2" class="sr-radio">
+            <input type="radio" name="prompt-tab" id="ptab-3" class="sr-radio">
+            <input type="radio" name="prompt-tab" id="ptab-4" class="sr-radio">
+
+            <div class="prompt-tab-bar" role="tablist" aria-label="Prompt templates">
+              <label for="ptab-1" class="prompt-tab">1. Architecture Audit</label>
+              <label for="ptab-2" class="prompt-tab">2. RAG Grounding</label>
+              <label for="ptab-3" class="prompt-tab">3. SQL &amp; Schema Review</label>
+              <label for="ptab-4" class="prompt-tab">4. Clean Refactor</label>
+            </div>
+
+            <div class="prompt-panels">
+              <div class="prompt-panel" data-tab="1">
+                <p class="prompt-purpose"><strong>When to use:</strong> Before coding a backend API, database schema, or multi-agent workflow.</p>
+                <pre class="prompt-box"><code>Role: Senior Systems Architect.
+Context: [Paste API / LangGraph flow &amp; expected traffic].
+Task: Identify top 5 failure modes covering input validation,
+rate limits, timeout retries, and state persistence gaps.
+Output: Ranked table with Severity, Failure Scenario, and Concrete Fix.</code></pre>
+              </div>
+
+              <div class="prompt-panel" data-tab="2">
+                <p class="prompt-purpose"><strong>When to use:</strong> Preventing LLM hallucinations in document Q&amp;A or RAG pipelines.</p>
+                <pre class="prompt-box"><code>Constraints:
+1. Answer ONLY using facts explicitly present in &lt;context&gt;.
+2. Cite [doc_id#chunk] after every factual sentence.
+3. Never extrapolate missing numbers, dates, or URLs.
+Fallback: If unsupported, reply "Insufficient verified context to answer."</code></pre>
+              </div>
+
+              <div class="prompt-panel" data-tab="3">
+                <p class="prompt-purpose"><strong>When to use:</strong> Reviewing relational tables, foreign keys, and query performance.</p>
+                <pre class="prompt-box"><code>Review this SQL schema for normalization (1NF–3NF), missing
+NOT NULL / CHECK / FOREIGN KEY constraints, and slow queries.
+Highlight N+1 risks and suggest composite indexes with reasoning.</code></pre>
+              </div>
+
+              <div class="prompt-panel" data-tab="4">
+                <p class="prompt-purpose"><strong>When to use:</strong> Simplifying long functions before committing code.</p>
+                <pre class="prompt-box"><code>Refactor this function for shallow nesting and early returns.
+Extract duplicated blocks into one parameterized helper.
+Preserve every edge-case guard and keep the diff strictly local.</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- MODULE 4: Expandable AI Engineering Deep-Dives (<details>) -->
+          <article class="bento-card cat-ai">
+            <div class="card-top">
+              <span class="tag">AI Deep Dives</span>
+              <span class="tile-index">04</span>
+            </div>
+            <h3>RAG &amp; Agent Patterns</h3>
+            <p class="card-copy">Click any topic to expand practical engineering notes (native HTML5 <code>&lt;details&gt;</code>):</p>
+
+            <div class="accordion-stack">
+              <details open class="mini-accordion">
+                <summary>Naive vs. Agentic RAG</summary>
+                <p>Naive RAG runs one vector lookup. Agentic RAG rewrites ambiguous queries, routes tools, and re-ranks chunks before answering.</p>
+              </details>
+              <details class="mini-accordion">
+                <summary>Chunking &amp; Overlap Rules</summary>
+                <p>Use 400–800 token chunks with 10–15% overlap and store metadata (source, heading, page) for accurate filtering.</p>
+              </details>
+              <details class="mini-accordion">
+                <summary>Evaluation Triad</summary>
+                <p>Measure <strong>Context Relevance</strong>, <strong>Groundedness</strong> (no hallucinations), and <strong>Answer Completeness</strong> on test sets.</p>
+              </details>
+            </div>
+          </article>
+
+          <!-- MODULE 5: Flexbox vs CSS Grid Decision Matrix -->
+          <article class="bento-card cat-css">
+            <div class="card-top">
+              <span class="tag">Layout Guide</span>
+              <span class="tile-index">05</span>
+            </div>
+            <h3>Flexbox vs. CSS Grid</h3>
+            <p class="card-copy">Combine both rather than forcing one layout tool for everything:</p>
+            <ul class="stack-list">
+              <li><span>1D Navbars / Chips</span><strong>display: flex</strong></li>
+              <li><span>2D Bento / Cards</span><strong>display: grid</strong></li>
+              <li><span>Auto Responsive</span><strong>auto-fit + minmax()</strong></li>
+              <li><span>Fluid Sizing</span><strong>clamp(min, vw, max)</strong></li>
+            </ul>
+            <pre class="prompt-box"><code>grid-template-columns:
+  repeat(auto-fit, minmax(260px, 1fr));</code></pre>
+          </article>
+
+          <!-- MODULE 6 (Span 2): REST API & HTTP Status Reference Table -->
+          <article class="bento-card span-2 cat-backend">
+            <div class="card-top">
+              <span class="tag tag-cyan">Full Stack Reference</span>
+              <span class="tile-index">06</span>
+            </div>
+            <h3>HTTP Methods &amp; Status Codes Cheat Sheet</h3>
+            <p class="card-copy">Essential client-server contract connecting frontend forms/fetch calls to FastAPI, Express, or Spring Boot backends:</p>
+
+            <div class="table-wrap">
+              <table class="ref-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">CRUD Role</th>
+                    <th scope="col">Idempotent?</th>
+                    <th scope="col">Common Status Codes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>GET</code></td>
+                    <td>Read / Fetch resource</td>
+                    <td>Yes</td>
+                    <td><code>200 OK</code> &bull; <code>404 Not Found</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>POST</code></td>
+                    <td>Create new record / trigger action</td>
+                    <td>No</td>
+                    <td><code>201 Created</code> &bull; <code>400 Bad Request</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>PUT / PATCH</code></td>
+                    <td>Replace / partially update record</td>
+                    <td>PUT: Yes</td>
+                    <td><code>200 OK</code> &bull; <code>422 Unprocessable</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>DELETE</code></td>
+                    <td>Remove resource</td>
+                    <td>Yes</td>
+                    <td><code>204 No Content</code> &bull; <code>403 Forbidden</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- MODULE 7: Web Security & Clean Repo Hygiene -->
+          <article class="bento-card cat-backend cat-css">
+            <div class="card-top">
+              <span class="tag">Security Hygiene</span>
+              <span class="tile-index">07</span>
+            </div>
+            <h3>Developer Safety Checklist</h3>
+            <ul class="feature-list">
+              <li><strong>No Secrets in Git:</strong> Keep API keys in <code>.env</code> + <code>.gitignore</code></li>
+              <li><strong>Safe External Links:</strong> Always pair <code>target="_blank"</code> with <code>rel="noopener noreferrer"</code></li>
+              <li><strong>XSS Prevention:</strong> Prefer <code>textContent</code> over raw <code>innerHTML</code> for user input</li>
+              <li><strong>Parameterized SQL:</strong> Never concatenate user strings into queries</li>
+            </ul>
+          </article>
+
+          <!-- MODULE 8: Full Stack 9-Day Training Progress -->
+          <article class="bento-card cat-css cat-backend">
+            <div class="card-top">
+              <span class="tag tag-accent">Training Track</span>
+              <span class="tile-index">08</span>
+            </div>
+            <h3>Full Stack Roadmap (9–17 Dec)</h3>
+            <p class="card-copy">Daily progression from semantic markup to relational databases and full-stack apps:</p>
+            <div class="roadmap-steps">
+              <span class="step done">Day 1: HTML5</span>
+              <span class="step done">Day 2: CSS3</span>
+              <span class="step done">Day 3: Bootstrap</span>
+              <span class="step done">Day 4: JS &amp; DOM</span>
+              <span class="step active">Day 5: SQL</span>
+              <span class="step">Day 6: Spring Boot</span>
+              <span class="step">Day 7–8: MEAN/MERN</span>
+            </div>
+          </article>
+
+          <!-- MODULE 9 (Span 2): CSS3 Engineering Highlights + Curated Bookmarks -->
+          <article class="bento-card span-2 cat-css cat-ai">
+            <div class="card-top">
+              <span class="tag">Zero-JS Mechanics &amp; Bookmarks</span>
+              <span class="tile-index">09</span>
+            </div>
+            <h3>How Everything Here Works Without JavaScript</h3>
+            <p class="card-copy">
+              Built purely with <code>:root</code> theme tokens, <code>:checked ~</code> sibling selectors (for both the
+              <strong>3-theme switcher</strong> and <strong>4-tab prompt playbook</strong>), native <code>&lt;details&gt;</code> accordions,
+              <code>clamp()</code> scaling, and responsive CSS Grid (<strong>3 &rarr; 2 &rarr; 1</strong> columns).
+            </p>
+            <div class="resource-links">
+              <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener noreferrer" class="resource-btn">MDN CSS Grid &nearr;</a>
+              <a href="https://css-tricks.com/snippets/css/complete-guide-grid/" target="_blank" rel="noopener noreferrer" class="resource-btn">CSS-Tricks Grid &nearr;</a>
+              <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer" class="resource-btn">FastAPI Docs &nearr;</a>
+              <a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener noreferrer" class="resource-btn">LangGraph Docs &nearr;</a>
+              <a href="https://roadmap.sh" target="_blank" rel="noopener noreferrer" class="resource-btn">roadmap.sh &nearr;</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Built by <strong>Rutuja Deshmukh</strong> &bull; AI Engineer &amp; Full-Stack Reference Bento Hub (Pure HTML5 &amp; CSS3)</p>
+        <a href="#hub" class="footer-top-link">Back to top &uarr;</a>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>

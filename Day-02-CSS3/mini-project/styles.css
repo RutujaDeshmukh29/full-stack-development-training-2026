@@ -1,0 +1,907 @@
+/* ==========================================================================
+   AI ENGINEER & FULL-STACK REFERENCE BENTO HUB
+   Pure CSS3: Variables, Theme Switcher, Box Model, Flexbox, Grid, Tabs, @media
+   ========================================================================== */
+:root {
+  --bg-page: #070512;
+  --bg-surface: #100c24;
+  --bg-surface-hover: #171233;
+  --bg-code: #090717;
+
+  --accent-primary: #8b5cf6;
+  --accent-light: #c084fc;
+  --accent-secondary: #38bdf8;
+  --accent-glow: rgba(139, 92, 246, 0.28);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-subtle: rgba(192, 132, 252, 0.2);
+  --border-bright: rgba(192, 132, 252, 0.62);
+
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --max-width: 1200px;
+  --transition: 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pure-CSS Live Theme Overrides (:checked ~ .app-shell) */
+#theme-cyan:checked ~ .app-shell {
+  --bg-page: #050c18;
+  --bg-surface: #0d182b;
+  --bg-surface-hover: #13223b;
+  --bg-code: #07101f;
+  --accent-primary: #0284c7;
+  --accent-light: #38bdf8;
+  --accent-secondary: #818cf8;
+  --accent-glow: rgba(56, 189, 248, 0.28);
+  --border-subtle: rgba(56, 189, 248, 0.2);
+  --border-bright: rgba(56, 189, 248, 0.62);
+}
+
+#theme-emerald:checked ~ .app-shell {
+  --bg-page: #04100d;
+  --bg-surface: #0a1f19;
+  --bg-surface-hover: #0f2b23;
+  --bg-code: #061410;
+  --accent-primary: #059669;
+  --accent-light: #34d399;
+  --accent-secondary: #38bdf8;
+  --accent-glow: rgba(52, 211, 153, 0.26);
+  --border-subtle: rgba(52, 211, 153, 0.2);
+  --border-bright: rgba(52, 211, 153, 0.6);
+}
+
+/* Box Model Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+.app-shell {
+  min-height: 100vh;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 12% 8%, var(--accent-glow), transparent 36%),
+    radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.12), transparent 38%),
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  transition: background-color 0.35s ease;
+}
+
+h1, h2, h3 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  margin: 0;
+  line-height: 1.2;
+}
+
+p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color: var(--accent-secondary);
+  font-size: 0.88em;
+}
+
+.container {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.sr-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.65rem 1rem;
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 8px;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+a:focus-visible,
+label:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   HEADER & PURE-CSS THEME SWITCHER
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 5, 18, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.brand-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-light);
+  box-shadow: 0 0 16px var(--accent-glow);
+  flex-shrink: 0;
+}
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-size: 0.74rem;
+  color: var(--accent-light);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(16, 12, 36, 0.7);
+  border: 1px solid var(--border-subtle);
+}
+
+.theme-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 0.15rem;
+}
+
+.theme-dot {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+#theme-violet:checked ~ .app-shell .dot-violet {
+  background: rgba(139, 92, 246, 0.28);
+  border-color: #c084fc;
+  color: #ffffff;
+}
+
+#theme-cyan:checked ~ .app-shell .dot-cyan {
+  background: rgba(56, 189, 248, 0.26);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+#theme-emerald:checked ~ .app-shell .dot-emerald {
+  background: rgba(52, 211, 153, 0.26);
+  border-color: #34d399;
+  color: #ffffff;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  transition: border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.nav-pill:hover {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.nav-pill-primary {
+  background: var(--accent-primary);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+/* ==========================================================================
+   HERO INTRO (FLUID TYPOGRAPHY WITH clamp())
+   ========================================================================== */
+.hub-main {
+  padding-block: 2.5rem 4rem;
+}
+
+.hero-intro {
+  max-width: 820px;
+  margin-bottom: 1.85rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.hero-intro h1 {
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  margin-bottom: 0.7rem;
+  background: linear-gradient(90deg, #ffffff 0%, var(--accent-light) 65%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-intro p {
+  font-size: clamp(0.95rem, 1.35vw, 1.06rem);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   PURE-CSS CATEGORY FILTER BAR
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.filter-caption {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-pill {
+  padding: 0.4rem 0.92rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.filter-pill:hover {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+}
+
+#filter-all:checked ~ .filter-bar label[for="filter-all"],
+#filter-ai:checked ~ .filter-bar label[for="filter-ai"],
+#filter-prompts:checked ~ .filter-bar label[for="filter-prompts"],
+#filter-css:checked ~ .filter-bar label[for="filter-css"],
+#filter-backend:checked ~ .filter-bar label[for="filter-backend"] {
+  background: var(--accent-primary);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+#filter-ai:checked ~ .bento-grid .bento-card:not(.cat-ai),
+#filter-prompts:checked ~ .bento-grid .bento-card:not(.cat-prompts),
+#filter-css:checked ~ .bento-grid .bento-card:not(.cat-css),
+#filter-backend:checked ~ .bento-grid .bento-card:not(.cat-backend) {
+  display: none;
+}
+
+/* ==========================================================================
+   BENTO GRID (3 COLS DESKTOP -> 2 COLS TABLET -> 1 COL MOBILE)
+   ========================================================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 1.25rem;
+}
+
+.bento-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 14px 36px rgba(3, 2, 10, 0.55);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.bento-card:hover {
+  transform: translateY(-5px);
+  background: var(--bg-surface-hover);
+  border-color: var(--border-bright);
+  box-shadow: 0 22px 48px rgba(3, 2, 10, 0.78), 0 0 28px var(--accent-glow);
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.card-featured {
+  background:
+    radial-gradient(circle at top right, var(--accent-glow), transparent 55%),
+    var(--bg-surface);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-light);
+}
+
+.tag-accent {
+  color: #ffffff;
+  background: rgba(139, 92, 246, 0.28);
+}
+
+.tag-cyan {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: var(--accent-secondary);
+}
+
+.badge-live {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+}
+
+.tile-index {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.bento-card h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+}
+
+.bento-card h3 {
+  font-size: clamp(1.08rem, 1.6vw, 1.25rem);
+}
+
+.card-copy {
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   MODULE 1: PIPELINE FLOW DIAGRAM
+   ========================================================================== */
+.pipeline-flow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-block: 0.35rem;
+}
+
+.pipe-node {
+  flex: 1 1 115px;
+  padding: 0.7rem 0.75rem;
+  border-radius: 12px;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.pipe-step {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--accent-secondary);
+  font-weight: 600;
+}
+
+.pipe-node strong {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.pipe-node small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.pipe-arrow {
+  color: var(--accent-light);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   MODULE 2: CSS BOX MODEL DIAGRAM & SPECIFICITY
+   ========================================================================== */
+.box-model-diagram {
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+.bm-layer {
+  padding: 0.45rem 0.55rem 0.55rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bm-margin {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px dashed rgba(245, 158, 11, 0.55);
+  color: #fcd34d;
+}
+
+.bm-border {
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid var(--border-bright);
+  color: var(--accent-light);
+}
+
+.bm-padding {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px dashed rgba(56, 189, 248, 0.55);
+  color: var(--accent-secondary);
+}
+
+.bm-content {
+  padding: 0.42rem;
+  border-radius: 6px;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.specificity-list,
+.stack-list,
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: auto;
+}
+
+.specificity-list li,
+.stack-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42rem 0.72rem;
+  border-radius: 10px;
+  background: var(--bg-code);
+  border: 1px solid rgba(192, 132, 252, 0.12);
+  font-size: 0.84rem;
+}
+
+.specificity-list span,
+.stack-list span {
+  color: var(--text-secondary);
+}
+
+.specificity-list strong,
+.stack-list strong {
+  color: var(--accent-secondary);
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* ==========================================================================
+   MODULE 3: PURE-CSS TABBED PROMPT PLAYBOOK
+   ========================================================================== */
+.prompt-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.prompt-tab {
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.prompt-tab:hover {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+}
+
+#ptab-1:checked ~ .prompt-tab-bar label[for="ptab-1"],
+#ptab-2:checked ~ .prompt-tab-bar label[for="ptab-2"],
+#ptab-3:checked ~ .prompt-tab-bar label[for="ptab-3"],
+#ptab-4:checked ~ .prompt-tab-bar label[for="ptab-4"] {
+  background: var(--accent-primary);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.prompt-panel {
+  display: none;
+}
+
+#ptab-1:checked ~ .prompt-panels .prompt-panel[data-tab="1"],
+#ptab-2:checked ~ .prompt-panels .prompt-panel[data-tab="2"],
+#ptab-3:checked ~ .prompt-panels .prompt-panel[data-tab="3"],
+#ptab-4:checked ~ .prompt-panels .prompt-panel[data-tab="4"] {
+  display: block;
+}
+
+.prompt-purpose {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.65rem;
+}
+
+.prompt-box {
+  margin: 0;
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  background: var(--bg-code);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.prompt-box code {
+  color: #e2e8f0;
+}
+
+/* ==========================================================================
+   MODULE 4: NATIVE <details> ACCORDION DEEP DIVES
+   ========================================================================== */
+.accordion-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: auto;
+}
+
+.mini-accordion {
+  border-radius: 10px;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  padding: 0.65rem 0.85rem;
+}
+
+.mini-accordion summary {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.mini-accordion[open] summary {
+  color: var(--accent-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.mini-accordion p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   MODULE 6: HTTP REFERENCE TABLE & LISTS
+   ========================================================================== */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+}
+
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  text-align: left;
+}
+
+.ref-table th,
+.ref-table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid rgba(192, 132, 252, 0.12);
+}
+
+.ref-table th {
+  background: var(--bg-code);
+  color: var(--accent-light);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ref-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ref-table td {
+  color: var(--text-secondary);
+}
+
+.feature-list li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 0.45rem 0.7rem;
+  border-left: 2px solid var(--accent-primary);
+  background: var(--bg-code);
+  border-radius: 0 8px 8px 0;
+}
+
+/* Chips, Roadmap & Links */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  margin-top: auto;
+}
+
+.chip {
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.roadmap-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+}
+
+.step {
+  padding: 0.36rem 0.68rem;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.step.done {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.42);
+  color: var(--accent-secondary);
+}
+
+.step.active {
+  background: var(--accent-glow);
+  border-color: var(--border-bright);
+  color: #ffffff;
+}
+
+.resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.resource-btn {
+  padding: 0.48rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.resource-btn:hover {
+  border-color: var(--accent-secondary);
+  background: rgba(56, 189, 248, 0.14);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(5, 3, 14, 0.92);
+  padding-block: 1.5rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.footer-top-link {
+  color: var(--accent-light);
+  font-weight: 600;
+}
+
+.footer-top-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (3 COLS -> 2 COLS TABLET -> 1 COL MOBILE)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .span-2 {
+    grid-column: span 1;
+  }
+
+  .pipe-arrow {
+    display: none;
+  }
+
+  .bento-card {
+    padding: 1.25rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bento-card,
+  .nav-pill,
+  .resource-btn,
+  .filter-pill,
+  .prompt-tab,
+  .theme-dot,
+  .app-shell {
+    transition: none;
+  }
+
+  .bento-card:hover,
+  .nav-pill:hover,
+  .resource-btn:hover {
+    transform: none;
+  }
+}
