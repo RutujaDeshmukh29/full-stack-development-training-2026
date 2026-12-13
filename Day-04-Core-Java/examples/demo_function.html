@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions</title>
+</head>
+
+<body>
+    <p id="demo"></p>
+    <h1 id="parameterDemo"></h1>
+
+    <script>
+        // Function declaration
+        var a = 50
+        var b = 50
+
+        function addition(){
+            let sum = a + b
+            return sum;
+        }
+        let result = addition();
+        document.getElementById("demo").innerHTML = "The sum of a and b is: " + result;
+
+        //function with parameters
+        function addp(a, b){
+            let sum = a + b
+            return sum;
+        }
+        let resultp = addp(10, 20);
+        document.getElementById("parameterDemo").innerHTML = "The sum of 10 and 20 is: " + resultp;
+
+        //function with return type
+        function addr(a, b){
+            let sum = a + b
+            return sum;
+        }
+        let resultT = addr(30, 40);
+        console.log("The sum of 30 and 40 is: " + resultT);
+
+    </script>
+</body>
+
+</html>
