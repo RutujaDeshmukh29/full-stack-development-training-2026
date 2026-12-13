@@ -13,6 +13,7 @@
 [📝 Study Notes](./notes.md) •
 [💻 Session Examples](./examples) •
 [🧪 Exercise](./exercises) •
+[🚀 Mini-Project](./mini-project) •
 [🖼️ Images](./images)
 
 </div>
@@ -23,7 +24,7 @@
 
 Day 02 focused on **CSS3 & Responsive Web Designing**. Building on Day 01's HTML5 structure, the session covered how CSS styles web pages—covering ways to apply CSS, selectors, cascade and specificity, inheritance, color systems, typography and CSS units, the box model, Flexbox, CSS Grid, and responsive media queries.
 
-All live practicals are organized inside `examples/` (`task1`, `task2`, `task3`), shared media assets live in `images/`, and the instructor-assigned **Student Learning Hub (LearnHub.)** exercise is placed in `exercises/`.
+All live practicals are organized inside `examples/` (`task1`, `task2`, `task3`), shared media assets live in `images/`, the instructor-assigned **Student Learning Hub (LearnHub.)** exercise is in `exercises/`, and the Day 02 capstone **AI Engineer & Full-Stack Bento Hub** is in `mini-project/` ([Live on Vercel](https://rutuja-bento-hub.vercel.app/)).
 
 ---
 
@@ -47,9 +48,14 @@ Day-02-CSS3/
 │   └── task3/
 │       ├── index.html               ← Responsive personal profile website (logo + banner + sections)
 │       └── styles.css               ← Complete dark-purple responsive stylesheet
-└── exercises/                       ← Instructor-assigned Day 02 exercise
-    ├── index.html                   ← Student Learning Hub (LearnHub.) with schedule table & registration
-    └── styles.css                   ← Clean layout CSS matching reference design with blue footer
+├── exercises/                       ← Instructor-assigned Day 02 exercise
+│   ├── index.html                   ← Student Learning Hub (LearnHub.) with schedule table & registration
+│   └── styles.css                   ← Clean layout CSS matching reference design with blue footer
+└── mini-project/                    ← Day 02 standalone Bento Grid mini-project (zero JS)
+    ├── index.html                   ← AI Engineer & Full-Stack Bento Hub
+    ├── styles.css                   ← Pure-CSS themes, tabs, filters, Box Model & responsive Grid
+    ├── logo.png                     ← Self-contained profile logo for Vercel deployment
+    └── README.md                    ← Standalone mini-project documentation
 ```
 
 ---
@@ -94,6 +100,20 @@ Day-02-CSS3/
 
 ---
 
+## 🚀 Mini-Project (`mini-project/`)
+
+### AI Engineer & Full-Stack Reference Bento Hub
+
+- **Live Website (Vercel):** [https://rutuja-bento-hub.vercel.app/](https://rutuja-bento-hub.vercel.app/)
+- **Local Files:** [mini-project/index.html](./mini-project/index.html) • [mini-project/styles.css](./mini-project/styles.css) • [mini-project/README.md](./mini-project/README.md)
+
+**Highlights (100% HTML5 & CSS3 — Zero JavaScript):**
+- Live **3-theme switcher** (Violet, Cyan, Emerald) and **category filters** using `:checked ~` CSS selectors.
+- **9 Reference Modules:** Agentic RAG pipeline flow, visual CSS Box Model & specificity weights, pure-CSS 4-tab Prompt Engineering Playbook, native `<details>` RAG deep-dives, Flexbox vs. Grid matrix, HTTP/REST status table, security checklist, and 9-day roadmap.
+- **Responsive Bento Grid:** 3 columns (desktop) → 2 columns (tablet `≤960px`) → 1 column (mobile `≤640px`).
+
+---
+
 ## ⚡ How to Run
 
 1. Open any `index.html` or `sample.html` inside `examples/task1/`, `examples/task2/`, `examples/task3/`, or `exercises/` directly in a browser, **or**
@@ -107,12 +127,13 @@ Day-02-CSS3/
 - [x] Built and aligned the logo, banner, and About section page (`examples/task2/`)
 - [x] Built a responsive personal profile website (`examples/task3/`)
 - [x] Completed the Student Learning Hub (`LearnHub.`) exercise with schedule table and blue footer (`exercises/`)
+- [x] Built and deployed the AI Engineer & Full-Stack Bento Hub mini-project ([Live Demo](https://rutuja-bento-hub.vercel.app/))
 - [x] Documented Day 02 overview (`README.md`) and study notes (`notes.md`)
 
 ---
 
 <div align="center">
 
-⬅️ [Day 01 — HTML5 Basics](../Day-01-HTML-Basics/README.md) • [Repository Home](../README.md) • 📝 [Day 02 Notes](./notes.md) • ➡️ Next: Day 03 — JavaScript
+⬅️ [Day 01 — HTML5 Basics](../Day-01-HTML-Basics/README.md) • [Repository Home](../README.md) • 📝 [Day 02 Notes](./notes.md) • ➡️ Next: [Day 03 — Bootstrap](../Day-03-Bootstrap/README.md)
 
 </div>

@@ -4,13 +4,15 @@
 
 **Day 02 Mini-Project — Pure HTML5 &amp; CSS3 (Zero JavaScript)**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-rutuja--bento--hub.vercel.app-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white)](https://rutuja-bento-hub.vercel.app/)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![Zero JS](https://img.shields.io/badge/JavaScript-0%20Lines-38BDF8?style=for-the-badge)
 
 *A developer knowledge base and AI Engineering reference hub built inside a responsive Bento Grid—featuring live pure-CSS theme switching, tabbed prompt playbooks, visual Box Model &amp; Specificity diagrams, REST API cheat sheets, and category filtering with zero JavaScript.*
 
-[🚀 Open Page](./index.html) •
+[🌐 Live Website](https://rutuja-bento-hub.vercel.app/) •
+[🚀 Open Local](./index.html) •
 [🎨 Stylesheet](./styles.css) •
 [⬅️ Back to Day 02](../README.md)
 
@@ -58,7 +60,9 @@ mini-project/
 
 ---
 
-## 🚀 How to Run &amp; Record for LinkedIn
+## 🚀 Live Demo &amp; How to Run
+
+- **Live Website (Vercel):** [https://rutuja-bento-hub.vercel.app/](https://rutuja-bento-hub.vercel.app/)
 
 1. Open [index.html](./index.html) in VS Code with **Live Server** (or double-click in any browser).
 2. **Great 15-second LinkedIn demo flow:**
