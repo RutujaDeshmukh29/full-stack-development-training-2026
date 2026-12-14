@@ -1,35 +1,50 @@
 <div align="center">
 
-# ⚡ GitPulse — GitHub Developer API Comparator
+# ⚡ GitPulse — GitHub Developer API Comparator & Recruiter Audit
 
-**Day 06 Mini-Project • React 19 + Vite 8 + GitHub REST API + Offline Demo Snapshots**
+**Real-Time GitHub Profile Benchmarking • Recruiter Candidate Audit • Repository Deep-Dive Inspector**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitPulse-22C55E?style=for-the-badge&logo=vercel&logoColor=white)](https://gitpulse-api-comparator.vercel.app/)
 ![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8.4.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![GitHub API](https://img.shields.io/badge/GitHub-REST%20API%20v3-22D3EE?style=for-the-badge&logo=github&logoColor=black)
+![Vercel Proxy](https://img.shields.io/badge/Serverless-Vercel%20Proxy-000000?style=for-the-badge&logo=vercel&logoColor=white)
 ![Oxlint](https://img.shields.io/badge/Lint-0%20Errors-10B981?style=for-the-badge)
 
-*A developer telemetry comparator built with **React 19** that benchmarks any two GitHub profiles head-to-head—fetching live REST API profiles and repositories concurrently, computing normalized Impact Scores, visualizing language distributions, and seamlessly falling back to built-in offline snapshots if GitHub rate limits are reached.*
+*A developer telemetry and technical hiring intelligence app built with **React 19** and **Vite 8** that benchmarks any single GitHub profile or compares two developers side by side—computing normalized Impact Scores, auditing recent commit/push activity, generating Recruiter Briefs, and explaining individual repositories via live README, language-byte, and commit history parsing.*
 
+[🌐 Live Website](https://gitpulse-api-comparator.vercel.app/) •
 [🚀 App Entry](./src/App.jsx) •
-[🌐 GitHub API Service](./src/services/githubApi.js) •
-[🧪 Demo Snapshots](./src/data/demoProfiles.js) •
+[🛡️ Serverless Proxy](./api/github.js) •
+[🔌 GitHub API Service](./src/services/githubApi.js) •
 [⚙️ Vite Config](./vite.config.js)
 
 </div>
 
 ---
 
-## 📖 Overview & Core Purpose
+## 🌐 Live Deployment
 
-**GitPulse** turns raw GitHub REST API telemetry into an interactive side-by-side developer comparison dashboard:
+- **Live Application (Vercel):** [https://gitpulse-api-comparator.vercel.app/](https://gitpulse-api-comparator.vercel.app/)
+- **Backend Rate-Limit Shield:** Powered by a zero-exposure Vercel Serverless Proxy ([`/api/github`](./api/github.js)) with Edge CDN caching (`s-maxage=600`) and 30-minute client `localStorage` caching.
 
-1. **Dual-Profile Telemetry (`SearchCompareBar` & `ProfileCompareCard`):** Enter any two GitHub usernames (or click a curated preset matchup like `gaearon vs tj`, `sindresorhus vs antirez`, or `RutujaDeshmukh29 vs torvalds`), swap slots in one click, and inspect head-to-head winner highlights across Impact Score, Followers, Total Stars, Public Repos, Total Forks, and Top Repository—or jump straight into a candidate's **Recruiter Brief →**.
-2. **Recruiter Candidate Audit (`RecruiterAuditPanel`):** Switch to **Recruiter Candidate Audit** mode to inspect candidate commit & push telemetry, 90-day active repo count, original-vs-fork ratio, synthesized executive hiring summary, project archetypes built, languages learned, and quick-audit repositories.
-3. **Repository Deep-Dive Inspector (`RepoDeepDiveModal`):** Click any repository card in `RepoExplorer` or `RecruiterAuditPanel` to inspect the project's idea & problem solved, workflow & architecture steps, byte-weighted language stack bar, recent commits, and parsed README brief.
-4. **Visual Benchmarks (`LanguageChart`):** Compare normalized head-to-head metric bars alongside side-by-side programming language breakdowns computed directly from fetched repositories.
-5. **Interactive Repository Explorer (`RepoExplorer`):** Filter combined repositories by developer tab (`All`, `Dev A`, `Dev B`), search by name/description/topic, filter by language, and sort by stars, forks, or recency.
-6. **Resilient Rate-Limit Fallback (`Offline Demo Snapshots`):** Toggle Demo Snapshot mode anytime—or accept the one-click fallback banner automatically surfaced when GitHub's unauthenticated API returns HTTP `403`/`429`.
+---
+
+## 🖼️ Workspace Preview
+
+![GitPulse Live Side-by-Side Comparison Preview](./Outputs/compare-RutujaDeshmukh29-vs-Kaveri-Ahire.png)
+
+---
+
+## 📖 Overview & Problem Solved
+
+Evaluating a developer's GitHub profile manually—or comparing two candidates during technical screening—requires opening dozens of tabs across repositories, languages, stars, and commit logs. **GitPulse** streamlines this workflow into one fast, glassmorphic telemetry workspace:
+
+1. **Clean On-Demand Search (`SearchCompareBar`):** Opens with clean empty inputs; enter **one** username for a solo developer audit or **two** usernames for a head-to-head comparison, plus 1-click **Swap** and **Refresh** actions.
+2. **Side-by-Side Telemetry (`ProfileCompareCard` & `LanguageChart`):** Compares normalized **Developer Impact Score (0–100)**, Followers, Total Stars, Public Repositories, Total Forks, Original vs. Forked ratio, Top Repository, and multi-language byte distribution.
+3. **Recruiter Candidate Audit (`RecruiterAuditPanel`):** Switch to **Recruiter Audit** mode (or click **Recruiter Brief →** on any card) to review recent commit & push telemetry, 90-day active repo count, synthesized executive hiring summary, project archetypes built, and languages mastered.
+4. **Repository Deep-Dive Inspector (`RepoDeepDiveModal`):** Click any repository card to inspect its project idea & problem solved, workflow & implementation overview, exact byte-weighted language stack bar, recent commit history, and parsed README summary.
+5. **Resilient Rate-Limit Architecture (`api/github.js` + `githubApi.js`):** Routes live production API calls through Vercel's server-side proxy (`5,000 req/hr` with server `GITHUB_TOKEN`), caches responses at the Edge CDN (`10 min`) and in browser `localStorage` (`30 min`), supports an optional local user PAT drawer, and includes **Offline Demo Snapshots** when working offline.
 
 ---
 
@@ -37,33 +52,34 @@
 
 | Feature | What It Does |
 |---|---|
-| **Concurrent GitHub API Fetching** | Fetches both developers' profiles and up to 100 recently updated repositories in parallel with `Promise.all` and `AbortController` cancellation. |
+| **Solo & Dual-Profile Comparison** | Supports inspecting a single GitHub user or benchmarking two candidates concurrently using `Promise.all` and `AbortController`. |
 | **Developer Impact Score (0–100)** | Computes weighted telemetry metrics (`totalStars`, `totalForks`, `originalCount`, `forkedCount`, `topLanguages`, `topRepo`, and normalized `score`). |
-| **Winner Metric Highlights** | Automatically highlights metrics where Developer A or B leads their opponent with cyan/emerald telemetry glow. |
-| **Language & Metric Visualizers** | Displays proportional head-to-head comparison bars and top programming language distributions with color indicators. |
-| **Filterable Repository Explorer** | Combines both developers' repositories with live search, owner tabs, language dropdown, and `stars` / `forks` / `updated` sorting. |
-| **Recruiter Candidate Audit** | Dedicated recruiter context view (`RecruiterAuditPanel`) showing recent commits, push events, 90-day active repos, project archetypes, stack breakdown, and an executive hiring summary. |
-| **Repository Deep-Dive Inspector** | Clickable repository cards open `RepoDeepDiveModal` with parsed README project idea, workflow steps, multi-language byte stack, recent commits, and offline demo fallback. |
-| **Rate-Limit & Offline Demo Mode** | Detects `403` / `429` rate limits (`err.isRateLimit`), offers a 1-click **Switch to Offline Demo Snapshots** banner, and falls back smoothly to `getDemoBundle` / `getDemoRepoDeepDive`. |
-| **Bookmarks & Theme Persistence** | Saves favorite developer handles (`gitpulse_bookmarks_v1`) and Dark/Light theme (`gitpulse_theme_v1`) in `localStorage`. |
+| **Recruiter Candidate Audit** | Analyzes public events, recent commits, push velocity, 90-day active repositories, project archetypes, and an executive hiring summary per candidate. |
+| **Repository Deep-Dive Modal** | Clickable repository cards open `RepoDeepDiveModal` with parsed README highlights, implementation workflow breakdown, language percentages, and latest commits. |
+| **Filterable Repository Explorer** | Combines fetched repositories with owner tabs (`All`, `Dev A`, `Dev B`), live keyword search, language dropdown, and `stars` / `forks` / `updated` sorting. |
+| **Vercel Serverless Proxy + Edge Cache** | [`api/github.js`](./api/github.js) injects `process.env.GITHUB_TOKEN` securely on the server, whitelists read-only GitHub API paths, and caches HTTP `200` responses at Vercel's CDN. |
+| **Client TTL Cache & Demo Mode** | Persists fetched developer telemetry in `localStorage` for 30 minutes (`Bypass cache` via **Refresh**), with 1-click fallback to Offline Demo Snapshots on rate limits. |
+| **Jet Black, Cerulean & Neon Rose UI** | Cursor-reactive spotlight theme with Dark (`#05070b`) and Light (`[data-theme="light"]`) modes, `prefers-reduced-motion` support, and saved bookmarks. |
 
 ---
 
-## 🔄 React Async & Data-Flow Architecture
+## 🔄 System & Async Data-Flow Architecture
 
 ```mermaid
 flowchart LR
-    Mount["App.jsx (useEffect + AbortController)"] --> CheckMode{"demoMode === true?"}
-    CheckMode -->|"Yes"| Demo["getDemoBundle(username)"]
-    CheckMode -->|"No"| Api["fetchDeveloperBundle(username, signal)"]
+    UI["App.jsx (useEffect + AbortController)"] --> CheckDemo{"demoMode === true?"}
+    CheckDemo -->|"Yes"| Demo["getDemoBundle(username)"]
+    CheckDemo -->|"No"| Cache{"Client 30m TTL Cache Hit?"}
 
-    Api -->|"HTTP 200 (profile + repos + events)"| Stats["computeDeveloperStats & buildActivitySummary"]
-    Api -->|"HTTP 403 / 429 (isRateLimit)"| Fallback["Auto-fallback to getDemoBundle + Rate-Limit Banner"]
-    Api -->|"HTTP 404 / Network Error"| ErrorBanner["Actionable Error + 1-Click Demo Banner"]
+    Cache -->|"Yes"| State["bundleA & bundleB State"]
+    Cache -->|"No"| Proxy["Vercel Proxy (/api/github) -> Fallback Direct API"]
 
-    Demo --> State["bundleA & bundleB State"]
+    Proxy -->|"HTTP 200 (CDN 10m Cache)"| Stats["computeDeveloperStats & buildActivitySummary"]
+    Proxy -->|"HTTP 403 / 429 (isRateLimit)"| Fallback["Rate-Limit Notice + 1-Click Offline Demo Snapshots"]
+    Proxy -->|"HTTP 404 / Network Error"| ErrorBanner["Actionable Error Banner"]
+
+    Demo --> State
     Stats --> State
-    Fallback --> State
 
     State --> Mode{"workspaceMode"}
     Mode -->|"compare"| Cards["ProfileCompareCard (A & B) + LanguageChart"]
@@ -72,7 +88,7 @@ flowchart LR
     Audit --> Repos
 
     Repos -->|"onSelectRepo(repo)"| DeepDive{"Demo or Live?"}
-    DeepDive -->|"Demo / Fallback"| DemoDive["getDemoRepoDeepDive"]
+    DeepDive -->|"Demo"| DemoDive["getDemoRepoDeepDive"]
     DeepDive -->|"Live API"| LiveDive["fetchRepoDeepDive (README + Commits + Languages)"]
     DemoDive --> Modal["RepoDeepDiveModal"]
     LiveDive --> Modal
@@ -80,40 +96,41 @@ flowchart LR
 
 ---
 
-## 🎯 React Async Concepts & Engineering Highlights
+## 🛠️ Tech Stack & Engineering Highlights
 
-| Concept / Pattern | Implementation in GitPulse |
-|---|---|
-| **`useEffect` + `AbortController`** | Cancels in-flight `fetch()` requests during React StrictMode double-mounts, rapid username swaps, or component unmount to prevent race conditions and stale state updates. |
-| **`useCallback` Stable Fetcher** | Memoizes `runComparison(usernameA, usernameB, forceDemo)` so initial mount, form submission, preset pills, and bookmark clicks share one clean async pipeline. |
-| **Graceful Error & Rate-Limit Recovery** | Distinguishes `AbortError` (ignored cleanly), HTTP `404` (clear message), and HTTP `403`/`429` (`isRateLimit` auto-fallback + manual override toggle). |
-| **`useMemo` Derived Filtering & Sorting** | Filters, searches, groups languages, and sorts up to 200 combined repositories in `RepoExplorer` without mutating source arrays. |
-| **Synchronized `localStorage` & DOM Theme** | Persists bookmarks (`gitpulse_bookmarks_v1`) and theme (`gitpulse_theme_v1`), syncing `data-theme` on `document.documentElement`. |
-| **CSS Telemetry Design System** | Built with CSS custom properties for Deep Void Obsidian (`#05070b`) dark mode, Alabaster (`[data-theme="light"]`) mode, glassmorphism, skeleton shimmers, and responsive `1024px` / `640px` breakpoints. |
+| Layer | Technology / Pattern | Implementation Details |
+|---|---|---|
+| **Frontend Framework** | React `19.3.1` + Vite `8.4.0` | Component-driven UI with `useEffect`, `useCallback`, `useMemo`, and `StrictMode`. |
+| **Async Concurrency** | `Promise.all` + `AbortController` | Cancels stale fetches during rapid searches/swaps so only the latest comparison commits to state. |
+| **Serverless Proxy** | Vercel Node Function ([`api/github.js`](./api/github.js)) | Path-whitelisted read-only proxy injecting `GITHUB_TOKEN` server-side + `Cache-Control: s-maxage=600`. |
+| **Browser Persistence** | `localStorage` | Stores developer bookmarks (`gitpulse_bookmarks_v1`), Dark/Light theme (`gitpulse_theme_v1`), optional user PAT, and 30-min API cache. |
+| **Styling & Motion** | Pure CSS3 (`gitpulse.css`) | Custom properties, glassmorphism cards, skeleton loading states, cursor-tracking radial spotlight, and `1024px` / `640px` breakpoints. |
+| **Code Quality** | Oxlint `1.94.0` | Enforces clean React & JS rules across all source modules (`0 warnings, 0 errors`). |
 
 ---
 
-## 📂 Folder Structure
+## 📂 Project Structure
 
 ```text
 gitpulse-api-comparator/
 ├── api/
 │   └── github.js                     # Vercel Serverless Proxy (5,000 req/hr + 10-min CDN cache)
-├── index.html                        # SPA entry with #root & dark theme attribute
+├── index.html                        # SPA entry with #root & theme initialization
 ├── package.json                      # React 19.3.1, Vite 8.4.0 & oxlint 1.94.0 scripts
-├── vite.config.js                    # Configured with base: './' for standalone deployment
-├── .gitignore                        # Excludes node_modules, dist & local artifacts
-├── README.md                         # Project documentation (you are here)
+├── vite.config.js                    # Vite build config (base: './')
+├── .env.example                      # Template for local GITHUB_TOKEN environment variable
+├── .gitignore                        # Excludes node_modules, dist & .env files
+├── README.md                         # Project documentation
 ├── Outputs/
 │   └── compare-RutujaDeshmukh29-vs-Kaveri-Ahire.png
 └── src/
     ├── main.jsx                      # React 19 createRoot mount with StrictMode
     ├── index.css                     # Base box-sizing, typography & root resets
-    ├── App.jsx                       # Async comparison controller, AbortController, lazy events & theme
+    ├── App.jsx                       # Async comparison controller, AbortController, audit & modal state
     ├── components/
-    │   ├── SearchCompareBar.jsx      # Dual username search, Refresh, API Token drawer, swap & theme toggles
-    │   ├── BookmarkBar.jsx           # Saved developer chips for 1-click loading
-    │   ├── ProfileCompareCard.jsx    # Developer telemetry card, skeleton state & winner highlights
+    │   ├── SearchCompareBar.jsx      # Dual username inputs, Refresh, API Token drawer, swap & theme toggles
+    │   ├── BookmarkBar.jsx           # Saved developer chips for 1-click profile loading
+    │   ├── ProfileCompareCard.jsx    # Developer telemetry card, skeleton loader & winner highlights
     │   ├── LanguageChart.jsx         # Head-to-head metric bars & language distribution charts
     │   ├── RepoExplorer.jsx          # Searchable, filterable, sortable repository explorer
     │   ├── RecruiterAuditPanel.jsx   # Candidate activity telemetry, archetypes & executive brief
@@ -130,10 +147,12 @@ gitpulse-api-comparator/
 
 ## 🚀 Getting Started
 
-### Run Locally
-Navigate to `Day-06-React-JS/mini-projects/gitpulse-api-comparator/`:
+### Prerequisites
+- **Node.js** `18+` and **npm**
 
+### Run Locally
 ```powershell
+cd "Day-06-React-JS/mini-projects/gitpulse-api-comparator"
 npm install
 npm run dev
 ```
@@ -146,21 +165,23 @@ npm run preview
 ```
 
 ### Deploy on Vercel (with `5,000 req/hr` + Edge CDN Caching)
-`vite.config.js` is configured with `base: './'` and `api/github.js` runs as a Vercel Serverless Proxy so **every visitor gets `5,000 req/hr`** without exposing your token in the frontend:
+[`api/github.js`](./api/github.js) runs automatically on Vercel so **every visitor gets `5,000 req/hr`** without exposing your token in client-side code:
 
-1. Push the repository to GitHub and import it into **Vercel**.
+1. Import the repository into **Vercel**.
 2. Set **Root Directory** to `Day-06-React-JS/mini-projects/gitpulse-api-comparator`.
-3. Keep the default Vite settings (`Framework Preset: Vite`, `Build Command: npm run build`, `Output Directory: dist`).
-4. Add your server-side GitHub Token (recommended so visitors never hit the 60/hr limit):
-   - In GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens** → create a token with **Public Repositories (read-only)** access (zero write permissions needed).
-   - In Vercel: **Project → Settings → Environment Variables** → add Key **`GITHUB_TOKEN`**, paste your token as the Value, select **Production / Preview**, and click **Save**.
-5. Click **Deploy** (or **Redeploy** after adding the environment variable). All `/api/github` responses are cached at the Vercel Edge CDN for **10 minutes** (`s-maxage=600`), plus each visitor's browser caches profiles & repo deep-dives in `localStorage` for **30 minutes**.
+3. Keep the default Vite preset (`Build Command: npm run build`, `Output Directory: dist`).
+4. Add your server-side token under **Project → Settings → Environment Variables**:
+   - **Key:** `GITHUB_TOKEN`
+   - **Value:** A GitHub Fine-Grained Personal Access Token with **Public Repositories (read-only)** scope
+   - **Environments:** Production & Preview
+5. Click **Deploy** (or **Redeploy** after saving the environment variable).
 
 ---
 
 ## 👩‍💻 Author
 
 **Rutuja Deshmukh** — B.E. (AI & Data Science), MET Bhujbal Knowledge City  
+[![Live Site](https://img.shields.io/badge/Live%20Site-GitPulse-22C55E?style=flat-square&logo=vercel&logoColor=white)](https://gitpulse-api-comparator.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-RutujaDeshmukh29-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/RutujaDeshmukh29)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-rutuja--deshmukh29-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/rutuja-deshmukh29)
 [![Portfolio](https://img.shields.io/badge/Portfolio-Visit%20Site-FF5722?style=flat-square&logo=vercel&logoColor=white)](https://rutuja-portfolio-two.vercel.app)
