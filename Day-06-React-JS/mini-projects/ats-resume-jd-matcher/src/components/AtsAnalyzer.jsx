@@ -194,7 +194,9 @@ export default function AtsAnalyzer({
             <span className="meta-count">{bulletFeedback.length} bullet(s)</span>
           </div>
           {bulletFeedback.length === 0 ? (
-            <p className="meta-hint">Add project bullets to get action-verb and metric feedback.</p>
+            <p className="meta-hint">
+              Add experience or project bullets to get action-verb and metric feedback.
+            </p>
           ) : (
             <div className="bullet-audit-list">
               {bulletFeedback.map((item, idx) => (

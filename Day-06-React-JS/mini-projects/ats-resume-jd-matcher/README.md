@@ -22,7 +22,7 @@
 
 ## 🖼️ Workspace Preview
 
-![SkillSight Live Workspace](./Outputs/skillsight-live-preview.png)
+![SkillSight Live Workspace](./Outputs/SkillSight%20OP.png)
 
 ---
 
@@ -30,9 +30,9 @@
 
 Students and job seekers frequently wrestle with broken Word/Canva layouts and have no visibility into why their resume gets filtered out by **Applicant Tracking Systems (ATS)**. **SkillSight** solves both problems inside one clean 3-pane React workspace:
 
-1. **Edit on the Left (`EditorSidebar`):** Update personal details, technical skills, projects, bullet points, education, and certifications using controlled React forms.
-2. **Preview in the Center (`ResumePreview`):** See a real-time **A4 Live Resume Sheet** (`#resume-sheet`) with switchable templates and accent themes—ready to print cleanly to PDF.
-3. **Analyze on the Right (`AtsAnalyzer`):** Paste any target Job Description (or pick a built-in role preset) to see your live **ATS Readiness Score**, **Matched vs. Missing Keywords**, **Bullet Strength Audit**, and **7-Point Completeness Checklist**.
+1. **Edit on the Left (`EditorSidebar`):** Update profile contact info, optional profile photo toggle, large Professional Summary, domain-grouped Technical Skills, Experience, multi-link Projects, Education, Research/Hackathon Milestones, and Certifications (with PDF upload & in-app preview).
+2. **Preview in the Center (`ResumePreview`):** See a full-height expanding **A4 Live Resume Sheet** (`#resume-sheet`) with switchable templates and accent themes—printing cleanly to PDF with full header & optional photo support.
+3. **Analyze on the Right (`AtsAnalyzer`):** Paste any target Job Description (or pick a built-in role preset) to see your live **ATS Readiness Score**, **Matched vs. Missing Keywords**, **Experience & Project Bullet Strength Audit**, and **9-Point Completeness Checklist**.
 
 ---
 
@@ -41,12 +41,13 @@ Students and job seekers frequently wrestle with broken Word/Canva layouts and h
 | Feature | What It Does |
 |---|---|
 | **3 Switchable A4 Templates** | Toggle seamlessly between **`Executive`**, **`Modern`**, and **`Minimal`** layouts on `#resume-sheet`. |
-| **3 Accent Themes + Dark/Light Mode** | Switch resume accents (`Emerald`, `Cobalt`, `Slate`) and toggle `[data-theme="dark"]` / `[data-theme="light"]` across the studio. |
-| **Real-Time ATS & JD Match Engine** | Extracts role and technical keywords from any JD (`analyzeAts`), computes overall readiness + keyword match %, and separates **Matched** vs. **Missing** skills. |
-| **One-Click Missing Skill Injection** | Click any missing keyword chip (e.g., `+ Data Structures`, `+ MySQL`) in `AtsAnalyzer` to insert it straight into your resume skills and watch the ATS score jump live. |
-| **Bullet Impact & Completeness Audit** | Checks project bullets for strong action verbs and measurable metrics while tracking 7 essential resume completeness checks. |
-| **Tabbed Section Editor & Persistence** | Smooth `Profile`, `Skills`, `Projects`, and `Education` tabs auto-saved privately to browser `localStorage` (`skillsight_resume_v1`, `skillsight_theme_v1`). |
-| **JSON Backup & Clean A4 PDF Export** | Export/import `.json` resume backups (`Blob` / `FileReader`), load sample data, reset cleanly, or click **Export PDF** (`window.print()` with `@media print` chrome hiding). |
+| **Claude Black & Orange Dark UI** | Toggle between crisp Light Studio and a Claude-inspired Obsidian Black & Terracotta Orange Dark UI (`[data-theme="dark"]`) plus 3 A4 paper ink accents (`Emerald`, `Cobalt`, `Slate`). |
+| **Optional Profile Photo Mode** | Upload an auto-compressed portrait photo and switch anytime between **`With Profile Photo`** and **`Without Photo (Classic)`**. |
+| **Real-Time ATS & JD Match Engine** | Extracts role and technical keywords from any JD (`analyzeAts`), computes overall readiness + keyword match %, and searches across Skills, Experience, Projects, Milestones, and Certifications. |
+| **One-Click Missing Skill Injection** | Click any missing keyword chip (e.g., `+ Data Structures`, `+ LangGraph`) in `AtsAnalyzer` to insert it straight into your resume skills and watch the ATS score jump live. |
+| **Bullet Impact & 9-Point Audit** | Checks Experience & Project bullets for strong action verbs and measurable metrics while tracking 9 essential resume completeness checks. |
+| **6-Tab Full Resume Builder** | `Profile`, `Skills` (tags + categorized groups), `Experience`, `Projects` (multiple links per project), `Education`, and `Milestones` (`Research & Achievements` + `Certifications & PDFs`) auto-saved in `localStorage` (`skillsight_resume_v2`). |
+| **PDF Certificates & A4 Export** | Attach real `.pdf` certificates per certification (stored in IndexedDB `skillsight_files_db` with an in-app PDF viewer), backup `.json`, or click **Export PDF** (`window.print()`). |
 
 ---
 
@@ -86,29 +87,30 @@ flowchart LR
 ## 📂 Folder Structure
 
 ```text
-ATS Resume & JD Matcher/
+ats-resume-jd-matcher/
 ├── index.html                        # SPA mount container (#root)
 ├── package.json                      # React 19.3.1, Vite 8.4.0 & oxlint 1.94.0 scripts
 ├── vite.config.js                    # Configured with base: './' for standalone deployment
 ├── .gitignore                        # Excludes node_modules, dist & local editor artifacts
 ├── README.md                         # Project documentation (you are here)
 ├── Outputs/
-│   └── skillsight-live-preview.png   # Verified live 3-pane workspace screenshot
+│   └── SkillSight OP.png                 # Verified live 3-pane workspace screenshot
 └── src/
     ├── main.jsx                      # createRoot mount with StrictMode
     ├── index.css                     # Base resets and typography setup
-    ├── App.jsx                       # Root state, localStorage effects, useMemo & callbacks
+    ├── App.jsx                       # Root state, localStorage effects, PDF modal & callbacks
     ├── components/
     │   ├── HeaderBar.jsx             # ATS score pill, template/accent pickers, JSON & PDF actions
-    │   ├── EditorSidebar.jsx         # Tabbed controlled editor (Profile, Skills, Projects, Education)
-    │   ├── ResumePreview.jsx         # Live A4 #resume-sheet with 3 templates & 3 accents
-    │   └── AtsAnalyzer.jsx           # Preset JDs, keyword match diff, bullet & completeness audit
+    │   ├── EditorSidebar.jsx         # 6-tab builder (Profile, Skills, Experience, Projects, Edu, Milestones/Certs)
+    │   ├── ResumePreview.jsx         # Live A4 #resume-sheet with photo toggle, 3 templates & 3 accents
+    │   └── AtsAnalyzer.jsx           # Preset JDs, keyword match diff, bullet & 9-point audit
     ├── data/
-    │   └── sampleResume.js           # SAMPLE_RESUME, 3 SAMPLE_JDS & DEFAULT_TEMPLATE
+    │   └── sampleResume.js           # AI & Full-Stack resume presets, 3 SAMPLE_JDS & DEFAULT_TEMPLATE
     ├── utils/
-    │   └── atsAnalyzer.js            # analyzeAts(resumeData, jobDescription) scoring engine
+    │   ├── atsAnalyzer.js            # analyzeAts(resumeData, jobDescription) scoring engine
+    │   └── fileStorage.js            # Client image compression & IndexedDB certificate PDF storage
     └── styles/
-        ├── editor.css                # Workspace grid, dark/light theme tokens & editor styles
+        ├── editor.css                # Sticky studio grid, Claude dark UI & light theme tokens
         └── preview.css               # A4 paper formatting & @media print PDF export rules
 ```
 
@@ -117,7 +119,7 @@ ATS Resume & JD Matcher/
 ## 🚀 Getting Started
 
 ### Run Locally
-Navigate to `Day-06-React-JS/mini-projects/ATS Resume & JD Matcher/`:
+Navigate to `Day-06-React-JS/mini-projects/ats-resume-jd-matcher/`:
 
 ```powershell
 npm install
@@ -134,7 +136,7 @@ npm run preview
 ### Deploy on Vercel
 `vite.config.js` is configured with `base: './'` for clean monorepo subfolder hosting:
 1. Push the repository to GitHub and import it into **Vercel**.
-2. Set **Root Directory** to `Day-06-React-JS/mini-projects/ATS Resume & JD Matcher`.
+2. Set **Root Directory** to `Day-06-React-JS/mini-projects/ats-resume-jd-matcher`.
 3. Keep the default Vite settings (`Framework Preset: Vite`, `Build Command: npm run build`, `Output Directory: dist`).
 4. Click **Deploy** — runs 100% client-side with zero backend required.
 

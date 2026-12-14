@@ -27,6 +27,7 @@ export default function HeaderBar({
   accent = 'emerald',
   onAccentChange,
   onLoadSample,
+  onLoadFullStackSample,
   onReset,
   onExportJson,
   onImportJson,
@@ -121,17 +122,32 @@ export default function HeaderBar({
       </div>
 
       <div className="header-actions">
-        <button type="button" className="btn btn-ghost" onClick={onLoadSample}>
-          Load Sample
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm"
+          onClick={onLoadSample}
+          title="Load AI Engineer sample resume"
+        >
+          AI Sample
         </button>
-        <button type="button" className="btn btn-ghost" onClick={onReset}>
+        {onLoadFullStackSample && (
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={onLoadFullStackSample}
+            title="Load Java Full-Stack sample resume"
+          >
+            Full-Stack
+          </button>
+        )}
+        <button type="button" className="btn btn-ghost btn-sm" onClick={onReset}>
           Reset
         </button>
-        <button type="button" className="btn btn-secondary" onClick={onExportJson}>
-          Export JSON
+        <button type="button" className="btn btn-secondary btn-sm" onClick={onExportJson}>
+          Export
         </button>
-        <button type="button" className="btn btn-secondary" onClick={handleImportClick}>
-          Import JSON
+        <button type="button" className="btn btn-secondary btn-sm" onClick={handleImportClick}>
+          Import
         </button>
         <input
           ref={fileInputRef}
@@ -143,7 +159,7 @@ export default function HeaderBar({
         />
         <button
           type="button"
-          className="btn btn-icon"
+          className="btn btn-icon btn-sm"
           onClick={onToggleTheme}
           aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
@@ -151,7 +167,7 @@ export default function HeaderBar({
           <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
           <span className="theme-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
         </button>
-        <button type="button" className="btn btn-primary" onClick={onPrintPdf}>
+        <button type="button" className="btn btn-primary btn-sm" onClick={onPrintPdf}>
           Export PDF
         </button>
       </div>

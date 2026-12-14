@@ -1,5 +1,14 @@
 const KNOWN_TECH_TERMS = [
   // Multi-word terms first (matched before single words)
+  { label: 'Generative AI', aliases: ['generative ai', 'genai', 'gen ai'] },
+  { label: 'Multi-Agent Systems', aliases: ['multi-agent systems', 'multi-agent', 'ai agents', 'agentic'] },
+  { label: 'Prompt Engineering', aliases: ['prompt engineering'] },
+  { label: 'Semantic Search', aliases: ['semantic search'] },
+  { label: 'Vector Embeddings', aliases: ['vector embeddings', 'embeddings', 'vector databases', 'vector search'] },
+  { label: 'Sentence Transformers', aliases: ['sentence transformers'] },
+  { label: 'Hugging Face', aliases: ['hugging face', 'huggingface'] },
+  { label: 'Groq API', aliases: ['groq api', 'groq'] },
+  { label: 'Gemini API', aliases: ['gemini api', 'google gemini api', 'gemini'] },
   { label: 'Spring Boot', aliases: ['spring boot', 'springboot'] },
   { label: 'REST APIs', aliases: ['rest apis', 'rest api', 'restful api', 'restful apis'] },
   { label: 'Tailwind CSS', aliases: ['tailwind css', 'tailwindcss', 'tailwind'] },
@@ -32,6 +41,10 @@ const KNOWN_TECH_TERMS = [
   { label: 'HTML5', aliases: ['html5', 'html'] },
   { label: 'CSS3', aliases: ['css3', 'css'] },
   { label: 'PostgreSQL', aliases: ['postgresql', 'postgres'] },
+  { label: 'Supabase', aliases: ['supabase'] },
+  { label: 'pgvector', aliases: ['pgvector'] },
+  { label: 'ChromaDB', aliases: ['chromadb', 'chroma'] },
+  { label: 'SQLite', aliases: ['sqlite'] },
   { label: 'MySQL', aliases: ['mysql'] },
   { label: 'MongoDB', aliases: ['mongodb', 'mongo'] },
   { label: 'SQL', aliases: ['sql'] },
@@ -68,8 +81,12 @@ const KNOWN_TECH_TERMS = [
   { label: 'PyTorch', aliases: ['pytorch'] },
   { label: 'TensorFlow', aliases: ['tensorflow'] },
   { label: 'NLP', aliases: ['nlp'] },
-  { label: 'LLM', aliases: ['llm', 'llms'] },
-  { label: 'RAG', aliases: ['rag'] },
+  { label: 'LLM', aliases: ['llm', 'llms', 'llm integration'] },
+  { label: 'RAG', aliases: ['rag', 'retrieval'] },
+  { label: 'LangChain', aliases: ['langchain'] },
+  { label: 'LangGraph', aliases: ['langgraph'] },
+  { label: 'PyMuPDF', aliases: ['pymupdf', 'fitz'] },
+  { label: 'Streamlit', aliases: ['streamlit'] },
   { label: 'Tableau', aliases: ['tableau'] },
   { label: 'Firebase', aliases: ['firebase'] },
   { label: 'Linux', aliases: ['linux'] },
@@ -334,22 +351,51 @@ function extractJdKeywords(jobDescription) {
 function buildResumeSearchText(resumeData) {
   const personal = resumeData?.personal || {}
   const skills = Array.isArray(resumeData?.skills) ? resumeData.skills : []
+  const skillCategories = Array.isArray(resumeData?.skillCategories) ? resumeData.skillCategories : []
+  const experience = Array.isArray(resumeData?.experience) ? resumeData.experience : []
   const projects = Array.isArray(resumeData?.projects) ? resumeData.projects : []
+  const milestones = Array.isArray(resumeData?.milestones) ? resumeData.milestones : []
+  const certifications = Array.isArray(resumeData?.certifications) ? resumeData.certifications : []
+
+  const categoryTokens = skillCategories.flatMap((group) =>
+    String(group?.items || '')
+      .split(',')
+      .map((item) => item.trim().toLowerCase())
+      .filter(Boolean),
+  )
 
   const parts = [
     personal.role || '',
     personal.summary || '',
     ...skills,
+    ...skillCategories.flatMap((group) => [group?.category || '', group?.items || '']),
+    ...experience.flatMap((exp) => [
+      exp?.title || '',
+      exp?.organization || '',
+      ...(Array.isArray(exp?.bullets) ? exp.bullets : []),
+    ]),
     ...projects.flatMap((project) => [
       project?.title || '',
       project?.techStack || '',
       ...(Array.isArray(project?.bullets) ? project.bullets : []),
     ]),
+    ...milestones.flatMap((mile) => [
+      mile?.title || '',
+      mile?.category || '',
+      mile?.organizer || '',
+      mile?.description || '',
+    ]),
+    ...certifications.map((cert) =>
+      typeof cert === 'string' ? cert : `${cert?.name || ''} ${cert?.issuer || ''}`,
+    ),
   ]
 
   return {
     combinedText: parts.filter(Boolean).join(' \n '),
-    skillsLower: new Set(skills.map((s) => String(s).trim().toLowerCase()).filter(Boolean)),
+    skillsLower: new Set([
+      ...skills.map((s) => String(s).trim().toLowerCase()).filter(Boolean),
+      ...categoryTokens,
+    ]),
   }
 }
 
@@ -392,6 +438,17 @@ function buildCompletenessChecks(resumeData) {
   const skills = Array.isArray(resumeData?.skills)
     ? resumeData.skills.filter((s) => String(s || '').trim().length > 0)
     : []
+  const skillCategories = Array.isArray(resumeData?.skillCategories)
+    ? resumeData.skillCategories.filter((g) => String(g?.items || '').trim().length > 0)
+    : []
+  const experience = Array.isArray(resumeData?.experience)
+    ? resumeData.experience.filter(
+        (exp) =>
+          String(exp?.title || '').trim().length > 0 &&
+          Array.isArray(exp?.bullets) &&
+          exp.bullets.some((b) => String(b || '').trim().length > 0),
+      )
+    : []
   const projects = Array.isArray(resumeData?.projects) ? resumeData.projects : []
   const projectsWithBullets = projects.filter(
     (p) =>
@@ -404,6 +461,14 @@ function buildCompletenessChecks(resumeData) {
         (e) =>
           String(e?.degree || '').trim().length > 0 &&
           String(e?.institute || '').trim().length > 0,
+      )
+    : []
+  const milestones = Array.isArray(resumeData?.milestones)
+    ? resumeData.milestones.filter((m) => String(m?.title || '').trim().length > 0)
+    : []
+  const certifications = Array.isArray(resumeData?.certifications)
+    ? resumeData.certifications.filter((c) =>
+        typeof c === 'string' ? c.trim().length > 0 : String(c?.name || '').trim().length > 0,
       )
     : []
 
@@ -432,7 +497,11 @@ function buildCompletenessChecks(resumeData) {
     },
     {
       label: 'At least 5 core skills listed',
-      passed: skills.length >= 5,
+      passed: skills.length >= 5 || skillCategories.length >= 2,
+    },
+    {
+      label: 'Experience or internship section filled',
+      passed: experience.length >= 1,
     },
     {
       label: 'At least 2 projects with impact bullets',
@@ -441,6 +510,10 @@ function buildCompletenessChecks(resumeData) {
     {
       label: 'Education details completed',
       passed: education.length >= 1,
+    },
+    {
+      label: 'Milestones or certifications added',
+      passed: milestones.length >= 1 || certifications.length >= 1,
     },
   ]
 }
@@ -469,8 +542,17 @@ export function analyzeAts(resumeData, jobDescription) {
       ? Math.round((matchedKeywords.length / extractedTerms.length) * 100)
       : 0
 
+  const experience = Array.isArray(resumeData?.experience) ? resumeData.experience : []
   const projects = Array.isArray(resumeData?.projects) ? resumeData.projects : []
   const bulletFeedback = []
+  for (const exp of experience) {
+    const bullets = Array.isArray(exp?.bullets) ? exp.bullets : []
+    for (const bullet of bullets) {
+      if (String(bullet || '').trim()) {
+        bulletFeedback.push(evaluateBullet(exp.title || exp.organization || 'Experience', bullet))
+      }
+    }
+  }
   for (const project of projects) {
     const bullets = Array.isArray(project?.bullets) ? project.bullets : []
     for (const bullet of bullets) {

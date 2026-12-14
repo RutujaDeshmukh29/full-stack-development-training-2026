@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  height: 100%;
+  height: auto;
   background: var(--preview-stage-bg, #eef2f6);
   border-radius: 14px;
   border: 1px solid var(--border-color, #dbe3ec);
@@ -88,8 +88,8 @@
 
 .preview-scroll-area {
   flex: 1;
-  overflow: auto;
-  padding: 20px 18px 28px;
+  overflow: visible;
+  padding: 20px 18px 24px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -120,6 +120,7 @@
     0 2px 6px rgba(15, 23, 42, 0.06);
   font-family:
     'Inter',
+    'Plus Jakarta Sans',
     -apple-system,
     BlinkMacSystemFont,
     'Segoe UI',
@@ -182,9 +183,40 @@
   border-bottom: 2px solid var(--sheet-accent);
 }
 
+.sheet-header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sheet-header-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.sheet-avatar-wrap {
+  width: 78px;
+  height: 78px;
+  border-radius: 14px;
+  padding: 2px;
+  border: 2px solid var(--sheet-accent);
+  background: var(--sheet-accent-soft);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sheet-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
 .sheet-name {
   margin: 0;
-  font-size: 1.85rem;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1.82rem;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -250,6 +282,28 @@
 }
 
 /* Skills */
+.sheet-skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sheet-skill-group-line {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--sheet-ink-secondary);
+  line-height: 1.45;
+}
+
+.sheet-skill-cat-label {
+  color: var(--sheet-ink);
+  font-weight: 700;
+}
+
+.sheet-skill-groups + .sheet-skills-list {
+  margin-top: 8px;
+}
+
 .sheet-skills-list {
   display: flex;
   flex-wrap: wrap;
@@ -269,11 +323,53 @@
   font-weight: 500;
 }
 
-/* Entries (Projects & Education) */
+/* Entries (Experience / Projects / Education) */
 .sheet-entries {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.sheet-entry-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.sheet-entry-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sheet-entry-date {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sheet-ink-secondary);
+}
+
+.sheet-entry-submeta {
+  font-size: 0.78rem;
+  color: var(--sheet-ink-muted);
+}
+
+.sheet-org-line {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--sheet-ink-secondary);
+}
+
+.sheet-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 3px;
 }
 
 .sheet-entry-header {
@@ -352,14 +448,92 @@
 }
 
 /* Certifications */
+.sheet-milestone-list,
 .sheet-cert-list {
   margin: 0;
   padding-left: 18px;
   color: var(--sheet-ink-secondary);
 }
 
-.sheet-cert-list li {
-  margin-bottom: 3px;
+.sheet-milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sheet-milestone-line {
+  line-height: 1.45;
+  color: var(--sheet-ink);
+}
+
+.sheet-milestone-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--sheet-accent-soft);
+  border: 1px solid var(--sheet-accent-border);
+  color: var(--sheet-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  vertical-align: 1px;
+}
+
+.sheet-milestone-org,
+.sheet-milestone-year {
+  font-size: 0.86rem;
+  color: var(--sheet-ink-secondary);
+}
+
+.sheet-milestone-desc {
+  margin: 2px 0 1px;
+  font-size: 0.86rem;
+  color: var(--sheet-ink-secondary);
+}
+
+.sheet-cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sheet-cert-item {
+  line-height: 1.45;
+}
+
+.sheet-cert-issuer,
+.sheet-cert-date {
+  color: var(--sheet-ink-secondary);
+}
+
+.sheet-cert-link {
+  margin-left: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sheet-accent);
+  text-decoration: none;
+}
+
+.sheet-cert-link:hover {
+  text-decoration: underline;
+}
+
+.sheet-cert-pdf-btn {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--sheet-accent-border);
+  background: var(--sheet-accent-soft);
+  color: var(--sheet-accent);
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sheet-cert-pdf-btn:hover {
+  filter: brightness(0.95);
 }
 
 /* ==========================================================================
@@ -422,6 +596,11 @@
     sans-serif;
 }
 
+#resume-sheet.template-minimal .sheet-header-row {
+  flex-direction: column;
+  text-align: center;
+}
+
 #resume-sheet.template-minimal .sheet-header {
   text-align: center;
   border-bottom: 1px solid var(--sheet-rule);
@@ -470,8 +649,21 @@
     min-height: auto;
   }
 
+  .sheet-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sheet-entry-split {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .sheet-entry-right,
   .sheet-edu-meta {
     align-items: flex-start;
+    text-align: left;
+    white-space: normal;
   }
 }
 
@@ -498,13 +690,34 @@
   }
 
   .no-print,
-  header,
-  aside,
   .header-bar,
   .editor-sidebar,
   .ats-analyzer,
   .preview-pane-bar {
     display: none !important;
+  }
+
+  #resume-sheet.resume-sheet .sheet-header {
+    display: block !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #resume-sheet.resume-sheet .sheet-header-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+
+  #resume-sheet.template-minimal .sheet-header-row {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  #resume-sheet.resume-sheet .sheet-avatar-wrap {
+    display: block !important;
+    flex-shrink: 0 !important;
   }
 
   .app-shell,
@@ -536,8 +749,11 @@
     print-color-adjust: exact !important;
   }
 
+  .sheet-exp-item,
   .sheet-project-item,
-  .sheet-education-item {
+  .sheet-education-item,
+  .sheet-milestone-item,
+  .sheet-cert-item {
     break-inside: avoid;
     page-break-inside: avoid;
   }
