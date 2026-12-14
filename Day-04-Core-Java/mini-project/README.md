@@ -23,7 +23,7 @@
 
 ## 🌐 Live Deployment
 
-- **Live App (Vercel):** [https://preptrack-developerstudy-and-goal-t.vercel.app/](https://preptrack-developerstudy-and-goal-t.vercel.app/)
+- **Live App (Vercel):** [https://preptrack-developerstudy-and-goal-t.vercel.app/](https://preptrack-jet.vercel.app/)
 
 ---
 

@@ -26,7 +26,7 @@
 Day 03 introduced **Bootstrap** and rapid **responsive web design**. Building on Day 01's HTML5 structure and Day 02's CSS3 foundations, the session covered why frameworks like Bootstrap accelerate responsive layout development, how to set up Bootstrap via CDN or local download, how the 12-column grid system works with containers, rows, columns, and breakpoints, and how to assemble a responsive portfolio.
 
 Inside `exercises/`, Day 03 also includes two full project builds:
-- **[CyberAware](./exercises/CyberAware)** — Interactive cybersecurity awareness platform (**Live:** [cyber-aware-gold.vercel.app](https://cyber-aware-gold.vercel.app/))
+- **[CyberAware](./exercises/CyberAware)** — Interactive cybersecurity awareness platform (**Live:** [cyberaware-omega.vercel.app](https://cyberaware-omega.vercel.app/))
 - **[Portfolio 2.0](./exercises/portfolio%202.0)** — Responsive AI Engineer personal portfolio built with **Bootstrap 5.3.3** & Bootstrap Icons
 
 ---
