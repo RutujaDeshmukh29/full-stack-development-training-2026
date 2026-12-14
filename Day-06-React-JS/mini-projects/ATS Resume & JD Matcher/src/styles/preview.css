@@ -1,0 +1,549 @@
+/* ==========================================================================
+   SkillSight — A4 Resume Preview & Print Styles
+   Supports 3 templates (executive, modern, minimal)
+   Supports 3 accents (emerald, cobalt, slate)
+   ========================================================================== */
+
+.preview-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  background: var(--preview-stage-bg, #eef2f6);
+  border-radius: 14px;
+  border: 1px solid var(--border-color, #dbe3ec);
+  overflow: hidden;
+}
+
+.preview-pane-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--surface-elevated, #ffffff);
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  font-size: 0.8rem;
+  color: var(--text-muted, #64748b);
+}
+
+.preview-pane-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--text-primary, #0f172a);
+}
+
+.preview-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+.preview-pane-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.preview-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-subtle, #f1f5f9);
+  border: 1px solid var(--border-color, #e2e8f0);
+  color: var(--text-secondary, #334155);
+  font-weight: 500;
+  font-size: 0.74rem;
+}
+
+.preview-meta-pill::before {
+  content: none;
+}
+
+.preview-meta-pill[class*='accent-dot-']::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.preview-meta-pill.accent-dot-emerald::before {
+  background: #059669;
+}
+
+.preview-meta-pill.accent-dot-cobalt::before {
+  background: #2563eb;
+}
+
+.preview-meta-pill.accent-dot-slate::before {
+  background: #334155;
+}
+
+.preview-scroll-area {
+  flex: 1;
+  overflow: auto;
+  padding: 20px 18px 28px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ==========================================================================
+   A4 Resume Sheet Base (always crisp white paper + dark ink)
+   ========================================================================== */
+
+#resume-sheet.resume-sheet {
+  --sheet-accent: #059669;
+  --sheet-accent-soft: #ecfdf5;
+  --sheet-accent-border: #a7f3d0;
+  --sheet-ink: #0f172a;
+  --sheet-ink-secondary: #334155;
+  --sheet-ink-muted: #64748b;
+  --sheet-rule: #cbd5e1;
+
+  width: 100%;
+  max-width: 794px; /* ~210mm at 96dpi */
+  min-height: 1080px;
+  background: #ffffff;
+  color: var(--sheet-ink);
+  padding: 38px 42px;
+  border-radius: 6px;
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.06);
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.48;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+/* Accents */
+#resume-sheet.accent-emerald {
+  --sheet-accent: #059669;
+  --sheet-accent-soft: #ecfdf5;
+  --sheet-accent-border: #a7f3d0;
+}
+
+#resume-sheet.accent-cobalt {
+  --sheet-accent: #2563eb;
+  --sheet-accent-soft: #eff6ff;
+  --sheet-accent-border: #bfdbfe;
+}
+
+#resume-sheet.accent-slate {
+  --sheet-accent: #334155;
+  --sheet-accent-soft: #f1f5f9;
+  --sheet-accent-border: #cbd5e1;
+}
+
+/* Empty state */
+.sheet-empty-state {
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--sheet-ink-muted);
+  padding: 32px;
+  border: 1.5px dashed var(--sheet-rule);
+  border-radius: 8px;
+}
+
+.sheet-empty-state h2 {
+  margin: 0 0 8px;
+  color: var(--sheet-ink);
+  font-size: 1.15rem;
+}
+
+.sheet-empty-state p {
+  margin: 0;
+  max-width: 400px;
+  font-size: 0.9rem;
+}
+
+/* Header */
+.sheet-header {
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--sheet-accent);
+}
+
+.sheet-name {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--sheet-ink);
+}
+
+.sheet-role {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sheet-accent);
+}
+
+.sheet-contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 0.84rem;
+  color: var(--sheet-ink-secondary);
+}
+
+.sheet-contact-item {
+  position: relative;
+}
+
+.sheet-contact-item a {
+  color: var(--sheet-ink-secondary);
+  text-decoration: none;
+}
+
+.sheet-contact-item a:hover {
+  color: var(--sheet-accent);
+  text-decoration: underline;
+}
+
+/* Sections */
+.sheet-section {
+  margin-bottom: 16px;
+}
+
+.sheet-section:last-child {
+  margin-bottom: 0;
+}
+
+.sheet-section-title {
+  margin: 0 0 9px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sheet-accent);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--sheet-rule);
+}
+
+.sheet-summary {
+  margin: 0;
+  color: var(--sheet-ink-secondary);
+  font-size: 0.94rem;
+}
+
+/* Skills */
+.sheet-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sheet-skill-tag {
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--sheet-accent-soft);
+  border: 1px solid var(--sheet-accent-border);
+  color: var(--sheet-ink);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+/* Entries (Projects & Education) */
+.sheet-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheet-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sheet-entry-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+
+.sheet-entry-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--sheet-ink);
+}
+
+.sheet-tech-stack {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--sheet-accent);
+}
+
+.sheet-entry-link {
+  font-size: 0.82rem;
+  color: var(--sheet-ink-muted);
+  text-decoration: none;
+}
+
+.sheet-entry-link:hover {
+  color: var(--sheet-accent);
+  text-decoration: underline;
+}
+
+.sheet-bullets {
+  margin: 5px 0 0;
+  padding-left: 18px;
+  color: var(--sheet-ink-secondary);
+}
+
+.sheet-bullets li {
+  margin-bottom: 3px;
+}
+
+.sheet-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+/* Education */
+.sheet-edu-institute {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: var(--sheet-ink-secondary);
+}
+
+.sheet-edu-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 0.84rem;
+  color: var(--sheet-ink-muted);
+  white-space: nowrap;
+}
+
+.sheet-edu-score {
+  font-weight: 600;
+  color: var(--sheet-ink-secondary);
+}
+
+/* Certifications */
+.sheet-cert-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--sheet-ink-secondary);
+}
+
+.sheet-cert-list li {
+  margin-bottom: 3px;
+}
+
+/* ==========================================================================
+   Template Variants
+   ========================================================================== */
+
+/* 1. Executive (classic structured authority) */
+#resume-sheet.template-executive .sheet-header {
+  border-bottom-width: 2.5px;
+}
+
+#resume-sheet.template-executive .sheet-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#resume-sheet.template-executive .sheet-section-title::before {
+  content: '';
+  width: 4px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--sheet-accent);
+  display: inline-block;
+}
+
+/* 2. Modern (accented banner + left-bordered cards) */
+#resume-sheet.template-modern .sheet-header {
+  background: var(--sheet-accent-soft);
+  border-bottom: none;
+  border-left: 5px solid var(--sheet-accent);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+#resume-sheet.template-modern .sheet-section-title {
+  border-bottom: none;
+  background: var(--sheet-accent-soft);
+  padding: 5px 10px;
+  border-radius: 5px;
+  border-left: 3px solid var(--sheet-accent);
+}
+
+#resume-sheet.template-modern .sheet-project-item {
+  padding-left: 11px;
+  border-left: 2px solid var(--sheet-accent-border);
+}
+
+#resume-sheet.template-modern .sheet-skill-tag {
+  border-radius: 999px;
+}
+
+/* 3. Minimal (editorial whitespace & hairline rules) */
+#resume-sheet.template-minimal {
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+
+#resume-sheet.template-minimal .sheet-header {
+  text-align: center;
+  border-bottom: 1px solid var(--sheet-rule);
+  padding-bottom: 16px;
+}
+
+#resume-sheet.template-minimal .sheet-contact-list {
+  justify-content: center;
+}
+
+#resume-sheet.template-minimal .sheet-section-title {
+  color: var(--sheet-ink);
+  border-bottom: 1px solid #e2e8f0;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+}
+
+#resume-sheet.template-minimal .sheet-skill-tag {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--sheet-ink-secondary);
+}
+
+#resume-sheet.template-minimal .sheet-skill-tag:not(:last-child)::after {
+  content: '•';
+  margin-left: 8px;
+  color: var(--sheet-accent);
+}
+
+#resume-sheet.template-minimal .sheet-skills-list {
+  gap: 4px 8px;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .preview-scroll-area {
+    padding: 12px;
+  }
+
+  #resume-sheet.resume-sheet {
+    padding: 24px 20px;
+    min-height: auto;
+  }
+
+  .sheet-edu-meta {
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Print / Save as A4 PDF
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 10mm 12mm;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  header,
+  aside,
+  .header-bar,
+  .editor-sidebar,
+  .ats-analyzer,
+  .preview-pane-bar {
+    display: none !important;
+  }
+
+  .app-shell,
+  .workspace-grid,
+  .studio-grid,
+  .main-grid,
+  .preview-pane,
+  .preview-scroll-area {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  #resume-sheet.resume-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .sheet-project-item,
+  .sheet-education-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sheet-section-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
