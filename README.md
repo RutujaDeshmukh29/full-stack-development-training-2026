@@ -93,23 +93,23 @@ The goal is a clean, searchable record that can be used later for revision, inte
 
 ```mermaid
 flowchart LR
-    A[🌐 HTML5<br/>Structure] --> B[🎨 CSS3<br/>Style & Layout]
-    B --> C[⚡ JavaScript<br/>Interactivity]
-    C --> D[☕ Core Java<br/>OOP Basics]
-    D --> E[🔌 Advanced Java<br/>JDBC + SQL]
-    E --> F[🍃 Spring Boot<br/>REST APIs]
-    F --> G[🅰️ MEAN Stack<br/>Angular]
-    G --> H[⚛️ MERN Stack<br/>React]
-    H --> I[🏁 Projects<br/>& Revision]
+    A[🌐 HTML5<br/>Structure & Forms] --> B[🎨 CSS3<br/>Flexbox & Grid]
+    B --> C[🅱️ Bootstrap<br/>Responsive UI]
+    C --> D[⚡ JavaScript<br/>DOM & State]
+    D --> E[🗄️ SQL<br/>SQLite & Joins]
+    E --> F[⚛️ React JS<br/>JSX, Props & Hooks]
+    F --> G[🚀 React Advance<br/>APIs & Routing]
+    G --> H[☕ Backend & Stacks<br/>Spring Boot / MERN]
+    H --> I[🏁 Final Projects<br/>& Revision]
 
     style A fill:#E34F26,color:#fff
     style B fill:#1572B6,color:#fff
-    style C fill:#F7DF1E,color:#000
-    style D fill:#ED8B00,color:#fff
+    style C fill:#7952B3,color:#fff
+    style D fill:#F7DF1E,color:#000
     style E fill:#4479A1,color:#fff
-    style F fill:#6DB33F,color:#fff
-    style G fill:#DD0031,color:#fff
-    style H fill:#61DAFB,color:#000
+    style F fill:#61DAFB,color:#000
+    style G fill:#0EA5E9,color:#fff
+    style H fill:#6DB33F,color:#fff
     style I fill:#8A2BE2,color:#fff
 ```
 
@@ -120,14 +120,14 @@ flowchart LR
 | Day | Date | Topic | What it covers | Folder |
 |:---:|:---:|---|---|---|
 | 01 | 9 Dec | HTML Basics | Page structure, text, lists, links, images, tables, forms, semantic tags | [Day-01-HTML-Basics](./Day-01-HTML-Basics) |
-| 02 | 10 Dec | CSS3 & Responsive Design | Selectors, specificity, box model, Flexbox, Grid, responsive design | [Day-02-CSS3](./Day-02-CSS3) |
-| 03 | 11 Dec | Bootstrap & Portfolio | Bootstrap CDN setup, grid system, containers, breakpoints, responsive portfolio | [Day-03-Bootstrap](./Day-03-Bootstrap) |
-| 04 | 12 Dec | JavaScript & DOM | Variables, operators, conditionals, loops, functions, arrays, objects, DOM, Student Dashboard | [Day-04-Core-Java](./Day-04-Core-Java) |
-| 05 | 13 Dec | SQL & Databases | SQLite, `CREATE TABLE`, constraints, primary/foreign keys, CRUD queries, `INNER JOIN` | [Day-05-SQL](./Day-05-SQL) |
-| 06 | 14 Dec | Spring Boot | Backend development, REST APIs, Java full stack flow | [Day-06-Spring-Boot-Full-Stack](./Day-06-Spring-Boot-Full-Stack) |
-| 07 | 15 Dec | MEAN Stack | MongoDB, Express.js, Angular, Node.js | [Day-07-MEAN-Stack](./Day-07-MEAN-Stack) |
-| 08 | 16 Dec | MERN Stack | MongoDB, Express.js, React.js, Node.js | [Day-08-MERN-Stack](./Day-08-MERN-Stack) |
-| 09 | 17 Dec | Projects & Revision | Mini-projects and consolidation of everything learned | [Day-09-Projects-and-Revision](./Day-09-Projects-and-Revision) |
+| 02 | 10 Dec | CSS3 & Responsive Design | Selectors, specificity, box model, Flexbox, Grid, responsive design, Bento Hub | [Day-02-CSS3](./Day-02-CSS3) |
+| 03 | 11 Dec | Bootstrap & Portfolio | Bootstrap CDN setup, grid system, containers, breakpoints, CyberAware | [Day-03-Bootstrap](./Day-03-Bootstrap) |
+| 04 | 12 Dec | JavaScript & DOM | Variables, operators, conditionals, loops, functions, arrays, objects, DOM, PrepTrack Pro | [Day-04-Core-Java](./Day-04-Core-Java) |
+| 05 | 13 Dec | SQL & Databases | SQLite, `CREATE TABLE`, constraints, PK/FK keys, `ALTER`, aggregates, joins, PlacePulse SQL | [Day-05-SQL](./Day-05-SQL) |
+| 06 | 14 Dec | React JS — Modern Frontend | Architecture, Vite structure, 5-step execution flow, JSX/Babel, Fragments, Props, Hooks, SkillSight & GitPulse | [Day-06-React-JS](./Day-06-React-JS) |
+| 07 | 15 Dec | React Advance | Advanced hooks, routing, state flows & frontend patterns | *Upcoming* |
+| 08 | 16 Dec | Backend & Full Stack | Java / Spring Boot / MERN APIs & database integration | *Upcoming* |
+| 09 | 17 Dec | Projects & Revision | Final mini-projects and consolidation of everything learned | *Upcoming* |
 
 > The schedule above is the planned flow. Actual topics may vary slightly with the training program.
 
@@ -211,17 +211,16 @@ full-stack-development-training-2026/
 ├── Day-04-Core-Java/
 ├── Day-05-SQL/
 │   ├── database/                      ← SQLite practice database
-│   └── queries/                       ← SQL scripts (tables, CRUD, joins)
-├── Day-06-Spring-Boot-Full-Stack/
-├── Day-07-MEAN-Stack/
-├── Day-08-MERN-Stack/
-│   └── (each has README.md, notes.md, examples/, exercises/)
+│   ├── queries/                       ← SQL scripts (tables, CRUD, joins)
+│   └── mini-project/                  ← PlacePulse SQL Workbench
 │
-└── Day-09-Projects-and-Revision/
-    ├── README.md
-    ├── notes.md
-    ├── projects/                      ← Final mini-projects
-    └── exercises/
+└── Day-06-React-JS/
+    ├── README.md                      ← React JS overview, 5-step flow & project links
+    ├── notes.md                       ← Session notes (JSX, Babel, Fragments, Props, Hooks)
+    ├── my-react-app/                  ← Classroom React 19 + Vite starter practical
+    └── mini-projects/
+        ├── ats-resume-jd-matcher/     ← SkillSight — ATS Resume & JD Matcher Studio
+        └── gitpulse-api-comparator/   ← GitPulse — GitHub Developer API Comparator
 ```
 
 ### What goes where
