@@ -96,7 +96,7 @@ flowchart LR
 ## 📂 Folder Structure
 
 ```text
-GitPulse API Comparato/
+gitpulse-api-comparator/
 ├── api/
 │   └── github.js                     # Vercel Serverless Proxy (5,000 req/hr + 10-min CDN cache)
 ├── index.html                        # SPA entry with #root & dark theme attribute
@@ -131,7 +131,7 @@ GitPulse API Comparato/
 ## 🚀 Getting Started
 
 ### Run Locally
-Navigate to `Day-06-React-JS/mini-projects/GitPulse API Comparato/`:
+Navigate to `Day-06-React-JS/mini-projects/gitpulse-api-comparator/`:
 
 ```powershell
 npm install
@@ -149,7 +149,7 @@ npm run preview
 `vite.config.js` is configured with `base: './'` and `api/github.js` runs as a Vercel Serverless Proxy so **every visitor gets `5,000 req/hr`** without exposing your token in the frontend:
 
 1. Push the repository to GitHub and import it into **Vercel**.
-2. Set **Root Directory** to `Day-06-React-JS/mini-projects/GitPulse API Comparato`.
+2. Set **Root Directory** to `Day-06-React-JS/mini-projects/gitpulse-api-comparator`.
 3. Keep the default Vite settings (`Framework Preset: Vite`, `Build Command: npm run build`, `Output Directory: dist`).
 4. Add your server-side GitHub Token (recommended so visitors never hit the 60/hr limit):
    - In GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens** → create a token with **Public Repositories (read-only)** access (zero write permissions needed).
