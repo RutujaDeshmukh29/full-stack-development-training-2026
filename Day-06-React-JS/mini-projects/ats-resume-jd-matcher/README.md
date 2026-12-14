@@ -2,21 +2,30 @@
 
 # 📄 SkillSight — ATS Resume & JD Matcher Studio
 
-**Day 06 Mini-Project • React 19 + Vite 8 + CSS3 + LocalStorage**
+**Real-Time ATS Scoring • 3 A4 Templates • Optional Photo • PDF Certificate Attachments**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-SkillSight-22C55E?style=for-the-badge&logo=vercel&logoColor=white)](https://skillsight-ats-resume.vercel.app/)
 ![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8.4.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-A4%20Print%20Ready-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Oxlint](https://img.shields.io/badge/Lint-0%20Errors-22C55E?style=for-the-badge)
+![Oxlint](https://img.shields.io/badge/Lint-0%20Errors-10B981?style=for-the-badge)
 
-*An interactive, single-page **React 19** workspace for crafting ATS-friendly developer resumes, scoring them live against any target Job Description, fixing missing keyword gaps in one click, auditing project bullet impact, and exporting crisp A4 PDFs directly from the browser.*
+*An interactive, single-page **React 19** workspace for crafting ATS-friendly developer resumes, scoring them live against any target Job Description, fixing missing keyword gaps in one click, auditing project & experience bullets, attaching verified certificate PDFs, and exporting crisp A4 PDFs directly from the browser.*
 
+[🌐 Live Website](https://skillsight-ats-resume.vercel.app/) •
 [🚀 App Entry](./src/App.jsx) •
 [🧠 ATS Engine](./src/utils/atsAnalyzer.js) •
 [📋 Sample Data](./src/data/sampleResume.js) •
 [⚙️ Vite Config](./vite.config.js)
 
 </div>
+
+---
+
+## 🌐 Live Deployment
+
+- **Live Application (Vercel):** [https://skillsight-ats-resume.vercel.app/](https://skillsight-ats-resume.vercel.app/)
+- **Architecture:** 100% client-side SPA with `localStorage` persistence (`skillsight_resume_v2`), IndexedDB PDF storage (`skillsight_files_db`), and print-ready A4 styling.
 
 ---
 
@@ -145,6 +154,7 @@ npm run preview
 ## 👩‍💻 Author
 
 **Rutuja Deshmukh** — B.E. (AI & Data Science), MET Bhujbal Knowledge City  
+[![Live Site](https://img.shields.io/badge/Live%20Site-SkillSight-22C55E?style=flat-square&logo=vercel&logoColor=white)](https://skillsight-ats-resume.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-RutujaDeshmukh29-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/RutujaDeshmukh29)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-rutuja--deshmukh29-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/rutuja-deshmukh29)
 [![Portfolio](https://img.shields.io/badge/Portfolio-Visit%20Site-FF5722?style=flat-square&logo=vercel&logoColor=white)](https://rutuja-portfolio-two.vercel.app)
