@@ -82,6 +82,10 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -90,7 +94,7 @@ body {
   color: var(--text-primary);
   line-height: 1.55;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: color 0.3s ease;
 }
@@ -277,8 +281,11 @@ code {
 
 .sr-only {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 1px;
   height: 1px;
+  margin: 0;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -503,6 +510,8 @@ code {
 /* ================= LIQUID GLASS CARDS ================= */
 .glass-card {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   background: var(--bg-surface);
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
@@ -728,6 +737,7 @@ code {
 }
 
 .side-stack {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -1008,7 +1018,9 @@ code {
 
 /* Table View */
 .table-wrap {
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: 16px;
   border: 1px solid var(--border-glass);
   background: rgba(255, 255, 255, 0.45);
@@ -1217,6 +1229,8 @@ code {
 
 .modal-dialog {
   width: min(100%, 540px);
+  max-height: 92vh;
+  overflow-y: auto;
   padding: 1.65rem;
   background: var(--bg-surface-solid);
   outline-color: var(--border-bright);
@@ -1279,7 +1293,7 @@ code {
   }
 
   .workspace-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .records-cards-grid {
@@ -1287,11 +1301,85 @@ code {
   }
 }
 
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .topbar {
+    position: static;
+  }
+
+  .topbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .topbar-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .topbar-actions #copySummaryBtn {
+    grid-column: 1 / -1;
+  }
+
+  .topbar-actions .btn {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.8rem;
+  }
+}
+
 @media (max-width: 640px) {
-  .stats-grid,
+  .container {
+    width: calc(100% - 1.25rem);
+  }
+
+  .main-wrap {
+    padding-block: 1.15rem 2.75rem;
+    gap: 1rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .stat-card {
+    padding: 0.9rem 0.95rem;
+    border-radius: 16px;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+  }
+
+  .stat-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  .stat-value {
+    font-size: 1.32rem;
+  }
+
+  .panel-card {
+    padding: 1.1rem;
+    border-radius: 18px;
+  }
+
+  .panel-head {
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+  }
+
   .form-grid,
   .records-cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .field-wide,
@@ -1299,12 +1387,59 @@ code {
     grid-column: span 1;
   }
 
-  .control-input {
-    width: 100%;
+  .form-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .records-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
   }
 
   .filter-controls {
     width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .control-input,
+  #sortSelect {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .control-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .view-toggle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #clearAllBtn {
+    width: 100%;
+  }
+
+  .records-table th,
+  .records-table td {
+    padding: 0.65rem 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
