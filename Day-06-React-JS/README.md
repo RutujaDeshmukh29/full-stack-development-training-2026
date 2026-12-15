@@ -35,15 +35,15 @@ Alongside the classroom starter (`my-react-app/`), Day 06 includes **two full po
 Day-06-React-JS/
 ├── README.md                                  ← You are here (Day 06 overview, flow & live links)
 ├── notes.md                                   ← Detailed React JS session notes (9 core topics)
-├── my-react-app/                              ← Classroom React 19 + Vite starter practical
+├── my-react-app/                              ← CLOSH Storefront React practical (modular JSX + CSS)
 │   ├── index.html                             ← HTML entry container (<div id="root">)
 │   ├── package.json                           ← React 19.3.1, Vite 8.4.0 & Oxlint scripts
+│   ├── README.md                              ← Dedicated CLOSH project documentation
 │   └── src/
-│       ├── main.jsx                           ← createRoot mount entry
-│       ├── App.jsx                            ← Root component with Header, Footer & useState counter
-│       └── components/
-│           ├── Header/                        ← Modular Header component + scoped CSS
-│           └── Footer/                        ← Modular Footer component + scoped CSS
+│       ├── asset/                             ← Product studio images (product1–3.jpg)
+│       ├── component/                         ← navbar, breadcrumbs, filters, toolbar, card & footer JSX
+│       ├── pages/home.jsx                     ← Main Clothes catalog page
+│       └── css/                               ← navbar.css & home.css stylesheets
 └── mini-projects/                             ← Day 06 Portfolio Mini-Projects
     ├── ats-resume-jd-matcher/                 ← Project 1: SkillSight — ATS Resume & JD Matcher Studio
     │   ├── README.md                          ← Project documentation + Live Vercel link
@@ -73,11 +73,11 @@ flowchart LR
 
 ---
 
-## 💻 Session Practical (`my-react-app/`)
+## 💻 Session Practical — CLOSH Storefront (`my-react-app/`)
 
-During the guided classroom session, we initialized a Vite React app ([my-react-app/src/App.jsx](./my-react-app/src/App.jsx)) practicing:
-- Clean **component separation** using dedicated folders: [`components/Header/`](./my-react-app/src/components/Header/Header.jsx) and [`components/Footer/`](./my-react-app/src/components/Footer/Footer.jsx) with scoped CSS.
-- **JSX expressions (`{count}`)** and interactive state via **`useState(0)`** (`onClick={() => setCount(count + 1)}`).
+During the guided classroom session, we built the **CLOSH** minimalist fashion storefront ([my-react-app/README.md](./my-react-app/README.md)) practicing:
+- Clean **modular structure**: separating [`component/`](./my-react-app/src/component) (`navbar.jsx`, `breadcrumbs.jsx`, `filters.jsx`, `toolbar.jsx`, `card.jsx`, `footer.jsx`), [`pages/home.jsx`](./my-react-app/src/pages/home.jsx), [`css/`](./my-react-app/src/css), and [`asset/`](./my-react-app/src/asset).
+- **Props & `useState` interactivity**: passing bag count state from `App.jsx` to `Navbar` & `Card`, plus live size, color swatch, price, and sort filtering in `home.jsx`.
 
 ---
 
