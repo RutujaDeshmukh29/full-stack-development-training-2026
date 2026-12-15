@@ -1,27 +1,20 @@
 import { useState } from 'react';
-import Header from './components/Header/Header';
-import Footer from './components/Footer/Footer';
+import Navbar from './component/navbar';
+import Home from './pages/home';
+import Footer from './component/footer';
 import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [bagCount, setBagCount] = useState(0);
+
+  const handleAddToBag = () => {
+    setBagCount((prev) => prev + 1);
+  };
 
   return (
-    <div className="page">
-      <Header />
-
-      <main>
-        <h1>My First React Page</h1>
-        <p>This page is created with simple React code.</p>
-
-        <div className="counter-box">
-          <p>You clicked the button {count} times.</p>
-          <button onClick={() => setCount(count + 1)}>
-            Click Me
-          </button>
-        </div>
-      </main>
-
+    <div className="app-wrapper">
+      <Navbar bagCount={bagCount} />
+      <Home onAddToBag={handleAddToBag} />
       <Footer />
     </div>
   );
