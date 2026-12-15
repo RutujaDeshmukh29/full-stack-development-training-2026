@@ -1,0 +1,19 @@
+.demo-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-footer {
+  margin-top: auto;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  padding: 18px 20px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.demo-footer p {
+  margin: 0;
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none">
+  <rect width="640" height="240" rx="16" fill="#0F172A" />
+  <circle cx="520" cy="120" r="76" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" />
+  <circle cx="520" cy="120" r="14" fill="#38BDF8" />
+  <text x="48" y="108" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="32" font-weight="700">
+    React Demo Structure
+  </text>
+  <text x="48" y="148" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="18">
+    Modular components, pages, CSS &amp; props flow
+  </text>
+</svg>
