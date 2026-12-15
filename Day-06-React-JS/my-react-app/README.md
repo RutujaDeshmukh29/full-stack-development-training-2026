@@ -9,9 +9,11 @@
 ![Vite](https://img.shields.io/badge/Vite-8.4.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![jsPDF](https://img.shields.io/badge/PDF%20Invoice-jsPDF-FF3B30?style=for-the-badge)
 ![Oxlint](https://img.shields.io/badge/Lint-0%20Errors-10B981?style=for-the-badge)
+[![Live Site](https://img.shields.io/badge/Vercel-Live%20Demo-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://closh-streetwear-store.vercel.app/)
 
 *A full multi-page **React 19** fashion e-commerce storefront styled after the Nocturn dark editorial design system (`#0A0A0A` jet black canvas, `#141414` elevated panels, `#2B2B2B` hairline borders, `#FF3B30` crimson accents, sharp `0px` corners, and **Barlow Condensed + IBM Plex Mono + Manrope** typography), featuring complete **Indian Rupee (`₹`)** pricing, multi-criteria live filtering, `localStorage` persistence, a campaign lookbook modal, and a downloadable **Nocturn-themed A4 PDF Invoice generator**.*
 
+[🌐 Live Site (Vercel)](https://closh-streetwear-store.vercel.app/) •
 [🚀 App Entry](./src/App.jsx) •
 [🏠 Landing Page](./src/pages/landing.jsx) •
 [🛍️ Shop Catalog](./src/pages/home.jsx) •
@@ -189,6 +191,7 @@ npm run preview
 ```
 
 ### Deploy to Vercel
+- **🌐 Live Production URL:** [https://closh-streetwear-store.vercel.app/](https://closh-streetwear-store.vercel.app/)
 - Set **Root Directory** to `Day-06-React-JS/my-react-app`
 - **Framework Preset:** `Vite` (`npm run build` → `dist`)
 - Direct deep-links (`/shop`, `/product/1`, `/cart`, `/about`, `/help`) work out of the box via [`vercel.json`](./vercel.json).

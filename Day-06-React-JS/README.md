@@ -9,11 +9,12 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
 
-*From component-based architecture, Vite project structure, the 5-step execution flow, JSX/Babel, Fragments, Props, and Hooks to two live deployed React applications.*
+*From component-based architecture, Vite project structure, the 5-step execution flow, JSX/Babel, Fragments, Props, Hooks, and React Router to three live deployed React applications.*
 
 [⬅️ Back to Training Home](../README.md) •
 [📝 Study Notes](./notes.md) •
-[💻 Session App](./my-react-app) •
+[🖤 CLOSH® Live](https://closh-streetwear-store.vercel.app/) •
+[💻 CLOSH® Source](./my-react-app) •
 [📄 SkillSight Live](https://skillsight-ats-resume.vercel.app/) •
 [⚡ GitPulse Live](https://gitpulse-api-comparator.vercel.app/)
 
@@ -25,7 +26,7 @@
 
 Day 06 introduced **React.js (`19.3.1`)** with **Vite (`8.4.0`)** for modern, component-driven frontend development. Starting from how Vite scaffolds a React workspace and executes an app in a 5-step boot flow, the session covered functional vs. class components, JSX compilation via Babel, curly-brace JavaScript expressions, React Fragments, professional feature-based folder organization, `props`, and React Hooks (`useState`, `useEffect`, `useMemo`, `useCallback`, `useRef`).
 
-Alongside the classroom starter (`my-react-app/`), Day 06 includes **two full portfolio React mini-projects** deployed live on Vercel.
+By building on the classroom storefront (`my-react-app/`, upgraded into the **CLOSH® Nocturn Edition** with `react-router-dom`, INR pricing, and PDF invoicing) alongside **two dedicated React mini-projects**, Day 06 spans **three live applications** deployed on Vercel.
 
 ---
 
@@ -35,15 +36,22 @@ Alongside the classroom starter (`my-react-app/`), Day 06 includes **two full po
 Day-06-React-JS/
 ├── README.md                                  ← You are here (Day 06 overview, flow & live links)
 ├── notes.md                                   ← Detailed React JS session notes (9 core topics)
-├── my-react-app/                              ← CLOSH Storefront React practical (modular JSX + CSS)
-│   ├── index.html                             ← HTML entry container (<div id="root">)
-│   ├── package.json                           ← React 19.3.1, Vite 8.4.0 & Oxlint scripts
-│   ├── README.md                              ← Dedicated CLOSH project documentation
+├── my-react-app/                              ← CLOSH® Nocturn Streetwear Store (Multi-Page React + INR + PDF Invoice)
+│   ├── index.html                             ← HTML entry container (<div id="root"> + Barlow Condensed, IBM Plex Mono, Manrope)
+│   ├── package.json                           ← React 19.3.1, React Router 7.18.7, jsPDF, Vite 8.4.0 & Oxlint
+│   ├── vercel.json                            ← Vercel SPA deep-link rewrite rules
+│   ├── README.md                              ← Complete CLOSH® architecture, routes, control/data flow & Vercel link
 │   └── src/
-│       ├── asset/                             ← Product studio images (product1–3.jpg)
-│       ├── component/                         ← navbar, breadcrumbs, filters, toolbar, card & footer JSX
-│       ├── pages/home.jsx                     ← Main Clothes catalog page
-│       └── css/                               ← navbar.css & home.css stylesheets
+│       ├── asset/                             ← 8 studio apparel photographs (product1.jpg – product8.jpg)
+│       ├── component/                         ← navbar, bagDrawer, lookbookModal, breadcrumbs, filters, toolbar, card, footer
+│       ├── data/products.js                   ← 8 INR (₹) products, categories, sizes, swatches, brackets & formatINR()
+│       ├── pages/                             ← landing, home (/shop), productDetail, cart, about & help
+│       ├── utils/generateInvoicePdf.js        ← Nocturn dark A4 PDF invoice renderer & downloader (jsPDF)
+│       ├── css/                               ← navbar.css, home.css & pages.css stylesheets
+│       ├── App.jsx                            ← BrowserRouter, global state, localStorage persistence & prop wiring
+│       ├── App.css                            ← App shell, giant CLOSH footer watermark & bag drawer styles
+│       ├── index.css                          ← Nocturn CSS variables (--jet, --panel, --red, --line)
+│       └── main.jsx                           ← React 19 createRoot mount
 └── mini-projects/                             ← Day 06 Portfolio Mini-Projects
     ├── ats-resume-jd-matcher/                 ← Project 1: SkillSight — ATS Resume & JD Matcher Studio
     │   ├── README.md                          ← Project documentation + Live Vercel link
@@ -73,11 +81,12 @@ flowchart LR
 
 ---
 
-## 💻 Session Practical — CLOSH Storefront (`my-react-app/`)
+## 💻 Session Practical — CLOSH® Storefront (`my-react-app/`)
 
-During the guided classroom session, we built the **CLOSH** minimalist fashion storefront ([my-react-app/README.md](./my-react-app/README.md)) practicing:
-- Clean **modular structure**: separating [`component/`](./my-react-app/src/component) (`navbar.jsx`, `breadcrumbs.jsx`, `filters.jsx`, `toolbar.jsx`, `card.jsx`, `footer.jsx`), [`pages/home.jsx`](./my-react-app/src/pages/home.jsx), [`css/`](./my-react-app/src/css), and [`asset/`](./my-react-app/src/asset).
-- **Props & `useState` interactivity**: passing bag count state from `App.jsx` to `Navbar` & `Card`, plus live size, color swatch, price, and sort filtering in `home.jsx`.
+- **🌐 Live Demo (Vercel):** [https://closh-streetwear-store.vercel.app/](https://closh-streetwear-store.vercel.app/)
+- **📖 Full Project Docs:** [my-react-app/README.md](./my-react-app/README.md)
+- **What It Does:** Started as the classroom component exercise and evolved into a multi-page **Nocturn-styled streetwear e-commerce storefront** (`/` Landing collage & countdown, `/shop` multi-filter catalog, `/product/:id` garment details, `/cart` checkout & invoice preview, `/about`, `/help`) powered by **Indian Rupee (`₹`)** pricing, `localStorage` persistence, and a client-side **A4 PDF Invoice Generator** ([`generateInvoicePdf.js`](./my-react-app/src/utils/generateInvoicePdf.js)).
+- **Core React Concepts Used:** **Props** (unidirectional data & callback props from `App.jsx` → `Navbar`, `BagDrawer`, `Landing`, `Home`, `Filters`, `Toolbar`, `Card`, `Cart`), **Hooks** (`useState`, `useEffect`, `useSearchParams`, `useParams`), **React Router DOM v7** (`BrowserRouter`, `Routes`, `Route`, `Link`, `NavLink`), and modular component architecture.
 
 ---
 
@@ -110,6 +119,7 @@ npm run dev
 
 | Resource | Purpose | Link |
 |---|---|---|
+| **CLOSH® Streetwear Live (Vercel)** | Deployed Day 06 Storefront (React Router + INR + PDF Invoice) | [https://closh-streetwear-store.vercel.app/](https://closh-streetwear-store.vercel.app/) |
 | **SkillSight Live (Vercel)** | Deployed Day 06 Project 1 (ATS Resume Studio) | [https://skillsight-ats-resume.vercel.app/](https://skillsight-ats-resume.vercel.app/) |
 | **GitPulse Live (Vercel)** | Deployed Day 06 Project 2 (GitHub API Comparator) | [https://gitpulse-api-comparator.vercel.app/](https://gitpulse-api-comparator.vercel.app/) |
 | **React Official Documentation** | Modern React (`react.dev`) interactive guide | [https://react.dev/learn](https://react.dev/learn) |
@@ -128,7 +138,7 @@ npm run dev
 - [x] Traced the 0 → 5 step React application execution flow
 - [x] Built modular Function Components (`Header`, `Footer`) with `JSX`, curly braces `{}` & `useState` in [`my-react-app/`](./my-react-app)
 - [x] Practiced React Fragments (`<>...</>`), professional folder organization, Props, and Hooks
-- [x] Built and deployed **SkillSight** ([live](https://skillsight-ats-resume.vercel.app/)) and **GitPulse** ([live](https://gitpulse-api-comparator.vercel.app/)) on Vercel
+- [x] Built and deployed **CLOSH®** ([live](https://closh-streetwear-store.vercel.app/)), **SkillSight** ([live](https://skillsight-ats-resume.vercel.app/)), and **GitPulse** ([live](https://gitpulse-api-comparator.vercel.app/)) on Vercel
 - [x] Documented Day 06 overview (`README.md`) and complete study notes (`notes.md`)
 
 ---
